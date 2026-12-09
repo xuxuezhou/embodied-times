@@ -16,14 +16,16 @@
    "headline": "World action models get persistent state, touch and better action following",
    "headline_zh": "World action model 新增持久状态、触觉与更准确的动作跟随",
    "selected": 30,
-   "total": 664
+   "total": 664,
+   "delivered": "2026-12-09T06:41:04+00:00"
   },
   {
    "date": "2026-12-08",
    "headline": "World-action models trained on egocentric human video dominate robot learning today",
    "headline_zh": "基于 egocentric 人类视频训练的 world-action model 成为今日机器人学习主线",
    "selected": 30,
-   "total": 1332
+   "total": 1332,
+   "delivered": "2026-12-09T06:41:04+00:00"
   }
  ]
 }
