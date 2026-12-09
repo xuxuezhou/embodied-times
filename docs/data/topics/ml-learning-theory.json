@@ -1,0 +1,1033 @@
+{
+ "id": "ml-learning-theory",
+ "name": "ML & Learning Theory",
+ "name_zh": "机器学习理论",
+ "description": "Generalization theory, online learning, diffusion model theory, grokking, scaling-law theory and statistical learning methods.",
+ "description_zh": "泛化理论、在线学习、扩散模型理论、grokking、scaling law 理论及统计学习方法。",
+ "count": 20,
+ "primary": 18,
+ "updated": "2026-12-09",
+ "survey_updated": "2026-12-09",
+ "survey": {
+  "problems": "This direction looks for formal accounts of why modern learning systems work, and how fast they can work. Three questions recur. Why do overparameterized models, and diffusion models in particular, generalize rather than memorize? What do expressivity and sample complexity look like once constants and scales are pinned down exactly? Why does loss follow smooth scaling laws? These questions are hard because the objects involved are high-dimensional and non-convex, and they evolve over long training runs. Classical tools either assume convex landscapes or give bounds that lose constant factors or exponents.\n\nSeveral long-standing open problems sit here: the transductive online mistake bound, the factor-2 gap in scale-sensitive learnability, and sampling error that scales with poly(1/δ). On the practical side, the questions are how to quantify uncertainty, how to learn from incomplete data, and how to decode discrete diffusion models. In each case, theory has to explain behavior that shows up in real U-Nets, DiTs and LLMs.",
+  "problems_zh": "这个方向想为现代学习系统为何有效、能有多快给出形式化的解释，反复出现的问题有三个：过参数化模型，尤其是 diffusion 模型，为什么会泛化而不是记忆？把常数和尺度精确定下来后，表达能力和样本复杂度到底是什么样？loss 为什么呈现平滑的 scaling law？难点在于研究对象高维、非凸，而且在长时间训练中不断变化。经典工具要么假设 landscape 是凸的，要么给出的界会丢掉常数因子甚至指数。\n\n这里还积压着几个长期悬而未决的问题：transductive online learning 的 mistake bound、尺度敏感可学习性中的 factor-2 差距，以及采样误差随 poly(1/δ) 增长。实践层面的问题则是如何量化不确定性、如何在数据缺失时学习、如何为离散 diffusion 模型解码。无论哪一类，理论都要能解释在真实 U-Net、DiT 和 LLM 中观察到的现象。",
+  "methods": "The first family analyzes training dynamics with solvable models. [Diffusion memorization](neurips-2025:or-BSZqpqgqM0) uses a random-features model to separate two timescales, τ_gen and τ_mem. [Diffusion consistency](arxiv:2602.02908) applies random matrix theory to linear denoisers. [Ridge grokking](arxiv:2601.19791) proves three-stage grokking under gradient descent with weight decay. [Propagation of chaos](arxiv:2605.22010) bounds the gap between finite-width and mean-field networks using the convergence rate of the mean-field loss rather than convexity. [Superposition scaling](arxiv:2505.10465) explains scaling laws by tuning superposition in a toy model.\n\nThe second family is combinatorial and complexity-theoretic. It produces tight bounds for online learning ([transductive online](arxiv:2512.12567)), for scale-sensitive PAC learning via fat-shattering covering numbers ([scale-sensitive shattering](arxiv:2605.13684)), for approximate MDL ([approximate MDL](arxiv:2606.04834)), and for transformer succinctness measured against LTL and automata ([succinct transformers](arxiv:2510.19315)). The third family designs algorithms with guarantees: polylog(1/δ) diffusion samplers ([high-accuracy sampling](arxiv:2602.01338)), adaptive token ordering for masked diffusion ([MDM ordering](arxiv:2502.06768)), score matching with missing data ([missing-data SM](arxiv:2506.00557)), and a Bayesian-quadrature reading of conformal prediction ([conformal BQ](arxiv:2502.13228)). Empirical scaling studies such as [native multimodal scaling](arxiv:2504.07951) complement the theory.",
+  "methods_zh": "第一类方法用可解模型分析训练动力学。[Diffusion memorization](neurips-2025:or-BSZqpqgqM0) 用 random-features 模型把 τ_gen 和 τ_mem 两个时间尺度区分开；[Diffusion consistency](arxiv:2602.02908) 把随机矩阵理论用在线性 denoiser 上；[Ridge grokking](arxiv:2601.19791) 证明了带 weight decay 的梯度下降会出现三阶段 grokking；[Propagation of chaos](arxiv:2605.22010) 不依赖凸性，而是借助 mean-field loss 的收敛速度来界定有限宽度网络与 mean-field 极限之间的差距；[Superposition scaling](arxiv:2505.10465) 在 toy model 中调节 superposition 的强弱，以此解释 scaling law。\n\n第二类是组合与复杂度方法，给出了一系列紧界：online learning（[transductive online](arxiv:2512.12567)）；借助 fat-shattering 覆盖数的尺度敏感 PAC 学习（[scale-sensitive shattering](arxiv:2605.13684)）；近似 MDL（[approximate MDL](arxiv:2606.04834)）；以及以 LTL 和自动机为参照的 transformer 简洁性（[succinct transformers](arxiv:2510.19315)）。第三类是设计带保证的算法：polylog(1/δ) 步的 diffusion 采样器（[high-accuracy sampling](arxiv:2602.01338)）、masked diffusion 的自适应 token 解码顺序（[MDM ordering](arxiv:2502.06768)）、缺失数据下的 score matching（[missing-data SM](arxiv:2506.00557)），以及从 Bayesian quadrature 角度重新理解 conformal prediction（[conformal BQ](arxiv:2502.13228)）。[native multimodal scaling](arxiv:2504.07951) 这类经验性 scaling 研究则与理论工作相互补充。",
+  "progress": "Several open problems now have tight answers. The transductive online mistake bound is Θ(√d), which improves the lower bound exponentially over the earlier Ω(log d) and settles a question open for about 30 years ([transductive online](arxiv:2512.12567)). Uniform convergence at scale γ and agnostic learnability at γ/2 are equivalent, which refutes the factor-2 conjecture ([scale-sensitive shattering](arxiv:2605.13684)). Diffusion samplers can reach δ error in Õ(d·polylog(1/δ)) steps ([high-accuracy sampling](arxiv:2602.01338)).\n\nOn generalization in diffusion models, τ_mem grows linearly with dataset size n while τ_gen stays constant ([Diffusion memorization](neurips-2025:or-BSZqpqgqM0)). RMT predictions are validated on UNet and DiT ([Diffusion consistency](arxiv:2602.02908)). On the algorithmic side, adaptive decoding order lifts masked-diffusion Sudoku accuracy from below 7% to about 90% ([MDM ordering](arxiv:2502.06768)). On scaling, open-source LLMs appear to sit in the strong-superposition regime, where loss is about 1/width ([Superposition scaling](arxiv:2505.10465)). A study of 457 models finds early fusion matches or beats late fusion ([native multimodal scaling](arxiv:2504.07951)).\n\nThe common trend is that results come from tractable surrogates: linear, random-feature, two-layer or toy models. Proven results for deep nonlinear networks are still the main open problem. Most papers report no empirical numbers, and how well these results transfer to practical systems such as LLM post-training or robot policies has not been tested.",
+  "progress_zh": "几个公开问题已经得到了紧的答案。transductive online mistake bound 为 Θ(√d)，下界比此前的 Ω(log d) 有指数级改进，解决了一个约 30 年的老问题（[transductive online](arxiv:2512.12567)）。尺度 γ 下的一致收敛与 γ/2 下的 agnostic 可学习性等价，从而否定了 factor-2 猜想（[scale-sensitive shattering](arxiv:2605.13684)）。diffusion 采样只需 Õ(d·polylog(1/δ)) 步即可达到 δ 误差（[high-accuracy sampling](arxiv:2602.01338)）。\n\n在 diffusion 模型的泛化方面，τ_mem 随数据量 n 线性增长，而 τ_gen 保持不变（[Diffusion memorization](neurips-2025:or-BSZqpqgqM0)）；RMT 的预测在 UNet 和 DiT 上得到验证（[Diffusion consistency](arxiv:2602.02908)）。算法层面，自适应解码顺序把 masked diffusion 解 Sudoku 的准确率从不到 7% 提高到约 90%（[MDM ordering](arxiv:2502.06768)）。scaling 方面，开源 LLM 看起来处在 strong superposition 区间，loss 约为 1/width（[Superposition scaling](arxiv:2505.10465)）；一项覆盖 457 个模型的研究发现 early fusion 不逊于甚至优于 late fusion（[native multimodal scaling](arxiv:2504.07951)）。\n\n整体趋势是结论都来自可解的替代模型：线性模型、random features、两层网络或 toy model。对深层非线性网络给出证明仍是主要的开放问题。多数论文没有报告实验数字，这些结论能否迁移到 LLM post-training 或机器人策略这类实际系统，也还没有经过检验。"
+ },
+ "papers": [
+  {
+   "id": "arxiv:2605.22010",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2605.22010",
+   "date": "2026",
+   "title": "Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks",
+   "authors": [
+    "Margalit Glasgow",
+    "Joan Bruna"
+   ],
+   "abstract": "We consider two-layer neural networks trained in the feature-learning regime using gradient descent, and relate the output of the finite-width network $f_{\\hat{\\rho}}$ to its infinite-width counterpart $f_{\\rho^{MF}}$, which evolves in the mean-field dynamics. While constant-time horizon bounds for $\\|f_{\\rho^{MF}} -f_{\\hat{\\rho}}\\|$ may be obtained via standard Grönwall estimates, the long-time behavior of the fluctuation is a more delicate matter. Uniform-in-time bounds often rely on (local) strong convexity in the landscape or Logarithmic Sobolev inequalities present in noisy gradient dynamics. % In this work, we study a noiseless setting and do not make assumptions on the geometry of the landscape near the optimum. Instead, we impose a weaker condition on the convergence rate of the mean-field deterministic Wasserstein-gradient-flow dynamics. In this work, we establish non-asymptotic weak propagation-of-chaos that holds uniformly in time, obtained by exploiting instead the convergence rate of the mean-field deterministic Wasserstein-gradient-flow dynamics. Specifically, denoting by $L_t$ the mean-field loss at time $t$ and $m$ the number of neurons, under standard regularity assumptions and the condition $\\int_0^\\infty L_t^{1/2} dt =O_d(1)$, we obtain the uniform in time bound $\\|f_{\\rho^{MF}} -f_{\\hat{\\rho}}\\|^2 \\lesssim \\text{poly}(d) m^{-\\min(1,c/6)}$ whenever $L_t \\lesssim t^{-c}$. Our result holds in a noiseless setting and does not make any assumptions on the geometry of the landscape near the optimum. A key implication of our result is that whenever the convergence rate of the mean-field, population-loss dynamics is faster than $1/t^2$, we can attain a loss of $\\epsilon$ with only $\\text{poly}(d/\\epsilon)$ neurons, training samples, and GD steps.",
+   "summary": {
+    "tldr": "Proves uniform-in-time finite-width vs. mean-field bounds for two-layer nets, using the mean-field loss's convergence rate rather than landscape convexity.",
+    "problem": "Short-horizon bounds between a finite-width two-layer network and its mean-field limit follow from Grönwall estimates, but these bounds break down over long training. Existing uniform-in-time results need strong convexity of the landscape or log-Sobolev inequalities from noisy dynamics, so noiseless gradient descent is not covered.",
+    "method": "The authors prove a non-asymptotic weak propagation-of-chaos result for noiseless gradient descent in the feature-learning regime. Instead of assuming anything about the landscape geometry near the optimum, they use the convergence rate of the deterministic mean-field Wasserstein gradient flow. The key condition is that ∫₀^∞ L_t^{1/2} dt = O_d(1), where L_t is the mean-field loss at time t.",
+    "results": "Under standard regularity assumptions, if L_t ≲ t^{-c}, then ||f_MF − f_finite||² ≲ poly(d)·m^{-min(1,c/6)} uniformly in time, where m is the number of neurons. As a consequence, when the mean-field population loss decays faster than 1/t², a loss of ε needs only poly(d/ε) neurons, training samples and GD steps.",
+    "why_it_matters": "This is a pure theory result that turns mean-field convergence rates into polynomial width, sample and step guarantees for feature learning. It only applies to shallow networks, and you have to establish the mean-field convergence rate separately.",
+    "tags": [
+     "deep learning theory",
+     "mean-field",
+     "propagation of chaos",
+     "feature learning"
+    ],
+    "tldr_zh": "证明两层网络有限宽度与mean-field极限的一致时间误差界，依赖收敛速率而非凸性。",
+    "problem_zh": "用Grönwall估计可以得到有限宽度两层网络与mean-field极限之间的有限时间误差界，但训练时间一长这些界就失效了。现有的一致时间结果需要损失景观的强凸性，或依赖带噪动力学中的log-Sobolev不等式，因此覆盖不了无噪声的梯度下降。",
+    "method_zh": "在feature-learning regime的无噪声GD下，作者建立了非渐近、对时间一致的弱propagation of chaos结果。他们不对最优点附近的景观几何做任何假设，而是利用确定性mean-field Wasserstein梯度流的收敛速率。关键条件是∫₀^∞ L_t^{1/2} dt = O_d(1)，其中L_t为t时刻的mean-field损失。",
+    "results_zh": "在标准正则性假设下，若L_t ≲ t^{-c}，则对所有时间都有||f_MF − f_finite||² ≲ poly(d)·m^{-min(1,c/6)}，m为神经元数。由此推出：只要mean-field总体损失的衰减快于1/t²，达到损失ε只需poly(d/ε)个神经元、训练样本和GD步数。",
+    "why_it_matters_zh": "这是纯理论工作，把mean-field的收敛速率转化为特征学习在宽度、样本和步数上的多项式保证；局限是只适用于浅层网络，且mean-field收敛速率需要另行证明。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=Aupfb8A52K",
+   "pdf": "https://openreview.net/pdf?id=Aupfb8A52K",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2605.22010",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Best Paper Runner-Up",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2510.19315",
+   "src": "columns",
+   "home": "view=columns&col=iclr-2026&open=2510.19315",
+   "date": "2026",
+   "title": "Transformers are Inherently Succinct",
+   "authors": [
+    "Pascal Bergsträßer",
+    "Ryan Cotterell",
+    "Anthony Widjaja Lin"
+   ],
+   "abstract": "We study succinctness as a measure of the expressive power of transformers. Succinctness---how compactly a formalism can describe a language relative to other formalisms---is a classical notion in logic and automata theory. We prove that fixed-precision transformers are remarkably succinct: they can be exponentially more succinct than both linear temporal logic (LTL) and recurrent neural networks, and, by extension, state-space models, and doubly exponentially more succinct than finite automata. In other words, there exist families of languages describable by polynomial-size transformers whose smallest equivalent LTL formula or recurrent neural network is exponentially large, and whose smallest equivalent automaton is doubly exponentially large. We also establish matching upper bounds, showing that any fixed-precision transformer can be converted to an LTL formula with at most an exponential blow-up---improving a prior doubly exponential translation. As a consequence of this succinctness, we show that basic verification problems for transformers, such as emptiness and equivalence, are provably intractable: specifically, EXPSPACE-complete.",
+   "summary": {
+    "tldr": "Proves fixed-precision transformers can be exponentially more succinct than LTL/RNNs and doubly exponentially more succinct than automata.",
+    "problem": "Expressivity studies of transformers usually ask which languages they can recognize. They rarely ask how compactly transformers can describe those languages compared with classical formalisms such as LTL, RNNs and finite automata.",
+    "method": "The paper uses succinctness from logic and automata theory as the measure. It builds families of languages that polynomial-size fixed-precision transformers can describe but that need exponentially large LTL formulas or RNNs (and, by extension, state-space models) and doubly exponentially large automata. Matching upper bounds come from a translation of any fixed-precision transformer into LTL with at most an exponential blow-up.",
+    "results": "The authors prove an exponential succinctness gap over LTL and RNNs/SSMs and a doubly exponential gap over finite automata. The exponential translation to LTL improves on a prior doubly exponential translation. Emptiness and equivalence checking for transformers are EXPSPACE-complete.",
+    "why_it_matters": "This is a purely theoretical result, but it gives a formal sense in which attention is more compact than recurrence, and it shows that formally verifying transformers is provably intractable.",
+    "tags": [
+     "transformer theory",
+     "expressivity",
+     "formal languages",
+     "verification"
+    ],
+    "tldr_zh": "证明固定精度 Transformer 比 LTL/RNN 指数级更简洁，比有限自动机双指数级更简洁。",
+    "problem_zh": "现有 Transformer 表达能力研究大多关注它能识别哪些语言。它描述这些语言能有多紧凑、与 LTL、RNN、有限自动机等经典形式化方法相比如何，则很少被研究。",
+    "method_zh": "论文借用逻辑与自动机理论中的经典概念\"简洁性\"（succinctness）来衡量表达能力。作者构造了若干语言族：多项式规模的固定精度 Transformer 即可描述，而等价的 LTL 公式或 RNN（进而包括 SSM）需要指数规模，有限自动机需要双指数规模。在上界方面，作者给出把任意固定精度 Transformer 转换为 LTL 的方法，规模至多指数级膨胀。",
+    "results_zh": "论文证明 Transformer 相对 LTL 和 RNN/SSM 有指数级简洁性差距，相对有限自动机有双指数级差距。到 LTL 的指数级转换改进了此前的双指数级转换。Transformer 的 emptiness 和 equivalence 验证问题是 EXPSPACE-complete。",
+    "why_it_matters_zh": "这是纯理论工作，但它从形式上说明了注意力机制比循环结构更紧凑，也表明对 Transformer 做形式化验证在理论上不可高效求解。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=Yxz92UuPLQ",
+   "pdf": "https://openreview.net/pdf?id=Yxz92UuPLQ",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2510.19315",
+   "venue": "ICLR 2026",
+   "short": "ICLR",
+   "col": "iclr-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper",
+   "evidence": "https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2601.19791",
+   "src": "columns",
+   "home": "view=columns&col=icml-2026&open=2601.19791",
+   "date": "2026",
+   "title": "To Grok Grokking: Provable Grokking in Ridge Regression",
+   "authors": [
+    "Mingyue Xu",
+    "Gal Vardi",
+    "Itay Safran"
+   ],
+   "abstract": "We study *grokking* — the onset of generalization long after overfitting — in a classical ridge regression setting. We prove end-to-end grokking results for learning over-parameterized linear regression models using gradient descent with weight decay. Specifically, we prove that the following stages occur: (i) the model overfits the training data early during training; (ii) poor generalization persists long after overfitting has manifested; and (iii) the generalization error eventually becomes arbitrarily small. Moreover, we show, both theoretically and empirically, that grokking can be amplified or eliminated in a principled manner through proper hyperparameter tuning. To the best of our knowledge, these are the first rigorous quantitative bounds on the generalization delay (which we refer to as the \"grokking time\") in terms of training hyperparameters. Lastly, going beyond the linear setting, we empirically demonstrate that our quantitative bounds also capture the behavior of grokking on non-linear neural networks. Our results suggest that grokking is not an inherent failure mode of deep learning, but rather a consequence of specific training conditions, and thus does not require fundamental changes to the model architecture or learning algorithm to avoid.",
+   "summary": {
+    "tldr": "Proves end-to-end grokking in over-parameterized ridge regression trained by GD with weight decay, bounding the generalization delay.",
+    "problem": "Grokking, where a model generalizes long after it has overfit, has been observed empirically. There have been no rigorous quantitative bounds on how long the delay lasts as a function of training hyperparameters.",
+    "method": "The authors analyze gradient descent with weight decay on over-parameterized linear regression and prove three stages: early overfitting, a long stretch of poor generalization, and then generalization error that becomes arbitrarily small. They bound the \"grokking time\" in terms of hyperparameters and show how tuning can amplify or eliminate grokking. They also test empirically whether these bounds carry over to non-linear neural networks.",
+    "results": "The abstract reports no specific numbers. The authors claim the first rigorous quantitative bounds on grokking time, theoretical and empirical evidence that hyperparameters control whether grokking occurs, and experiments where the bounds also describe grokking in non-linear networks.",
+    "why_it_matters": "It is a clean theoretical account suggesting grokking comes from training conditions such as weight decay and initialization scale rather than being inherent to deep learning. The caveat is that the proofs cover only the linear setting; the link to neural networks is empirical.",
+    "tags": [
+     "grokking",
+     "learning theory",
+     "generalization",
+     "weight decay"
+    ],
+    "tldr_zh": "在过参数化岭回归中严格证明了grokking现象，并给出泛化延迟随超参数变化的界。",
+    "problem_zh": "grokking指模型过拟合很久之后才开始泛化，这一现象此前主要来自实验观察。目前还没有严格的定量结果说明泛化延迟与训练超参数之间的关系。",
+    "method_zh": "作者分析了带weight decay的梯度下降在过参数化线性回归上的训练过程，证明训练依次经历三个阶段：早期过拟合、长时间泛化差、泛化误差最终可以任意小。文中给出了\"grokking time\"关于超参数的定量界，并说明通过调参可以有原则地放大或消除grokking。此外，作者用实验检验了这些界是否同样适用于非线性神经网络。",
+    "results_zh": "摘要没有给出具体数值。作者称这是首个关于grokking time的严格定量界，并在理论和实验上都表明超参数可以控制grokking是否出现；实验还显示这些界也能刻画非线性网络中的grokking行为。",
+    "why_it_matters_zh": "论文从理论上清楚地说明，grokking由具体训练条件引起，而不是深度学习固有的失效模式。局限在于严格证明只覆盖线性模型，推广到神经网络的部分只有实验支持。"
+   },
+   "figure": "https://arxiv.org/html/2601.19791v4/plots/multitest_grokking_rf.png",
+   "url": "https://openreview.net/forum?id=5nNNVY8NW4",
+   "pdf": "https://openreview.net/pdf?id=5nNNVY8NW4",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2601.19791",
+   "venue": "ICML 2026",
+   "short": "ICML",
+   "col": "icml-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Outstanding Paper Honorable Mention",
+   "evidence": "https://icml.cc/virtual/2026/awards_detail",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2609.25657",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2609.25657",
+   "date": "2026",
+   "title": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
+   "authors": [
+    "Timm Haucke",
+    "Lauren Harrell",
+    "Justin Kay",
+    "Mary Katherine Clapp",
+    "Sara Beery"
+   ],
+   "abstract": "We increasingly use machine learning to label scientific datasets. The models we develop and deploy are improving all the time, but they are not and will likely never be perfect. Mistakes matter, as errors can propagate into our scientific understanding, particularly when systematically biased. Very reasonably, scientists thus review substantial proportions of ML-generated labels to verify or correct mistakes in pursuit of ensuring their scientific findings are not biased by ML. In this work, we focus on helping scientists allocate review effort efficiently and in alignment with their scientific goals. We focus on a specific class of scientists (ecologists) and a specific, widespread, and impactful modeling target (occupancy modeling, which estimates where species are likely to occur, conditioned on environmental factors). We introduce Active Continuous-Score Occupancy Modeling (ACORN), a method that incorporates ML predictions into occupancy models and strategically selects samples for expert review by expected information gain for downstream ecological analysis. Across camera-trap and bioacoustic datasets, our method recovers ecological conclusions close to those obtained from fully human-labeled data, while requiring substantially fewer expert reviews than non-targeted review policies. Our results suggest that ML-assisted scientific workflows should optimize expert effort for downstream inference, rather than for classifier accuracy alone, especially when human review budget is limited. Our code is available at https://github.com/timmh/acorn",
+   "summary": {
+    "tldr": "ACORN feeds ML scores into occupancy models and picks labels for expert review by expected information gain, cutting review effort.",
+    "problem": "Ecologists use ML to label survey data such as camera traps and audio recordings. ML errors can bias downstream occupancy estimates, so experts review large shares of the labels. Those reviews are usually not targeted at what matters most for the scientific conclusions.",
+    "method": "Active Continuous-Score Occupancy Modeling (ACORN) puts continuous ML classifier scores directly into occupancy models, which estimate where species occur given environmental covariates. It then actively picks which samples experts should review, ranking them by expected information gain for the downstream ecological analysis rather than for classifier accuracy.",
+    "results": "On camera-trap and bioacoustic datasets, ACORN reaches ecological conclusions close to those from fully human-labeled data while needing substantially fewer expert reviews than non-targeted review policies. The abstract does not report specific numbers.",
+    "why_it_matters": "It is a clear active-learning example of optimizing human review for downstream inference rather than model accuracy, with code released, but the ecology application sits outside the researcher's core interests.",
+    "tags": [
+     "active learning",
+     "human-in-the-loop",
+     "ai for science",
+     "ecology"
+    ],
+    "tldr_zh": "ACORN把ML分数纳入occupancy模型，并按信息增益挑选样本交给专家复核，大幅减少复核量。",
+    "problem_zh": "生态学家用ML标注相机陷阱和声学调查数据，但ML的错误可能让occupancy估计产生偏差。因此专家要复核大量标签，而现有复核往往没有针对对科学结论最关键的样本。",
+    "method_zh": "ACORN（Active Continuous-Score Occupancy Modeling）把分类器输出的连续分数直接纳入occupancy模型，该模型根据环境因素估计物种可能的分布位置。它再按样本对下游生态分析的期望信息增益来主动选择交给专家复核的样本，而不是以提升分类器准确率为目标。",
+    "results_zh": "在相机陷阱和生物声学数据集上，ACORN得到的生态学结论与全人工标注的结果接近，所需专家复核量比非针对性复核策略少得多。摘要没有给出具体数值。",
+    "why_it_matters_zh": "这是一个面向下游推断而非模型准确率来分配人工复核的主动学习案例，并且开源了代码。不过它属于生态学应用，离该研究者的核心兴趣较远。"
+   },
+   "figure": "https://arxiv.org/html/2609.25657v2/figures/mislabeled_examples/9214d000-21bc-11ea-a13a-137349068a90.png",
+   "url": "https://openreview.net/forum?id=5ZEdikiayy",
+   "pdf": "https://openreview.net/pdf?id=5ZEdikiayy",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2609.25657",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Best Paper",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2605.13684",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2605.13684",
+   "date": "2026",
+   "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+   "authors": [
+    "Shashaank Aiyer",
+    "Yishay Mansour",
+    "Shay Moran",
+    "Han Shao",
+    "Tom Waknine"
+   ],
+   "abstract": "We study the optimal scale at which real-valued function classes exhibit uniform convergence and learnability. Our main result establishes a scale-sensitive generalization of the fundamental theorem of PAC learning: for every bounded real-valued class $\\mathcal{F}$ and every $\\gamma>0$, uniform convergence at scale $\\gamma$, agnostic learnability at scale $\\gamma/2$, and finiteness of the fat-shattering dimension at every scale $\\gamma'>\\gamma$ are equivalent. This resolves a question by Anthony and Bartlett (Cambridge Univ. Press ’99) on the precise scales governing learnability, refuting a conjecture attributed there to Phil Long that a multiplicative 2-factor gap is unavoidable, and improves the upper bounds of Bartlett and Long (JCSS ’98), which incur such a loss. The key technical ingredient is a direct bound on empirical $\\ell_\\infty$ covering numbers, avoiding the standard detour through packing numbers. As a consequence, we obtain sharp asymptotic metric-entropy bounds in terms of the fat-shattering scale $\\gamma$: an $O(\\log^2 n)$ bound holds already at scale $\\gamma/2$, while an $O(\\log n)$ bound holds at scale $2\\gamma$. We further show that the $O(\\log^2 n)$ bound is sometimes tight. These results resolve open questions by Alon et al. (JACM ’97) and Rudelson and Vershynin (Ann. of Math. ’06). As an application, we establish a sharp dichotomy for bounded integral probability metrics: every such IPM is either estimable or cannot be weakly evaluated within any multiplicative factor $c<3$, while $3$-weak evaluability always holds, resolving an open question from Aiyer et al. (ICML '26). We conclude with several open questions on quantitative sample complexity and evaluability.",
+   "summary": {
+    "tldr": "Shows uniform convergence at scale γ, agnostic learnability at γ/2, and finite fat-shattering above γ are equivalent, with no factor-2 loss.",
+    "problem": "For real-valued function classes it was unknown exactly which scale governs learnability. Known bounds (Bartlett & Long '98) lose a multiplicative factor of 2, and Phil Long conjectured this gap can't be avoided (Anthony & Bartlett '99).",
+    "method": "The paper proves a scale-sensitive version of the fundamental theorem of PAC learning. Its main technical tool bounds empirical ℓ∞ covering numbers directly in terms of the fat-shattering dimension, instead of the usual route through packing numbers. The resulting metric-entropy bounds are then used to study when integral probability metrics (IPMs) can be estimated or evaluated.",
+    "results": "For bounded classes, three conditions are equivalent: uniform convergence at scale γ, agnostic learnability at γ/2, and finite fat-shattering dimension at every γ'>γ. This refutes the factor-2 conjecture. Metric entropy is O(log² n) at scale γ/2, which is sometimes tight, and O(log n) at scale 2γ, answering open questions from Alon et al. and Rudelson & Vershynin. Every bounded IPM is either estimable or cannot be weakly evaluated within any factor c<3, while 3-weak evaluability always holds.",
+    "why_it_matters": "This is pure learning theory that settles long-standing open questions about scale. It is foundational, but it has no direct empirical or robotics impact.",
+    "tags": [
+     "learning theory",
+     "fat-shattering dimension",
+     "uniform convergence",
+     "covering numbers"
+    ],
+    "tldr_zh": "证明尺度γ一致收敛、γ/2不可知可学习与fat-shattering维有限三者等价，无需损失2倍因子",
+    "problem_zh": "对实值函数类，究竟哪个尺度决定可学习性一直没有定论。已有上界（Bartlett & Long '98）都会损失2倍乘性因子，Phil Long还猜想这个差距无法避免（见Anthony & Bartlett '99）。",
+    "method_zh": "本文证明了PAC学习基本定理的尺度敏感版本。核心技术是直接用fat-shattering维数界定经验ℓ∞覆盖数，而不走常规的packing数路线。随后用得到的度量熵界研究积分概率度量（IPM）何时可估计、何时可评估。",
+    "results_zh": "对有界函数类，三个条件等价：尺度γ下一致收敛、尺度γ/2下不可知可学习、在所有γ'>γ上fat-shattering维有限。这一结果推翻了2倍因子猜想。度量熵在尺度γ/2上为O(log² n)（某些情况下是紧的），在尺度2γ上为O(log n)，解决了Alon等人和Rudelson & Vershynin提出的开放问题。每个有界IPM要么可估计，要么在任何c<3的乘性因子内都无法弱评估，而3-弱评估性总是成立。",
+    "why_it_matters_zh": "这是纯学习理论工作，解决了关于尺度的长期开放问题，属于基础性成果，但对实证研究或机器人方向没有直接影响。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=qoanAQUemS",
+   "pdf": "https://openreview.net/pdf?id=qoanAQUemS",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2605.13684",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Best Paper",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2606.04834",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2606.04834",
+   "date": "2026",
+   "title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL",
+   "authors": [
+    "Qian Li",
+    "Xinyu Mao",
+    "Shang-Hua Teng",
+    "Guangxu Yang"
+   ],
+   "abstract": "Minimum Description Length (MDL) is a framework for inductive inference and learning that formalizes Occam’s razor as a compression principle based on minimizing the total description length: $L(\\mathrm{model})+L(\\mathrm{data}\\mid\\mathrm{model})$. In sequential prediction, MDL selects, at each step, a model that minimizes this objective on the observed prefix and uses it to predict the next outcome. Classical MDL theory shows that exact optimization yields a strong prediction guarantee: \\emph{the cumulative expected squared prediction error is finite}. In practice, however, machine-learning methods often rely on approximate optimization. To bridge this gap, we address the following fundamental question: \\emph{Under what conditions on approximation and regularization does MDL continue to guarantee reliable sequential prediction?} Our work characterizes when approximate MDL retains this finite-error guarantee, revealing a sharp distinction between additive and multiplicative approximations. For any additive approximation with slack $C\\geq 0$, we prove that the cumulative expected squared prediction error is at most $16\\cdot 2^C$ times the classical bound for exact MDL. More generally, for the \\emph{balanced} MDL objective $\\lambda \\cdot L(\\mathrm{model})+L(\\mathrm{data}\\mid\\mathrm{model})$ with regularization parameter $\\lambda$, we show that this factor generalizes to $16\\lambda\\cdot 2^{C/\\lambda}$ when $\\lambda\\geq 1$. We complement these upper bounds with nearly matching lower bounds, showing that their dependence on $C$ is essentially tight. Thus, the prediction guarantee is robust to any fixed additive optimization slack. We further show that the model-complexity regularization threshold $\\lambda=1$ is sharp: when $0 0$ provides a finite-error guarantee over the universal class. Thus, additive control of the optimization gap is sufficient—and, in this sense, essential—for retaining a finite-error guarantee.",
+   "summary": {
+    "tldr": "Shows approximate MDL keeps finite cumulative prediction error under additive optimization slack, with tight bounds, but multiplicative slack does not.",
+    "problem": "Classical MDL theory proves finite cumulative expected squared prediction error only when the two-part description length is minimized exactly. Practical learners optimize only approximately, and it was unclear which kinds of approximation and regularization preserve the guarantee.",
+    "method": "The paper studies sequential prediction where each step picks a model that approximately minimizes L(model)+L(data|model) on the prefix seen so far. It also studies the balanced objective λ·L(model)+L(data|model). It proves upper bounds on cumulative error for additive slack C, nearly matching lower bounds, and impossibility results for small λ and for multiplicative approximations.",
+    "results": "With additive slack C, cumulative expected squared error is at most 16·2^C times the exact-MDL bound. For balanced MDL with λ≥1, the factor becomes 16λ·2^{C/λ}, and lower bounds show the dependence on C is essentially tight. The threshold λ=1 is sharp. The guarantee fails below it, and the abstract indicates that multiplicative approximations do not give finite error over the universal class (part of this passage is cut off in the provided text).",
+    "why_it_matters": "This is a clean theoretical justification for compression-based views of learning under imperfect optimization, but it is pure theory with no experiments.",
+    "tags": [
+     "learning theory",
+     "minimum description length",
+     "sequential prediction"
+    ],
+    "tldr_zh": "证明近似MDL在加性优化误差下仍保持有限预测误差且界紧，乘性误差则不行。",
+    "problem_zh": "经典MDL理论只在精确最小化两部分描述长度时，才能保证累计期望平方预测误差有限。实际学习方法通常只能近似优化，哪些近似方式和正则强度能保住这一保证，此前并不清楚。",
+    "method_zh": "研究序列预测：每一步在已观测前缀上近似最小化 L(model)+L(data|model) 来选模型，并推广到带正则参数 λ 的 balanced 目标 λ·L(model)+L(data|model)。论文针对加性松弛 C 给出累计误差上界和几乎匹配的下界，并对小 λ 和乘性近似给出不可能性结果。",
+    "results_zh": "加性松弛为 C 时，累计期望平方误差至多是精确MDL界的 16·2^C 倍。对 λ≥1 的 balanced MDL，该系数推广为 16λ·2^{C/λ}，下界表明其对 C 的依赖基本是紧的。λ=1 是严格阈值，低于该值时保证失效。摘要还表明乘性近似在 universal class 上无法保证有限误差（这部分原文有截断）。",
+    "why_it_matters_zh": "为\"压缩即学习\"的观点在非精确优化下提供了严格的理论依据，但属于纯理论工作，没有实验。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=id5F8lsOvb",
+   "pdf": "https://openreview.net/pdf?id=id5F8lsOvb",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2606.04834",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Best Paper Runner-Up",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2609.15780",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2609.15780",
+   "date": "2026",
+   "title": "MoveBench: A Benchmark for Global-Scale Wildlife Movement Forecasting",
+   "authors": [
+    "Justin Kay",
+    "Shir Bar",
+    "Ellen O. Aikens",
+    "Martin Becker",
+    "Francesca Cagnacci",
+    "Juliet Cohen",
+    "Scott W. Forrest",
+    "Jessica Kendall-Bar",
+    "Madeleine Lucas",
+    "Macon Overcast",
+    "Meredith S. Palmer",
+    "Will Rogers",
+    "Nicholas J. Russo",
+    "Christian Rutz",
+    "Larissa T. Beumer",
+    "Michael Brown",
+    "Ying-Chi Chan",
+    "Sarah C. Davidson",
+    "Diego Ellis Soto",
+    "Anne G. Hertel",
+    "Roland Kays",
+    "Benjamin Koger",
+    "Guram Mikaberidze",
+    "Thomas Mueller",
+    "Ruth Oliver",
+    "Thorsten Papenbrock",
+    "Robert Patchett",
+    "Jared A. Stabach",
+    "Dane Taylor",
+    "Scott W. Yanco",
+    "Sara Beery"
+   ],
+   "abstract": "Understanding and predicting wildlife movement is critical for ecology and conservation. While trajectory forecasting has advanced for human and vehicle movement, wildlife trajectories present distinct challenges: they are unconstrained in space, highly stochastic, and influenced by environmental conditions. We introduce MoveBench, the first large-scale benchmark for probabilistic wildlife movement forecasting, containing 2.6M GPS locations from 800 individuals across 110 species in 127 countries, paired with 1.7B environmental raster tiles capturing 160 covariates known or hypothesized to influence movement. We propose a probabilistic evaluation protocol for movement trajectory forecasts, addressing limitations of point-prediction metrics for inherently stochastic phenomena. Through comprehensive empirical evaluation of four method families across multiple temporal and spatial scales, we reveal that: (1) existing predictive methods generalize better to future timepoints than to unseen individuals, (2) deep learning approaches do not consistently outperform simpler baselines, and (3) environmental covariate selection significantly impacts performance. MoveBench enables standardized evaluation of movement forecasting methods and provides a foundation for methodological advances on this ecologically important task. The benchmark and codebase are available at https://data.csail.mit.edu/movebench.",
+   "summary": {
+    "tldr": "MoveBench is a global wildlife GPS movement-forecasting benchmark; deep models don't consistently beat simple baselines.",
+    "problem": "Trajectory forecasting research has centered on humans and vehicles. Wildlife movement is unconstrained in space, highly stochastic and shaped by the environment, and until now there has been no large standardized benchmark for forecasting it probabilistically.",
+    "method": "The authors built a benchmark of 2.6M GPS locations from 800 individuals across 110 species in 127 countries. These are paired with 1.7B environmental raster tiles covering 160 covariates known or hypothesized to influence movement. They also propose a probabilistic evaluation protocol in place of point-prediction metrics, and use it to evaluate four method families across several temporal and spatial scales.",
+    "results": "Existing methods generalize better to future timepoints than to unseen individuals. Deep learning does not consistently beat simpler baselines, and the choice of environmental covariates has a significant effect on performance. The data and code are released.",
+    "why_it_matters": "This is a domain-specific ecology benchmark, so it is mostly outside your core interests. It could still be useful as an open, multimodal testbed for stochastic trajectory forecasting and environment-conditioned models.",
+    "tags": [
+     "benchmark",
+     "trajectory forecasting",
+     "probabilistic forecasting",
+     "ecology"
+    ],
+    "tldr_zh": "MoveBench是全球野生动物GPS轨迹预测基准，深度模型并不稳定优于简单基线。",
+    "problem_zh": "轨迹预测研究主要集中在行人和车辆上。野生动物的运动在空间上不受约束、随机性很强，而且受环境影响，但目前还没有大规模、标准化的概率预测基准。",
+    "method_zh": "作者构建的基准包含来自127个国家、110个物种、800个个体的2.6M个GPS定位点，并配有1.7B个环境栅格瓦片，涵盖160个已知或推测会影响动物运动的协变量。他们还提出了一套概率评估协议来取代点预测指标，并用它在多个时间和空间尺度上评估了四类方法。",
+    "results_zh": "现有方法对未来时间点的泛化好于对未见个体的泛化；深度学习方法并不稳定地优于简单基线；环境协变量的选择会显著影响性能。数据和代码均已开源。",
+    "why_it_matters_zh": "这是生态领域的专用基准，和你的核心方向关系不大；不过它可以作为一个开放的多模态测试平台，用于研究随机轨迹预测和以环境为条件的模型。"
+   },
+   "figure": "https://arxiv.org/html/2609.15780v3/figs/MoveBench-0505.png",
+   "url": "https://arxiv.org/abs/2609.15780",
+   "pdf": "https://arxiv.org/pdf/2609.15780",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2609.15780",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Best Paper (Evaluations and Datasets Track)",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2602.19134",
+   "src": "columns",
+   "home": "view=columns&col=cvpr-2026&open=2602.19134",
+   "date": "2026",
+   "title": "Mapping Networks",
+   "authors": [
+    "Lord Sen",
+    "Shyamapada Mukherjee"
+   ],
+   "abstract": "The escalating parameter counts in modern deep learning models pose a fundamental challenge to efficient training and resolution of overfitting. We address this by introducing the \\emph{Mapping Networks} which replace the high dimensional weight space by a compact, trainable latent vector based on the hypothesis that the trained parameters of large networks reside on smooth, low-dimensional manifolds. Henceforth, the Mapping Theorem enforced by a dedicated Mapping Loss, shows the existence of a mapping from this latent space to the target weight space both theoretically and in practice. Mapping Networks significantly reduce overfitting and achieve comparable to better performance than target network across complex vision and sequence tasks, including Image Classification, Deepfake Detection etc, with $\\mathbf{99.5\\%}$, i.e., around $500\\times$ reduction in trainable parameters.",
+   "summary": {
+    "tldr": "Mapping Networks train a compact latent vector mapped to full network weights, cutting trainable parameters by ~500× without accuracy loss.",
+    "problem": "Modern deep networks have huge parameter counts, which makes training expensive and encourages overfitting.",
+    "method": "The method assumes that trained weights of large networks lie on a smooth, low-dimensional manifold. Instead of training the weights directly, it trains a small latent vector and maps it into the target weight space. A Mapping Theorem argues that such a mapping exists, and a dedicated Mapping Loss enforces it during training.",
+    "results": "The authors report performance comparable to or better than the target network on vision and sequence tasks, including image classification and deepfake detection, with a 99.5% (~500×) reduction in trainable parameters and less overfitting. The abstract does not name specific benchmarks or accuracy figures.",
+    "why_it_matters": "The idea is relevant to efficient training and resembles hypernetworks and low-dimensional weight reparameterization. The main caveat is that the abstract gives no named benchmarks or baseline comparisons, such as LoRA or intrinsic-dimension methods, so the claims are hard to judge.",
+    "tags": [
+     "efficient training",
+     "parameter efficiency",
+     "hypernetworks",
+     "weight manifolds"
+    ],
+    "tldr_zh": "Mapping Networks用紧凑隐向量映射生成网络权重，可训练参数减少约500倍且性能不降。",
+    "problem_zh": "现代深度网络参数规模不断膨胀，导致训练成本高，也容易过拟合。",
+    "method_zh": "该方法假设大网络训练后的参数位于平滑的低维流形上。它不直接训练权重，而是训练一个紧凑的隐向量，再映射到目标权重空间。作者提出Mapping Theorem，从理论上论证这种映射存在，并用专门的Mapping Loss在训练中加以约束。",
+    "results_zh": "据作者报告，在图像分类、Deepfake检测等视觉和序列任务上，性能与目标网络相当或更好，过拟合明显减少，可训练参数减少99.5%（约500倍）。摘要没有给出具体benchmark或准确率数字。",
+    "why_it_matters_zh": "该思路与高效训练相关，类似hypernetwork和低维权重重参数化。主要问题是摘要没有说明具体benchmark，也没有与LoRA、intrinsic dimension等方法对比，结论难以评估。"
+   },
+   "figure": "https://arxiv.org/html/2602.19134v1/Fig/pca.png",
+   "url": "https://cvpr.thecvf.com/virtual/2026/oral/40260",
+   "pdf": "https://arxiv.org/pdf/2602.19134",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2602.19134",
+   "venue": "CVPR 2026",
+   "short": "CVPR",
+   "col": "cvpr-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Award Candidate",
+   "evidence": "https://cvpr.thecvf.com/virtual/2026/events/AwardCandidates2026",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2602.01338",
+   "src": "columns",
+   "home": "view=columns&col=icml-2026&open=2602.01338",
+   "date": "2026",
+   "title": "High-Accuracy Sampling for Diffusion Models and Log-Concave Distributions",
+   "authors": [
+    "Fan Chen",
+    "Sinho Chewi",
+    "Constantinos Costis Daskalakis",
+    "Alexander Rakhlin"
+   ],
+   "abstract": "We present algorithms for diffusion model sampling which obtain $\\delta$-error in $\\mathrm{polylog}(1/\\delta)$ steps, given access to $\\widetilde O(\\delta)$-accurate score estimates in $L^2$. This is an exponential improvement over all previous results. Specifically, under minimal data assumptions, the complexity is $\\widetilde O(d\\mathrm{polylog}(1/\\delta))$ where $d$ is the dimension of the data; under a non-uniform $L$-Lipschitz condition, the complexity is $\\widetilde O(\\sqrt{dL}\\mathrm{polylog}(1/\\delta))$; and if the data distribution has intrinsic dimension $d_\\star$, then the complexity reduces to $\\widetilde O(d_\\star\\mathrm{polylog}(1/\\delta))$. Our approach also yields the first $\\mathrm{polylog}(1/\\delta)$ complexity sampler for general log-concave distributions using only gradient evaluations.",
+   "summary": {
+    "tldr": "The paper gives diffusion and log-concave samplers that reach δ error in polylog(1/δ) steps, an exponential improvement on prior bounds.",
+    "problem": "Existing theory for diffusion model samplers needs a number of steps polynomial in 1/δ to reach error δ, even when score estimates are accurate. Getting high-accuracy (polylog) guarantees was open, as it was for gradient-only log-concave sampling.",
+    "method": "The authors design diffusion sampling algorithms that, given Õ(δ)-accurate L² score estimates, reach δ error in polylog(1/δ) steps. They analyze three regimes: minimal data assumptions, a non-uniform L-Lipschitz condition, and data with low intrinsic dimension d⋆. The same approach carries over to sampling general log-concave distributions using only gradient evaluations.",
+    "results": "All results are theoretical complexity bounds:\n- Minimal data assumptions: Õ(d·polylog(1/δ)).\n- Non-uniform L-Lipschitz condition: Õ(√(dL)·polylog(1/δ)).\n- Intrinsic dimension d⋆: Õ(d⋆·polylog(1/δ)).\n\nIt is also the first gradient-only log-concave sampler with polylog(1/δ) complexity.",
+    "why_it_matters": "This is a major theoretical advance in how efficiently diffusion models can sample, but it is pure theory. The abstract reports no experiments, so practical speedups for real diffusion models are untested.",
+    "tags": [
+     "diffusion models",
+     "sampling theory",
+     "log-concave sampling",
+     "learning theory"
+    ],
+    "tldr_zh": "扩散模型与对数凹分布的采样器只需 polylog(1/δ) 步即可达到 δ 误差，比此前结果有指数级提升。",
+    "problem_zh": "现有扩散模型采样理论即使在 score 估计准确时，达到 δ 误差也需要 1/δ 的多项式步数。能否做到高精度（polylog）采样是一个未解问题，仅用梯度的对数凹分布采样也是如此。",
+    "method_zh": "作者设计了新的扩散采样算法：给定 L² 意义下 Õ(δ) 精度的 score 估计，用 polylog(1/δ) 步达到 δ 误差。分析覆盖三种情形：最小数据假设、非均匀 L-Lipschitz 条件、数据具有低内在维度 d⋆。同一方法可推广到仅用梯度评估的一般对数凹分布采样。",
+    "results_zh": "结果均为理论复杂度界：\n- 最小数据假设下：Õ(d·polylog(1/δ))。\n- 非均匀 L-Lipschitz 条件下：Õ(√(dL)·polylog(1/δ))。\n- 内在维度为 d⋆ 时：Õ(d⋆·polylog(1/δ))。\n\n这也是首个仅用梯度、复杂度为 polylog(1/δ) 的对数凹采样器。",
+    "why_it_matters_zh": "这是扩散模型采样效率理论上的重要突破，但属纯理论工作。摘要未报告任何实验，在真实扩散模型上能否带来实际加速尚未验证。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=GW3umRqsZZ",
+   "pdf": "https://openreview.net/pdf?id=GW3umRqsZZ",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2602.01338",
+   "venue": "ICML 2026",
+   "short": "ICML",
+   "col": "icml-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper Award",
+   "evidence": "https://icml.cc/virtual/2026/awards_detail",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2603.28764",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2026&open=2603.28764",
+   "date": "2026",
+   "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+   "authors": [
+    "N Alex Cayco Gajic",
+    "Arthur Pellegrino"
+   ],
+   "abstract": "Similarity measures such as centred kernel alignment (CKA) or representational similarity analysis (RSA) are widely used to compare the representational geometries employed by different neural networks to solve the same task. Yet, because existing methods compare the *extrinsic* geometry of representations in state space, rather than their *intrinsic* geometry, they may fail to capture subtle yet crucial distinctions between fundamentally different computations. Here, we introduce metric similarity analysis (MSA), a novel method which leverages tools from Riemannian geometry to compare the intrinsic geometry of neural representations under the manifold hypothesis. We show that MSA can be used to *i)* disentangle neural computations of deep networks in rich vs. lazy learning regimes, *ii)* compare the dynamics of recurrent neural networks and state-space models, and *iii)* investigate the statistical manifolds of diffusion models. Overall, we introduce a mathematically grounded and broadly applicable framework to understand the mechanisms behind neural computations by contrasting their intrinsic geometries.",
+   "summary": {
+    "tldr": "Introduces metric similarity analysis (MSA), which compares neural representations by their intrinsic Riemannian geometry instead of extrinsic state-space geometry.",
+    "problem": "Common similarity measures such as CKA and RSA compare the extrinsic geometry of representations in state space. Because of this, they can miss subtle but important differences between computations that are fundamentally different.",
+    "method": "MSA assumes the manifold hypothesis and uses tools from Riemannian geometry to compare the intrinsic geometry (the metric) of the manifolds that neural representations lie on. The same framework also applies to statistical manifolds, such as those induced by generative models.",
+    "results": "The abstract gives no numbers. Qualitatively, MSA separates deep networks trained in rich vs. lazy learning regimes, compares the dynamics of RNNs with those of state-space models, and is used to study the statistical manifolds of diffusion models.",
+    "why_it_matters": "It offers a principled interpretability tool for comparing models, including SSMs and diffusion models, but it is an analysis method with no reported quantitative gains, so how useful it is in practice remains to be shown.",
+    "tags": [
+     "representation similarity",
+     "interpretability",
+     "riemannian geometry",
+     "diffusion models"
+    ],
+    "tldr_zh": "提出MSA，用内蕴黎曼几何而非外在几何来比较神经表征。",
+    "problem_zh": "CKA、RSA等常用相似度指标比较的是表征在状态空间中的外在几何。这样可能分辨不出本质上不同的计算之间细微但关键的差异。",
+    "method_zh": "MSA（metric similarity analysis）以流形假设为前提，借助黎曼几何工具，比较神经表征所在流形的内蕴度量几何。该框架同样适用于统计流形，例如生成模型所诱导的统计流形。",
+    "results_zh": "摘要没有给出具体数值。定性结论是：MSA能区分rich与lazy两种学习regime下深度网络的计算，能比较RNN与state-space model的动力学，并可用来分析diffusion model的统计流形。",
+    "why_it_matters_zh": "它为比较模型（包括SSM和diffusion model）提供了一个有数学依据的可解释性工具。但它属于分析方法，摘要中没有量化结果，实际效果还有待验证。"
+   },
+   "figure": "https://arxiv.org/html/2603.28764v2/figures/intrinsic_extrinsic.png",
+   "url": "https://openreview.net/forum?id=evbVz4WWXN",
+   "pdf": "https://openreview.net/pdf?id=evbVz4WWXN",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2603.28764",
+   "venue": "NeurIPS 2026",
+   "short": "NeurIPS",
+   "col": "neurips-2026",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Best Paper",
+   "evidence": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "cvpr-2026:5c8413b46a",
+   "src": "columns",
+   "home": "view=columns&col=cvpr-2026&open=5c8413b46a",
+   "date": "2026",
+   "title": "FedAdamom: Adaptive Momentum for Improved Generalization in Federated Optimization",
+   "authors": [],
+   "abstract": "Adaptive federated optimizers such as FedAdam have been shown to converge faster, but they fail to show significant improvements in generalization performance under highly heterogeneous data distributions. How they optimize and generalize is also not well understood. We introduce diffusion theory into the adaptive federated optimization framework and analyze the distinct effects of adaptive learning rate and global momentum from the perspectives of saddle-point escaping and flat-minima selection. Although FedAdam outperforms FedAvg/FedAvgM in escaping saddle points, the latter escapes sharp minima more efficiently. The root cause lies in that adaptive learning rates, while enhancing saddle-point escape, weaken the preference for flat minima. We propose FedAdamom, which adapts the momentum hyperparameter rather than the learning rate. FedAdamom maintains strong saddle-point escaping capability while enhancing flat-minima selection. We further establish its convergence guarantees under non-convex objectives. Extensive experiments demonstrate that FedAdamom significantly outperforms existing adaptive federated optimization methods in terms of convergence speed, generalization performance, and preference for flat minima.",
+   "summary": {
+    "tldr": "FedAdamom adapts server momentum instead of the learning rate, improving generalization and flat-minima selection in heterogeneous federated learning.",
+    "problem": "Adaptive federated optimizers such as FedAdam converge faster but generalize poorly under highly heterogeneous client data. Why this happens is not well understood.",
+    "method": "Using diffusion theory, the authors show that adaptive learning rates speed up saddle-point escape but weaken the preference for flat minima. FedAdamom is a server-side optimizer with a parameter-wise momentum coefficient driven by the second moment, β1,t ∝ (1 − v_t/mean(v_t)). It drops FedAdam's 1/√v scaling, and clients keep running plain local SGD. The authors prove convergence for non-convex objectives with partial client participation.",
+    "results": "With ResNet-18 at 1000 rounds, FedAdamom reaches 88.93% on CIFAR-10, 57.58% on CIFAR-100 and 47.38% on Tiny-ImageNet. The best baselines reach 88.14%, 54.67% and 43.83%; FedAdam reaches 53.67% on CIFAR-100 and 41.75% on Tiny-ImageNet. It also needs fewer rounds to reach target accuracy (353 vs. 517 for 40% on Tiny-ImageNet) and posts small gains on the LEAF benchmarks (FEMNIST, CelebA, Shakespeare).",
+    "why_it_matters": "The insight of adapting momentum rather than the learning rate (Adai-style) applies broadly to optimizers, but the experiments are limited to small-scale federated vision and text tasks.",
+    "tags": [
+     "federated learning",
+     "optimization",
+     "generalization",
+     "adaptive optimizers"
+    ],
+    "tldr_zh": "FedAdamom 自适应调整动量而非学习率，提升异构联邦学习的泛化性和平坦极小值偏好。",
+    "problem_zh": "FedAdam 等自适应联邦优化器收敛更快，但在高度异构的数据下泛化提升不明显，其优化与泛化机制也缺乏理论解释。",
+    "method_zh": "作者用 diffusion theory 分析发现：自适应学习率有助于逃离鞍点，却削弱了对平坦极小值的偏好。FedAdamom 是服务器端优化器，用二阶矩驱动逐参数的动量系数 β1,t ∝ (1 − v_t/mean(v_t))，并去掉 1/√v 缩放；客户端仍运行普通的 local SGD。论文证明了非凸目标、部分客户端参与下的收敛性。",
+    "results_zh": "ResNet-18 训练 1000 轮后，FedAdamom 在 CIFAR-10、CIFAR-100、Tiny-ImageNet 上分别达到 88.93%、57.58%、47.38%，最佳基线分别为 88.14%、54.67%、43.83%；FedAdam 在 CIFAR-100 和 Tiny-ImageNet 上为 53.67% 和 41.75%。达到目标精度所需轮数更少（Tiny-ImageNet 达到 40% 需 353 轮，对比 517 轮），在 LEAF（FEMNIST、CelebA、Shakespeare）上也有小幅提升。",
+    "why_it_matters_zh": "“自适应动量而非学习率”的思路（类似 Adai）对优化器设计有普遍参考价值，但实验仅限于小规模联邦视觉和文本任务。"
+   },
+   "figure": null,
+   "url": "https://cvpr.thecvf.com/virtual/2026/oral/40272",
+   "pdf": null,
+   "code": "https://github.com/Tenshawn/FedAdamom",
+   "project": null,
+   "arxiv_id": null,
+   "venue": "CVPR 2026",
+   "short": "CVPR",
+   "col": "cvpr-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Award Candidate",
+   "evidence": "https://cvpr.thecvf.com/virtual/2026/events/AwardCandidates2026",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2602.02908",
+   "src": "columns",
+   "home": "view=columns&col=icml-2026&open=2602.02908",
+   "date": "2026",
+   "title": "A Random Matrix Perspective on the Consistency of Diffusion Models",
+   "authors": [
+    "Binxu Wang",
+    "Jacob A Zavatone-Veth",
+    "Cengiz Pehlevan"
+   ],
+   "abstract": "Diffusion models trained on different, non-overlapping subsets of a dataset often produce strikingly similar outputs when given the same noise seed. We trace this consistency to a simple linear effect: the shared Gaussian statistics across splits already predict much of the generated images. To formalize this, we develop a random matrix theory (RMT) framework that quantifies how finite datasets shape the expectation and variance of the learned denoiser and sampling map in the linear setting. For expectations, sampling variability acts as a renormalization of the noise level through a self-consistent relation $σ^2 \\mapsto κ(σ^2)$, explaining why limited data overshrink low-variance directions and pull samples toward the dataset mean. For fluctuations, our variance formulas reveal three key factors behind cross-split disagreement: \\textit{anisotropy} across eigenmodes, \\textit{inhomogeneity} across inputs, and overall scaling with dataset size. Extending deterministic-equivalence tools to fractional matrix powers further allows us to analyze entire sampling trajectories. The theory sharply predicts the behavior of linear diffusion models, and we validate its predictions on UNet and DiT architectures in their non-memorization regime, identifying where and how samples deviates across training data split. This provides a principled baseline for reproducibility in diffusion training, linking spectral properties of data to the stability of generative outputs.",
+   "summary": {
+    "tldr": "Random matrix theory explains why diffusion models trained on disjoint data splits generate near-identical samples from the same noise seed.",
+    "problem": "Diffusion models trained on different, non-overlapping subsets of a dataset often produce strikingly similar outputs from the same noise seed. There has been no principled account of why this happens, or of where and how the outputs differ.",
+    "method": "The authors attribute the consistency to a linear effect: the Gaussian statistics shared across splits already predict much of each generated image. They build a random matrix theory framework for linear denoisers that gives the expectation and variance of the learned denoiser and sampling map under finite data. In expectation, finite data acts like a renormalized noise level through a self-consistent map σ²→κ(σ²). They also extend deterministic-equivalence tools to fractional matrix powers so they can analyze whole sampling trajectories.",
+    "results": "Limited data over-shrinks low-variance directions and pulls samples toward the dataset mean. Disagreement between splits is driven by anisotropy across eigenmodes, inhomogeneity across inputs and overall scaling with dataset size. The abstract reports no numbers; it says the theory sharply predicts linear diffusion models, and its predictions are validated on UNet and DiT in the non-memorization regime.",
+    "why_it_matters": "It gives a principled baseline for reproducibility in diffusion training by linking the data spectrum to how stable generated outputs are, though the theory itself covers only linear models.",
+    "tags": [
+     "diffusion models",
+     "random matrix theory",
+     "generalization",
+     "learning theory"
+    ],
+    "tldr_zh": "用随机矩阵理论解释：在不相交数据子集上训练的扩散模型，给相同噪声种子时为何生成几乎一样的样本。",
+    "problem_zh": "在互不重叠的数据子集上分别训练的扩散模型，给同一个噪声种子时，生成结果往往惊人地相似。这一现象缺少理论解释，也不清楚样本在何处、以何种方式出现差异。",
+    "method_zh": "作者把这种一致性归结为一个线性效应：各子集共享的 Gaussian 统计量本身就能预测生成图像的大部分内容。他们针对线性去噪器建立随机矩阵理论（RMT）框架，刻画有限数据下学到的去噪器和采样映射的期望与方差。在期望层面，有限数据相当于通过自洽关系 σ²→κ(σ²) 对噪声水平做了重整化。此外，他们把 deterministic equivalence 工具推广到矩阵分数幂，从而能分析完整的采样轨迹。",
+    "results_zh": "数据有限时，低方差方向被过度收缩，样本被拉向数据集均值。不同子集之间的分歧由三个因素决定：各特征模之间的各向异性、不同输入之间的非均匀性，以及随数据集规模的整体缩放。摘要没有给出具体数值，只称该理论能准确预测线性扩散模型的行为，并在非记忆区间的 UNet 和 DiT 上验证了其预测。",
+    "why_it_matters_zh": "该工作把数据谱特性与生成结果的稳定性联系起来，为扩散模型训练的可复现性提供了有理论依据的基线；不过理论本身只覆盖线性模型。"
+   },
+   "figure": "https://arxiv.org/html/2602.02908v2/figs/Figure_consistency_motivation-01.png",
+   "url": "https://icml.cc/virtual/2026/oral/71191",
+   "pdf": "https://arxiv.org/pdf/2602.02908",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2602.02908",
+   "venue": "ICML 2026",
+   "short": "ICML",
+   "col": "icml-2026",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Outstanding Paper Honorable Mention",
+   "evidence": "https://icml.cc/virtual/2026/awards_detail",
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "neurips-2025:or-BSZqpqgqM0",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2025&open=or-BSZqpqgqM0",
+   "date": "2025",
+   "title": "Why Diffusion Models Don’t Memorize: The Role of Implicit Dynamical Regularization in Training",
+   "authors": [
+    "Tony Bonnaire",
+    "Raphaël Urfin",
+    "Giulio Biroli",
+    "Marc Mezard"
+   ],
+   "abstract": "Diffusion models have achieved remarkable success across a wide range of generative tasks. A key challenge is understanding the mechanisms that prevent their memorization of training data and allow generalization. In this work, we investigate the role of the training dynamics in the transition from generalization to memorization. Through extensive experiments and theoretical analysis, we identify two distinct timescales: an early time $\\tau_\\mathrm{gen}$ at which models begin to generate high-quality samples, and a later time $\\tau_\\mathrm{mem}$ beyond which memorization emerges. Crucially, we find that $\\tau_\\mathrm{mem}$ increases linearly with the training set size $n$, while $\\tau_\\mathrm{gen}$ remains constant. This creates a growing window of training times with $n$ where models generalize effectively, despite showing strong memorization if training continues beyond it. It is only when $n$ becomes larger than a model-dependent threshold that overfitting disappears at infinite training times. These findings reveal a form of implicit dynamical regularization in the training dynamics, which allow to avoid memorization even in highly overparameterized settings. Our results are supported by numerical experiments with standard U-Net architectures on realistic and synthetic datasets, and by a theoretical analysis using a tractable random features model studied in the high-dimensional limit.",
+   "summary": {
+    "tldr": "Diffusion models generalize early in training; memorization appears only after a time that grows linearly with dataset size.",
+    "problem": "Overparameterized diffusion models could in principle memorize their training data. What actually stops them from memorizing and lets them generalize is still poorly understood.",
+    "method": "The authors study how training dynamics drive the shift from generalization to memorization. They define two timescales: τ_gen, when the model starts producing high-quality samples, and τ_mem, after which memorization emerges. The claims rest on experiments with standard U-Nets on realistic and synthetic datasets, plus a high-dimensional theoretical analysis of a tractable random-features model.",
+    "results": "τ_mem grows linearly with training set size n, while τ_gen stays constant. This opens a window of good generalization that widens as n grows. Overfitting disappears even at infinite training time only once n passes a model-dependent threshold.",
+    "why_it_matters": "It gives a principled explanation, backed by theory, for why diffusion models generalize, with practical implications for training length and early stopping. It is analysis rather than a new method.",
+    "tags": [
+     "diffusion models",
+     "memorization",
+     "training dynamics",
+     "generalization theory"
+    ],
+    "tldr_zh": "扩散模型在训练早期就能泛化，开始记忆的时间随数据量 n 线性增长。",
+    "problem_zh": "过参数化的扩散模型理论上可以直接记住训练数据。究竟是什么机制阻止了记忆、让模型得以泛化，目前仍缺乏清楚的解释。",
+    "method_zh": "作者从训练动力学的角度，研究模型从泛化转向记忆的过程。他们定义了两个时间尺度：τ_gen 是模型开始生成高质量样本的时间，τ_mem 是记忆开始出现的时间。证据来自两方面：在真实和合成数据集上用标准 U-Net 做的实验，以及对一个可解析的 random features 模型在高维极限下的理论分析。",
+    "results_zh": "τ_mem 随训练集大小 n 线性增长，τ_gen 则基本不变，因此能有效泛化的训练时间窗口随 n 增大而变宽。只有当 n 超过一个与模型相关的阈值时，即使无限长时间训练也不会再过拟合。",
+    "why_it_matters_zh": "论文从理论上解释了扩散模型为何能泛化（即一种隐式的动力学正则化），对训练时长和 early stopping 有直接参考意义。不过它属于机理分析，并没有提出新方法。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=BSZqpqgqM0",
+   "pdf": "https://openreview.net/pdf?id=BSZqpqgqM0",
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "venue": "NeurIPS 2025",
+   "short": "NeurIPS",
+   "col": "neurips-2025",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Best Paper",
+   "evidence": "https://neurips.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2502.06768",
+   "src": "columns",
+   "home": "view=columns&col=icml-2025&open=2502.06768",
+   "date": "2025",
+   "title": "Train for the Worst, Plan for the Best: Understanding Token Ordering in Masked Diffusions",
+   "authors": [
+    "Jaeyeon Kim",
+    "Kulin Shah",
+    "Vasilis Kontonis",
+    "Sham M. Kakade",
+    "Sitan Chen"
+   ],
+   "abstract": "In recent years, masked diffusion models (MDMs) have emerged as a promising alternative approach for generative modeling over discrete domains. Compared to autoregressive models (ARMs), MDMs trade off complexity at training time with flexibility at inference time. At training time, they must learn to solve an exponentially large number of infilling problems, but at inference time, they can decode tokens in essentially arbitrary order. In this work we closely examine these two competing effects. On the training front, we theoretically and empirically demonstrate that MDMs indeed train on computationally intractable subproblems compared to their autoregressive counterparts. On the inference front, we show that a suitable strategy for adaptively choosing the token decoding order significantly enhances the capabilities of MDMs, allowing them to sidestep hard subproblems. On logic puzzles like Sudoku, we show that adaptive inference can boost solving accuracy in pretrained MDMs from $<7$\\% to $\\approx 90$\\%, even outperforming ARMs that were explicitly trained via teacher forcing to learn the right order of decoding.",
+   "summary": {
+    "tldr": "MDMs train on intractable infilling subproblems, but adaptive decoding order lets them avoid these, lifting Sudoku accuracy from <7% to ~90%.",
+    "problem": "Compared with autoregressive models, masked diffusion models (MDMs) face a trade-off. Training is harder because they must learn exponentially many infilling problems, but at inference they can decode tokens in any order. It is unclear how these two effects balance out.",
+    "method": "The authors show both theoretically and empirically that MDM training includes computationally intractable subproblems that ARMs never have to learn. They then study adaptive inference strategies that choose which token to decode next, so a pretrained MDM can steer around the hard subproblems at generation time.",
+    "results": "On logic puzzles like Sudoku, adaptive token ordering raises the solving accuracy of pretrained MDMs from <7% to ≈90%. This also beats ARMs explicitly trained with teacher forcing on the correct decoding order.",
+    "why_it_matters": "For anyone working on diffusion LLMs or reasoning, this gives a clear account of why decoding order matters, and adaptive decoding is a cheap inference-time fix. The evidence comes mainly from logic puzzles, so it may not carry over to general language tasks.",
+    "tags": [
+     "masked diffusion",
+     "discrete generative models",
+     "inference-time reasoning",
+     "llm decoding"
+    ],
+    "tldr_zh": "MDM训练面对难解的子问题，但自适应解码顺序能绕开它们，把Sudoku准确率从<7%提到约90%。",
+    "problem_zh": "与自回归模型相比，masked diffusion model（MDM）存在一个权衡：训练时要学习指数级数量的infilling问题，代价更高；推理时却可以按任意顺序解码。这两方面的效应如何此消彼长，目前还不清楚。",
+    "method_zh": "作者从理论和实验两方面证明，MDM训练中包含计算上难解的子问题，而ARM不需要学习这些。随后他们研究自适应选择下一个解码token的推理策略，让预训练好的MDM在生成时绕开这些难子问题。",
+    "results_zh": "在Sudoku等逻辑谜题上，自适应解码顺序把预训练MDM的解题准确率从<7%提升到约90%，还超过了用teacher forcing专门学习正确解码顺序的ARM。",
+    "why_it_matters_zh": "对研究diffusion LLM和推理的人来说，这篇工作清楚解释了解码顺序为什么重要，而自适应解码是一种低成本的推理时改进。不过实验证据主要来自逻辑谜题，能否推广到通用语言任务还不确定。"
+   },
+   "figure": "https://arxiv.org/html/2502.06768v3/Figures/figure_1_3.png",
+   "url": "https://openreview.net/forum?id=DjJmre5IkP",
+   "pdf": "https://openreview.net/pdf?id=DjJmre5IkP",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2502.06768",
+   "venue": "ICML 2025",
+   "short": "ICML",
+   "col": "icml-2025",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper",
+   "evidence": "https://icml.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "efficient-llm-systems",
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2501.19334",
+   "src": "columns",
+   "home": "view=columns&col=icml-2025&open=2501.19334",
+   "date": "2025",
+   "title": "The Value of Prediction in Identifying the Worst-Off",
+   "authors": [
+    "Unai Fischer-Abaigar",
+    "Christoph Kern",
+    "Juan Carlos Perdomo"
+   ],
+   "abstract": "Machine learning is increasingly used in government programs to identify and support the most vulnerable individuals, prioritizing assistance for those at greatest risk over optimizing aggregate outcomes. This paper examines the welfare impacts of prediction in equity-driven contexts, and how they compare to other policy levers, such as expanding bureaucratic capacity. Through mathematical models and a real-world case study on long-term unemployment amongst German residents, we develop a comprehensive understanding of the relative effectiveness of prediction in surfacing the worst-off. Our findings provide clear analytical frameworks and practical, data-driven tools that empower policymakers to make principled decisions when designing these systems.",
+   "summary": {
+    "tldr": "Models when better prediction versus more bureaucratic capacity best helps governments identify the worst-off, using German unemployment data.",
+    "problem": "Governments use ML to target aid to the most vulnerable people. It is unclear how much welfare better prediction actually adds when the goal is equity, and how that compares with other levers such as expanding program capacity.",
+    "method": "The authors build mathematical models of how well prediction surfaces the worst-off, compared with other policy levers like expanding bureaucratic capacity. They pair the models with a real-world case study on long-term unemployment among German residents.",
+    "results": "The abstract reports no numbers. It claims to offer analytical frameworks and practical, data-driven tools that help policymakers judge how effective prediction is relative to other interventions.",
+    "why_it_matters": "This is mainly a policy and algorithmic-fairness paper, so it is outside your core robotics/LLM interests, though its question of when better prediction is worth investing in applies more broadly.",
+    "tags": [
+     "algorithmic fairness",
+     "public policy",
+     "prediction"
+    ],
+    "tldr_zh": "建模比较提升预测与扩充行政能力在识别最弱势群体上的价值，以德国失业数据为例。",
+    "problem_zh": "政府越来越多地用ML识别最需要帮助的人。但在以公平为目标的场景中，更好的预测到底能带来多少福利提升，与扩充行政能力等其他政策手段相比孰优孰劣，目前尚不清楚。",
+    "method_zh": "作者建立数学模型，分析预测在识别最弱势个体上的效果，并与扩充行政能力等其他政策手段做比较；同时以德国居民长期失业问题为真实案例开展实证研究。",
+    "results_zh": "摘要未给出具体数字，只声称提供了清晰的分析框架和数据驱动的实用工具，帮助决策者判断预测相对于其他干预手段的效果。",
+    "why_it_matters_zh": "本文偏政策与算法公平方向，离你关注的机器人/LLM核心领域较远，但\"何时值得投入改进预测\"这一问题有一定普适意义。"
+   },
+   "figure": "https://arxiv.org/html/2501.19334v3/PAR_Gaussian_0.2.png",
+   "url": "https://openreview.net/forum?id=26JsumCG0z",
+   "pdf": "https://openreview.net/pdf?id=26JsumCG0z",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2501.19334",
+   "venue": "ICML 2025",
+   "short": "ICML",
+   "col": "icml-2025",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper",
+   "evidence": "https://icml.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2505.10465",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2025&open=2505.10465",
+   "date": "2025",
+   "title": "Superposition Yields Robust Neural Scaling",
+   "authors": [
+    "Yizhou Liu",
+    "Ziming Liu",
+    "Jeff Gore"
+   ],
+   "abstract": "The success of today's large language models (LLMs) depends on the observation that larger models perform better. However, the origin of this neural scaling law, that loss decreases as a power law with model size, remains unclear. We propose that representation superposition, meaning that LLMs represent more features than they have dimensions, can be a key contributor to loss and cause neural scaling. Based on Anthropic's toy model, we use weight decay to control the degree of superposition, allowing us to systematically study how loss scales with model size. When superposition is weak, the loss follows a power law only if data feature frequencies are power-law distributed. In contrast, under strong superposition, the loss generically scales inversely with model dimension across a broad class of frequency distributions, due to geometric overlaps between representation vectors. We confirmed that open-sourced LLMs operate in the strong superposition regime and have loss scaling inversely with model dimension, and that the Chinchilla scaling laws are also consistent with this behavior. Our results identify representation superposition as a central driver of neural scaling laws, providing insights into questions like when neural scaling laws can be improved and when they will break down.",
+   "summary": {
+    "tldr": "Representation superposition explains neural scaling: under strong superposition, loss scales inversely with model width, as in real LLMs.",
+    "problem": "LLM loss falls as a power law with model size, but nobody has clearly explained why. The paper asks whether superposition, where a model represents more features than it has dimensions, is behind it.",
+    "method": "The authors use Anthropic's toy model of superposition and tune weight decay to control how much superposition occurs, then measure how loss scales with model dimension. They compare weak and strong superposition across different feature-frequency distributions. They then check open-source LLMs and the Chinchilla scaling laws for the predicted behavior.",
+    "results": "With weak superposition, loss follows a power law only when feature frequencies are themselves power-law distributed. With strong superposition, loss scales as about 1/model dimension across a broad class of frequency distributions, because representation vectors overlap geometrically. Open-source LLMs appear to be in the strong-superposition regime, with loss inversely proportional to width, and the Chinchilla scaling laws agree with this. The abstract gives no other numbers.",
+    "why_it_matters": "It offers a mechanistic account of scaling laws that may indicate when scaling can be improved or will break down. The main evidence, however, comes from a toy model plus fits to real LLMs.",
+    "tags": [
+     "scaling laws",
+     "superposition",
+     "interpretability",
+     "llm theory"
+    ],
+    "tldr_zh": "表征叠加可解释scaling law：强叠加下loss与模型宽度成反比，真实LLM也是如此。",
+    "problem_zh": "LLM的loss随模型规模按幂律下降，但这一现象的成因尚不清楚。论文探讨：表征叠加（模型表示的特征数多于其维度）是否是背后的原因。",
+    "method_zh": "作者基于Anthropic的toy model，用weight decay调节叠加程度，系统测量loss如何随模型维度变化。他们在不同特征频率分布下对比弱叠加与强叠加两种情形，并在开源LLM和Chinchilla scaling laws上检验预测的规律。",
+    "results_zh": "弱叠加时，只有特征频率本身服从幂律分布，loss才呈幂律。强叠加时，由于表征向量之间存在几何重叠，在多种频率分布下loss都普遍约与模型维度成反比。开源LLM看起来处于强叠加区间，loss与宽度成反比，Chinchilla scaling laws也与此相符。摘要中没有给出其他数值。",
+    "why_it_matters_zh": "它从机制层面解释了scaling law，或许能说明scaling何时能被改进、何时会失效。不过主要证据来自toy model，再加上对真实LLM的拟合。"
+   },
+   "figure": "https://arxiv.org/html/2505.10465v4/Fig-1-2.png",
+   "url": "https://openreview.net/forum?id=knPz7gtjPW",
+   "pdf": "https://openreview.net/pdf?id=knPz7gtjPW",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2505.10465",
+   "venue": "NeurIPS 2025",
+   "short": "NeurIPS",
+   "col": "neurips-2025",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Best Paper Runner-up",
+   "evidence": "https://neurips.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2506.00557",
+   "src": "columns",
+   "home": "view=columns&col=icml-2025&open=2506.00557",
+   "date": "2025",
+   "title": "Score Matching with Missing Data",
+   "authors": [
+    "Josh Givens",
+    "Song Liu",
+    "Henry Reeve"
+   ],
+   "abstract": "Score matching is a vital tool for learning the distribution of data with applications across many areas including diffusion processes, energy based modelling, and graphical model estimation. Despite all these applications, little work explores its use when data is incomplete. We address this by adapting score matching (and its major extensions) to work with missing data in a flexible setting where data can be partially missing over any subset of the coordinates. We provide two separate score matching variations for general use, an importance weighting (IW) approach, and a variational approach. We provide finite sample bounds for our IW approach in finite domain settings and show it to have especially strong performance in small sample lower dimensional cases. Complementing this, we show our variational approach to be strongest in more complex high-dimensional settings which we demonstrate on graphical model estimation tasks on both real and simulated data.",
+   "summary": {
+    "tldr": "Adapts score matching to partially missing data via importance-weighting and variational methods, each suited to different regimes.",
+    "problem": "Score matching is widely used in diffusion models, energy-based modelling and graphical model estimation, but there has been little work on using it when data is incomplete. This paper targets the setting where any subset of coordinates may be missing.",
+    "method": "The authors adapt score matching and its major extensions to missing data in two ways. The first is an importance-weighting (IW) estimator. The second is a variational approach that handles the unobserved coordinates. For the IW approach in finite-domain settings, they give finite-sample bounds.",
+    "results": "The abstract gives no numbers. Qualitatively, the IW approach performs especially well with small samples in lower dimensions, while the variational approach does best in more complex high-dimensional settings. These claims are shown on graphical model estimation tasks with real and simulated data.",
+    "why_it_matters": "This is a useful statistical tool for training score-based or energy-based models on incomplete data, but it is mostly methodological and is evaluated on graphical model estimation rather than large-scale generative modelling.",
+    "tags": [
+     "score matching",
+     "missing data",
+     "energy-based models",
+     "graphical models"
+    ],
+    "tldr_zh": "将score matching推广到数据缺失场景，提出重要性加权与变分两种方法，各自适用于不同场景。",
+    "problem_zh": "score matching广泛用于扩散模型、能量模型和图模型估计，但在数据不完整时如何使用，此前研究很少。本文针对任意坐标子集都可能缺失的一般设定。",
+    "method_zh": "作者把score matching及其主要扩展推广到缺失数据场景，给出两种通用方案：一种是重要性加权（IW）估计，另一种是处理未观测坐标的变分方法。针对IW方法，作者在有限定义域设定下给出了有限样本误差界。",
+    "results_zh": "摘要没有给出具体数值。定性结论是：IW方法在小样本、低维情形下表现尤其好，变分方法则在更复杂的高维情形下最优。这些结论在真实数据和模拟数据的图模型估计任务上得到验证。",
+    "why_it_matters_zh": "这为在不完整数据上训练score-based或能量模型提供了实用的统计工具，但工作偏方法论，实验集中在图模型估计，没有涉及大规模生成模型。"
+   },
+   "figure": "https://arxiv.org/html/2506.00557v1/NormalCovariance.png",
+   "url": "https://openreview.net/forum?id=mBstuGUaXo",
+   "pdf": "https://openreview.net/pdf?id=mBstuGUaXo",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2506.00557",
+   "venue": "ICML 2025",
+   "short": "ICML",
+   "col": "icml-2025",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper",
+   "evidence": "https://icml.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2504.07951",
+   "src": "columns",
+   "home": "view=columns&col=iccv-2025&open=0ccce2037c",
+   "date": "2025",
+   "title": "Scaling Laws for Native Multimodal Models",
+   "authors": [
+    "Mustafa Shukor",
+    "Enrico Fini",
+    "Victor Guilherme Turrisi da Costa",
+    "Matthieu Cord",
+    "Joshua Susskind",
+    "Alaaeldin El-Nouby"
+   ],
+   "abstract": "Building general-purpose models that can effectively perceive the world through multimodal signals has been a long-standing goal. Current approaches involve integrating separately pre-trained components, such as connecting vision encoders to LLMs and continuing training on multimodal data. While such approaches exhibit remarkable sample efficiency, it remains an open question whether such late-fusion architectures are inherently superior. In this work, we revisit the architectural design of native multimodal models (NMMs)—those trained from the ground up on all modalities—and conduct an extensive scaling laws study, spanning 457 trained models with different architectures and training mixtures. Our investigation reveals no inherent advantage to late-fusion architectures over early-fusion ones, which do not rely on pre-trained image encoders or tokenizers. On the contrary, early-fusion exhibits stronger performance at lower parameter count, is more efficient to train, and is easier to deploy. Motivated by the strong performance of the early-fusion architectures, we show that incorporating Mixture of Experts (MoEs) allows models to learn modality-specific weights, significantly benefiting performance.",
+   "summary": {
+    "tldr": "A scaling-law study across 457 native multimodal models finds early fusion matches or beats late fusion, and MoE helps further.",
+    "problem": "Most multimodal models bolt pre-trained vision encoders onto LLMs (late fusion). Nobody had checked whether this design is actually better than training a single model from scratch on all modalities.",
+    "method": "The authors fit scaling laws to 457 native multimodal models, all trained from scratch on every modality, varying both architecture and data mixture. They compare early-fusion models, which use no pre-trained image encoder or tokenizer, against late-fusion models. They then add Mixture of Experts to early-fusion models so the network can learn modality-specific weights.",
+    "results": "Late fusion shows no inherent advantage. Early fusion performs better at lower parameter counts, is more efficient to train and is easier to deploy. Adding MoE improves performance significantly. The abstract gives no headline metrics beyond the 457-model count.",
+    "why_it_matters": "The study questions the standard vision-encoder-plus-LLM recipe and offers scaling evidence for early-fusion MoE backbones, which matters when choosing a design for future VLMs and VLAs.",
+    "tags": [
+     "scaling laws",
+     "multimodal models",
+     "mixture of experts",
+     "early fusion"
+    ],
+    "tldr_zh": "训练457个原生多模态模型做scaling law研究，发现early fusion不输late fusion，加MoE后更强。",
+    "problem_zh": "现有多模态模型大多是把预训练好的视觉编码器接到LLM上（late fusion）。但这种设计是否本身就更优，此前一直没有定论。",
+    "method_zh": "作者对457个从零开始、在所有模态上训练的原生多模态模型（NMM）拟合scaling law，覆盖不同架构和数据配比。重点比较不依赖预训练图像编码器或tokenizer的early fusion与late fusion，并在early fusion模型中引入MoE，让模型学到模态专属的权重。",
+    "results_zh": "late fusion没有表现出固有优势。early fusion在参数量较小时性能更好，训练更高效，也更容易部署；加入MoE后性能显著提升。除了模型数量457外，摘要没有给出具体指标数值。",
+    "why_it_matters_zh": "研究对\"视觉编码器+LLM\"这一主流做法提出了质疑，并用scaling证据支持early fusion+MoE架构，对设计下一代VLM和VLA的backbone有参考价值。"
+   },
+   "figure": "https://arxiv.org/html/2504.07951v4/3d_scaling_early.png",
+   "url": "https://iccv.thecvf.com/virtual/2025/oral/2880",
+   "pdf": "https://arxiv.org/pdf/2504.07951",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2504.07951",
+   "venue": "ICCV 2025",
+   "short": "ICCV",
+   "col": "iccv-2025",
+   "tier": "oral",
+   "tier_name": null,
+   "award": null,
+   "evidence": null,
+   "score": 7,
+   "year": 2025,
+   "topics": [
+    "multimodal-llms",
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2512.12567",
+   "src": "columns",
+   "home": "view=columns&col=neurips-2025&open=2512.12567",
+   "date": "2025",
+   "title": "Optimal Mistake Bounds for Transductive Online Learning",
+   "authors": [
+    "Zachary Chase",
+    "Steve Hanneke",
+    "Shay Moran",
+    "Jonathan Shafer"
+   ],
+   "abstract": "We resolve a 30-year-old open problem concerning the power of unlabeled data in online learning by tightly quantifying the gap between transductive and standard online learning. We prove that for every concept class $\\mathcal{H}$ with Littlestone dimension $d$, the transductive mistake bound is at least $\\Omega(\\sqrt{d})$. This establishes an exponential improvement over previous lower bounds of $\\Omega(\\log \\log d)$, $\\Omega(\\sqrt{\\log d})$, and $\\Omega(\\log d)$, respectively due to Ben-David, Kushilevitz, and Mansour (1995, 1997) and Hanneke, Moran, and Shafer (2023). We also show that our bound is tight: for every $d$, there exists a class of Littlestone dimension $d$ with transductive mistake bound $O(\\sqrt{d})$. Our upper bound also improves the previous best known upper bound of $(2/3) \\cdot d$ from Ben-David et al. (1997). These results demonstrate a quadratic gap between transductive and standard online learning, thereby highlighting the benefit of advanced access to the unlabeled instance sequence. This stands in stark contrast to the PAC setting, where transductive and standard learning exhibit similar sample complexities.",
+   "summary": {
+    "tldr": "Proves transductive online mistake bound is Θ(√d) for Littlestone dimension d, resolving a 30-year-old open problem.",
+    "problem": "How much does knowing the unlabeled instance sequence in advance (transductive online learning) reduce mistakes compared with standard online learning? Standard online learning needs Littlestone dimension d mistakes, but the gap was poorly understood for 30 years.",
+    "method": "The authors prove a lower bound of Ω(√d) on the transductive mistake bound that holds for every concept class with Littlestone dimension d. They then construct, for every d, a class whose transductive mistake bound is O(√d), so the lower bound is tight.",
+    "results": "The lower bound improves exponentially on the earlier bounds of Ω(log log d), Ω(√log d) and Ω(log d). The upper bound improves on the previous best of (2/3)·d from Ben-David et al. (1997). Together they show a quadratic gap between transductive and standard online learning, unlike the PAC setting, where the two have similar sample complexities.",
+    "why_it_matters": "This is a clean, definitive learning-theory result on the value of unlabeled data in online learning, but it is purely theoretical and has no direct link to robotics or LLM practice.",
+    "tags": [
+     "learning theory",
+     "online learning",
+     "littlestone dimension",
+     "transductive learning"
+    ],
+    "tldr_zh": "证明转导式在线学习错误界为Θ(√d)，解决了30年未决问题。",
+    "problem_zh": "在线学习中，如果提前知道无标签样本序列（转导式设置），能比标准在线学习少犯多少错？标准设置下的错误数等于Littlestone维度d，而两者之间的差距30年来一直没有刻画清楚。",
+    "method_zh": "作者证明：任何Littlestone维度为d的概念类，其转导式错误界至少为Ω(√d)。同时对每个d构造了一个转导式错误界为O(√d)的概念类，说明该下界是紧的。",
+    "results_zh": "新下界相比此前的Ω(log log d)、Ω(√log d)和Ω(log d)有指数级提升；上界也改进了Ben-David等人(1997)给出的(2/3)·d。由此说明转导式与标准在线学习之间存在平方级差距，而在PAC设置下两者的样本复杂度相近。",
+    "why_it_matters_zh": "这是关于无标签数据在在线学习中价值的干净、决定性的理论结果，但属于纯理论工作，与机器人或LLM实践没有直接关联。"
+   },
+   "figure": null,
+   "url": "https://openreview.net/forum?id=EoebmBe9fG",
+   "pdf": "https://openreview.net/pdf?id=EoebmBe9fG",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2512.12567",
+   "venue": "NeurIPS 2025",
+   "short": "NeurIPS",
+   "col": "neurips-2025",
+   "tier": "finalist",
+   "tier_name": null,
+   "award": "Best Paper Runner-up",
+   "evidence": "https://neurips.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  },
+  {
+   "id": "arxiv:2502.13228",
+   "src": "columns",
+   "home": "view=columns&col=icml-2025&open=2502.13228",
+   "date": "2025",
+   "title": "Conformal Prediction as Bayesian Quadrature",
+   "authors": [
+    "Jake C. Snell",
+    "Thomas L. Griffiths"
+   ],
+   "abstract": "As machine learning-based prediction systems are increasingly used in high-stakes situations, it is important to understand how such predictive models will perform upon deployment. Distribution-free uncertainty quantification techniques such as conformal prediction provide guarantees about the loss black-box models will incur even when the details of the models are hidden. However, such methods are based on frequentist probability, which unduly limits their applicability. We revisit the central aspects of conformal prediction from a Bayesian perspective and thereby illuminate the shortcomings of frequentist guarantees. We propose a practical alternative based on Bayesian quadrature that provides interpretable guarantees and offers a richer representation of the likely range of losses to be observed at test time.",
+   "summary": {
+    "tldr": "Recasts conformal prediction as Bayesian quadrature, which gives interpretable guarantees and full distributions over test-time loss.",
+    "problem": "Conformal prediction gives distribution-free guarantees on the loss of black-box models. Those guarantees rest on frequentist probability, which the authors argue limits how widely they apply and how easily they can be interpreted.",
+    "method": "The authors look again at the core parts of conformal prediction from a Bayesian point of view to show where frequentist guarantees fall short. They then propose a practical alternative that uses Bayesian quadrature. Instead of giving only a marginal coverage guarantee, it represents the likely range of losses at test time.",
+    "results": "The abstract reports no numbers. It claims qualitatively that the method gives interpretable guarantees and a richer picture of the losses likely to be seen at deployment.",
+    "why_it_matters": "This is a conceptual rethink of distribution-free uncertainty quantification, relevant to deploying models and LLMs safely. The abstract shows no empirical scale and no robotics or LLM experiments.",
+    "tags": [
+     "conformal prediction",
+     "uncertainty quantification",
+     "bayesian methods"
+    ],
+    "tldr_zh": "用Bayesian quadrature重新解释conformal prediction，给出可解释的保证和测试损失分布。",
+    "problem_zh": "Conformal prediction能对黑盒模型的损失给出distribution-free保证，但它建立在频率学派概率之上。作者认为这限制了它的适用范围，也让保证不易解释。",
+    "method_zh": "作者从贝叶斯视角重新审视conformal prediction的核心要素，指出频率学派保证的不足。在此基础上提出一种基于Bayesian quadrature的实用替代方法：它不只给出边际覆盖率保证，还刻画测试时损失可能落在的范围。",
+    "results_zh": "摘要没有给出具体数值。作者定性地称，该方法的保证可解释，并能更完整地描述部署时可能出现的损失。",
+    "why_it_matters_zh": "这是对distribution-free不确定性量化的理论性反思，与安全部署模型（包括LLM）相关。不过摘要中看不到大规模实证，也没有机器人或LLM相关实验。"
+   },
+   "figure": "https://arxiv.org/html/2502.13228v2/figures/bernstein5_v3.png",
+   "url": "https://openreview.net/forum?id=PNmkjIzHB7",
+   "pdf": "https://openreview.net/pdf?id=PNmkjIzHB7",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2502.13228",
+   "venue": "ICML 2025",
+   "short": "ICML",
+   "col": "icml-2025",
+   "tier": "best",
+   "tier_name": null,
+   "award": "Outstanding Paper",
+   "evidence": "https://icml.cc/virtual/2025/awards_detail",
+   "score": null,
+   "year": 2025,
+   "topics": [
+    "ml-learning-theory"
+   ]
+  }
+ ]
+}
