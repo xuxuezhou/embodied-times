@@ -1,4 +1,4 @@
-"""Send the day's headline and top picks as a Web Push notification to every subscribed device."""
+"""Web Push to every subscribed device: the day's headline and top picks, or a paper just added to the library."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import logging
 import os
 from datetime import date
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 log = logging.getLogger(__name__)
 
@@ -36,6 +36,22 @@ def render_push(day: dict, cfg: dict) -> dict:
         "body": body,
         "url": f"{site}/?date={day['date']}",
         "tag": f"digest-{day['date']}",  # a resend replaces the day's notification instead of stacking a second one
+        "icon": f"{site}/icons/icon-192.png",
+        "badge": f"{site}/icons/badge-96.png",
+    }
+
+
+def render_library_push(entry: dict, cfg: dict) -> dict:
+    """The notification for a paper added to the library: its short title, its TL;DR, a tap opens its summary."""
+    site = cfg["site"]["url"].rstrip("/")
+    s = entry["summary"]
+    zh = bool(s.get("tldr_zh"))
+    body = s["tldr_zh"] if zh else s["tldr"]
+    return {
+        "title": f"{'已收录' if zh else 'Added'} · {_short(entry['title'])}",
+        "body": body if len(body) <= MAX_BODY else body[: MAX_BODY - 1].rstrip() + "…",
+        "url": f"{site}/?view=library&open={quote(entry['id'], safe='')}",
+        "tag": f"library-{entry['id']}",  # a resubmission replaces the paper's notification
         "icon": f"{site}/icons/icon-192.png",
         "badge": f"{site}/icons/badge-96.png",
     }

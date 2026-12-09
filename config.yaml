@@ -35,6 +35,11 @@ summary:
   model: opus                     # writes the detailed summaries and the daily overview
   effort: medium
 
+# Papers you add yourself, any time, from the page's Add paper button (a GitHub issue the add-paper workflow reads).
+library:
+  model: opus                     # identifies the paper with web search, then summarizes it from the paper itself
+  effort: medium
+
 email:
   enabled: false                  # turned off in favor of push; set true to email again (needs the SMTP secrets)
   top_n: 15                       # papers listed in the email (the page shows all top_n)

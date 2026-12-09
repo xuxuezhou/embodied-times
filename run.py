@@ -8,6 +8,9 @@ Usage:
   python run.py --check [FILE]     # only say whether a new day is ready to build (new=true|false); save the feed to FILE
   python run.py --deliver          # deliver the latest saved day through every enabled channel, once the site lists it
   python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
+  python run.py --add-paper        # add the paper a GitHub issue submits (ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY) to the library
+  python run.py --upsert FILE      # write a saved library entry (from --add-paper's ENTRY_FILE) into docs/data/library.json
+  python run.py --deliver-paper ID # push the library paper ID, once the published site lists it
 """
 
 from __future__ import annotations
@@ -25,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from digest import fetch, llm, mailer, notify
+from digest import fetch, library, llm, mailer, notify
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data"
@@ -113,19 +116,20 @@ def latest_day() -> dict:
     return json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
 
 
-def wait_for_site(date: str, cfg: dict, timeout: int = 600) -> None:
-    """Wait until the published site lists the day, so a tap on the notification opens it and not the day before."""
-    url = cfg["site"]["url"].rstrip("/") + "/data/index.json"
+def wait_for_site(cfg: dict, path: str, listed, what: str, timeout: int = 600) -> None:
+    """Wait until the published site's data file `path` passes `listed`, so a tap on the notification opens the new
+    content and not what was there before."""
+    url = cfg["site"]["url"].rstrip("/") + "/" + path
     deadline = time.monotonic() + timeout
     while True:
         try:
             with urllib.request.urlopen(f"{url}?t={time.time():.0f}", timeout=20) as r:  # the query skips the CDN cache
-                if any(d["date"] == date for d in json.load(r)["days"]):
+                if listed(json.load(r)):
                     return
         except Exception as e:
             log.info("waiting for %s: %s", url, e)
         if time.monotonic() > deadline:
-            log.warning("%s still does not list %s after %d s; delivering anyway", url, date, timeout)
+            log.warning("%s still does not list %s after %d s; delivering anyway", url, what, timeout)
             return
         time.sleep(15)
 
@@ -137,6 +141,36 @@ def deliver(day: dict, cfg: dict) -> None:
     if cfg["email"]["enabled"]:
         mailer.send_email(*mailer.render_email(day, cfg))
         log.info("email sent")
+
+
+def add_paper(cfg: dict) -> int:
+    """Add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE and ISSUE_BODY submits. Writes the entry to
+    $ENTRY_FILE and the reply for the issue to $REPLY_FILE when they are set, and the id and status to $GITHUB_OUTPUT."""
+    env = os.environ
+    try:
+        entry, new = library.add_from_issue(int(env["ISSUE_NUMBER"]), env.get("ISSUE_TITLE", ""), env.get("ISSUE_BODY", ""), cfg)
+    except (library.LibraryError, llm.ClaudeError) as e:
+        log.error("could not add the paper: %s", e)
+        if env.get("REPLY_FILE"):
+            Path(env["REPLY_FILE"]).write_text(library.failure_reply(str(e)))
+        return 1
+    if env.get("ENTRY_FILE"):
+        Path(env["ENTRY_FILE"]).write_text(json.dumps(entry, ensure_ascii=False, indent=1))
+    if env.get("REPLY_FILE"):
+        Path(env["REPLY_FILE"]).write_text(library.reply(entry, new, cfg))
+    set_output("id", entry["id"])
+    set_output("status", "new" if new else "updated")
+    print(f"{'added' if new else 'updated'} {entry['id']}: {entry['title']}")
+    return 0
+
+
+def deliver_paper(pid: str, cfg: dict) -> None:
+    """Push the library paper `pid` once the published library.json holds this version of it."""
+    entry = next(p for p in library.load()["papers"] if p["id"] == pid)
+    wait_for_site(cfg, "data/library.json",
+                  lambda lib: any(p["id"] == pid and p["issue"] == entry["issue"] for p in lib["papers"]), pid)
+    if cfg["push"]["enabled"]:
+        notify.send_push(notify.render_library_push(entry, cfg), cfg["push"]["subject"])
 
 
 def resummarize(date: str, cfg: dict) -> None:
@@ -169,15 +203,30 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
     ap.add_argument("--resummarize", nargs="?", const="latest", metavar="DATE",
                     help="rewrite the summaries and overview of a saved day (default: latest); delivers nothing")
+    ap.add_argument("--add-paper", action="store_true",
+                    help="add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY submits to the library")
+    ap.add_argument("--upsert", type=Path, metavar="FILE", help="write a saved library entry into docs/data/library.json")
+    ap.add_argument("--deliver-paper", metavar="ID", help="push the library paper ID, once the published site lists it")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
 
     if args.deliver:
         day = latest_day()
-        wait_for_site(day["date"], cfg)
+        wait_for_site(cfg, "data/index.json", lambda index: any(d["date"] == day["date"] for d in index["days"]), day["date"])
         deliver(day, cfg)
         log.info("delivered %s", day["date"])
+        return 0
+
+    if args.add_paper:
+        return add_paper(cfg)
+    if args.upsert:
+        entry, new = library.upsert(json.loads(args.upsert.read_text()))
+        log.info("%s %s in docs/data/library.json", "added" if new else "updated", entry["id"])
+        return 0
+    if args.deliver_paper:
+        deliver_paper(args.deliver_paper, cfg)
+        log.info("delivered %s", args.deliver_paper)
         return 0
 
     if args.resummarize:
