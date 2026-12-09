@@ -28,12 +28,14 @@
    "pdf": "https://openreview.net/pdf?id=aSUNzvEJIf",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2506.05168",
    "doi": null,
    "published": null,
    "abstract": "Multi-part assembly poses significant challenges for robotic systems to execute long-horizon, contact-rich manipulation with generalization across complex geometries. We present a dual-arm robotic system capable of end-to-end planning and control for autonomous assembly of general multi-part objects. For planning over long horizons, we develop hierarchies of precedence, sequence, grasp, and motion planning with automated fixture generation, enabling general multi-step assembly on any dual-arm robots. The planner is made efficient through a parallelizable design and is optimized for downstream control stability. For contact-rich assembly steps, we propose a lightweight reinforcement learning framework that trains generalist policies across object geometries, assembly directions, and grasp poses, guided by equivaraiance and residual actions obtained from the plan. These policies transfer zero-shot to the real world and achieve 80% success rates. For systematic evaluation, we propose a benchmark suite of multi-part assemblies resembling industrial and daily objects across diverse categories and geometries. By integrating efficient global planning and robust local control, we demonstrate the first system to achieve complete and generalizable real-world multi-part assembly without domain knowledge or human demonstrations.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2506.05168v1/overview_new.png",
    "score": null,
    "score_reason": "",
    "source": "https://openreview.net/forum?id=aSUNzvEJIf",
@@ -55,7 +57,8 @@
     "method_zh": "规划部分是一个可并行的分层规划器，依次做优先级、装配顺序、抓取和运动规划，能自动生成夹具，并针对下游控制的稳定性做了优化。接触密集的装配步骤交给一个轻量级RL框架，训练出的通用策略能覆盖不同几何形状、装配方向和抓取位姿。训练中利用了等变性，并以规划结果作为基础动作、策略只学残差。",
     "results_zh": "策略从仿真zero-shot迁移到真机，成功率为80%。作者还提出了一个基准，收录了仿照工业件和日常物品设计的多零件装配任务，并称这是首个能在真实世界完整完成、且可泛化的多零件装配系统。",
     "why_it_matters_zh": "这项工作有力地说明了规划与sim-to-real RL结合后，能在不用示教的情况下完成长时序双臂操作，同时还提供了新的基准。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-MpJTyAqA0t",
@@ -77,12 +80,14 @@
    "pdf": "https://openreview.net/pdf?id=MpJTyAqA0t",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.20829",
    "doi": null,
    "published": null,
    "abstract": "Robotic loco-manipulation tasks often involve contact-rich interactions with the environment, requiring the joint modeling of contact force and robot position. However, recent visuomotor policies often focus solely on position or force control, overlooking their integration. In this work, we propose a unified policy for legged robots that jointly models force and position control learned without reliance on force sensors. By simulating diverse combinations of active position and force commands alongside external disturbances force, we use reinforcement learning to learn a policy that estimates forces from the robot's historical states and compensates for them through position and velocity adjustments. Such a policy enables a wide range of manipulation behaviors under varying combinations of force and position inputs, including position tracking, force application, force tracking, and compliant robot behaviors. Additionally, we demonstrate that the learned policy enhances trajectory-based imitation learning pipelines by incorporating essential contact information through its force estimation module, achieving approximately ~39.5% higher success rates across four challenging contact-rich manipulation tasks compared to position-control policies. Extensive experiments on both a quadrupedal mobile manipulation platform and a humanoid validate the versatility and robustness of the proposed policy across diverse scenarios.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2505.20829v2/pipeline_v2.png",
    "score": null,
    "score_reason": "",
    "source": "https://openreview.net/forum?id=MpJTyAqA0t",
@@ -104,7 +109,8 @@
     "method_zh": "在仿真中随机组合主动的位置指令、力指令和外部扰动力，用 RL 训练策略：它从机器人的历史状态估计接触力，再通过调整位置和速度来补偿。同一个策略即可实现位置跟踪、施力、力跟踪和柔顺行为。其力估计模块还能为基于轨迹的模仿学习 pipeline 提供接触信息。",
     "results_zh": "将力估计接入模仿学习后，在四个接触丰富的操作任务上，成功率比纯位置控制策略高约 39.5%。方法在四足移动操作平台和人形机器人上都完成了验证。",
     "why_it_matters_zh": "它为足式 loco-manipulation 和模仿学习提供了一种不依赖传感器的实用力感知方案，并在两种真实机器人平台上做了验证。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2505.03729",
@@ -164,85 +170,6 @@
    }
   },
   {
-   "id": "or-vlhoswksBO",
-   "column": "corl-2025",
-   "tier": "finalist",
-   "award": "Award Finalist",
-   "evidence": "https://2025.corl.org/program/awards",
-   "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
-   "authors": [
-    "Kevin Black",
-    "Noah Brown",
-    "James Darpinian",
-    "Karan Dhabalia",
-    "Danny Driess",
-    "Adnan Esmail",
-    "Michael Robert Equi",
-    "Chelsea Finn",
-    "Niccolo Fusai",
-    "Manuel Y. Galliker",
-    "Dibya Ghosh",
-    "Lachy Groom",
-    "Karol Hausman",
-    "brian ichter",
-    "Szymon Jakubczak",
-    "Tim Jones",
-    "Liyiming Ke",
-    "Devin LeBlanc",
-    "Sergey Levine",
-    "Adrian Li-Bell",
-    "Mohith Mothukuri",
-    "Suraj Nair",
-    "Karl Pertsch",
-    "Allen Z. Ren",
-    "Lucy Xiaoyang Shi",
-    "Laura Smith",
-    "Jost Tobias Springenberg",
-    "Kyle Stachowicz",
-    "James Tanner",
-    "Quan Vuong",
-    "Homer Walke",
-    "Anna Walling",
-    "Haohuan Wang",
-    "Lili Yu",
-    "Ury Zhilinsky"
-   ],
-   "venue": "CoRL 2025",
-   "year": 2025,
-   "url": "https://openreview.net/forum?id=vlhoswksBO",
-   "pdf": "https://openreview.net/pdf?id=vlhoswksBO",
-   "code": null,
-   "project": null,
-   "arxiv_id": null,
-   "doi": null,
-   "published": null,
-   "abstract": "In order for robots to be useful, they must perform practically relevant tasks in the real world, outside of the lab. While vision-language-action (VLA) models have demonstrated impressive results for end-to-end robot control, it remains an open question how far such models can generalize in the wild. We describe $\\pi_{0.5}$, a new model based on $\\pi_0$ that uses co-training on heterogeneous tasks to enable broad generalization. $\\pi_{0.5}$ uses data from multiple robots, high-level semantic prediction, web data, and other sources to enable broadly generalizable real-world robotic manipulation. Our system uses a combination of co-training and hybrid multi-modal examples that combine image observations, language commands, object detections, semantic subtask prediction, and low-level actions. Our experiments show that this kind of knowledge transfer is essential for effective generalization, and we demonstrate for the first time that an end-to-end learning-enabled robotic system can perform long-horizon and dexterous manipulation skills, such as cleaning a kitchen or bedroom, in entirely new homes.",
-   "categories": [],
-   "figure": null,
-   "score": null,
-   "score_reason": "",
-   "source": "https://openreview.net/forum?id=vlhoswksBO",
-   "added": "2026-12-09T08:31:34+00:00",
-   "summary": {
-    "tldr": "π0.5 extends π0 with heterogeneous co-training so a VLA can do long-horizon household manipulation in homes it never saw.",
-    "problem": "VLA models give strong end-to-end robot control, but it's still unclear how well they generalize outside the lab, in real environments they haven't seen.",
-    "method": "Built on π0, π0.5 is co-trained on heterogeneous sources: data from multiple robots, high-level semantic subtask prediction, web data and other sources. Hybrid multi-modal training examples combine image observations, language commands, object detections, semantic subtask predictions and low-level actions in one model, so knowledge transfers across tasks and embodiments.",
-    "results": "The abstract reports no numbers. It claims that knowledge transfer from co-training is essential for generalization, and that this is the first end-to-end learned robot system to perform long-horizon, dexterous tasks such as cleaning a kitchen or bedroom in entirely new homes.",
-    "why_it_matters": "This is a flagship VLA from Physical Intelligence and offers a co-training recipe for open-world generalization, but the abstract gives only qualitative claims, so judge the evidence from the full paper.",
-    "tags": [
-     "vla",
-     "robot manipulation",
-     "co-training",
-     "generalization"
-    ],
-    "tldr_zh": "π0.5通过异构数据co-training，让VLA在全新家庭中完成长时程操作。",
-    "problem_zh": "VLA模型在端到端机器人控制上效果亮眼，但走出实验室后，在没见过的真实环境里能泛化到什么程度，目前仍不清楚。",
-    "method_zh": "π0.5在π0的基础上，用异构数据做co-training，数据来源包括多种机器人的数据、高层语义子任务预测、web数据等。训练时使用混合多模态样本，把图像观测、语言指令、目标检测、语义子任务预测和低层动作放进同一个模型，实现跨任务、跨本体的知识迁移。",
-    "results_zh": "摘要没有给出具体数字。论文称co-training带来的知识迁移是有效泛化的关键，并且首次展示了端到端学习的机器人系统能在完全陌生的家庭中完成长时程、灵巧的操作任务，例如打扫厨房或卧室。",
-    "why_it_matters_zh": "这是Physical Intelligence的代表性VLA工作，给出了一套面向开放世界泛化的co-training方案；不过摘要只有定性结论，证据强弱需要看正文。"
-   }
-  },
-  {
    "id": "or-XrgRvBklWu",
    "column": "corl-2025",
    "tier": "finalist",
@@ -264,12 +191,14 @@
    "pdf": "https://openreview.net/pdf?id=XrgRvBklWu",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.21864",
    "doi": null,
    "published": null,
    "abstract": "We present DexUMI - a data collection and policy learning framework that uses the human hand as the natural interface to transfer dexterous manipulation skills to various robot hands. DexUMI incorporates hardware and software adaptations to minimize the embodiment gap between the human hand and various robot hands. The hardware adaptation bridges the kinematics gap with a wearable hand exoskeleton. It allows direct haptic feedback in manipulation data collection and adapts human motion to feasible robot hand motion. Our software adaptation bridges the visual gap by replacing the human hand in video data with high-fidelity robot hand inpainting. We demonstrate DexUMI's capabilities through comprehensive real-world experiments on two different dexterous robot hand hardware platforms, achieving an average task success rate of 86\\%.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2505.21864v3/Teaser.png",
    "score": null,
    "score_reason": "",
    "source": "https://openreview.net/forum?id=XrgRvBklWu",
@@ -291,7 +220,8 @@
     "method_zh": "硬件上用可穿戴手部外骨骼弥合运动学差距：采集数据时操作者能直接获得触觉反馈，人手动作也被限制在机器人手可执行的范围内。软件上把视频中的人手替换成高保真修补（inpainting）出的机器人手，弥合视觉差距，使训练出的策略能迁移到真机上。",
     "results_zh": "在两种不同的灵巧机器人手平台上做了全面的真实世界实验，平均任务成功率为86%。",
     "why_it_matters_zh": "它提供了一种无需遥操作、可扩展、适用于多种机器人手的灵巧操作数据采集方案；需要注意的是，每种机器人手很可能都要配套设计专门的外骨骼。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2509.23745",
@@ -366,12 +296,15 @@
    "pdf": "https://openreview.net/pdf?id=jU7AbGq3se",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2506.15799",
    "doi": null,
    "published": null,
    "abstract": "Robotic control policies learned from human demonstrations have achieved impressive results in many real-world applications. However, in scenarios where initial performance is not satisfactory, as is often the case in novel open-world settings, such behavioral cloning (BC)-learned policies typically require collecting additional human demonstrations to further improve their behavior---an expensive and time-consuming process. In contrast, reinforcement learning (RL) holds the promise of enabling autonomous online policy improvement, but often falls short of achieving this due to the large number of samples it typically requires. In this work we take steps towards enabling fast autonomous adaptation of BC-trained policies via efficient real-world RL. Focusing in particular on diffusion policies---a state-of-the-art BC methodology---we propose *diffusion steering via reinforcement learning* (DSRL): adapting the BC policy by running RL over its latent-noise space. We show that DSRL is highly sample efficient, requires only black-box access to the BC policy, and enables effective real-world autonomous policy improvement. Furthermore, DSRL avoids many of the challenges associated with finetuning diffusion policies, obviating the need to modify the weights of the base policy at all. We demonstrate DSRL on simulated benchmarks, real-world robotic tasks, and for adapting pretrained generalist policies, illustrating its sample efficiency and effective performance at real-world policy improvement.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "figure": "https://arxiv.org/html/2506.15799v2/paper_figure_pi0.png",
    "score": null,
    "score_reason": "",
    "source": "https://openreview.net/forum?id=jU7AbGq3se",
@@ -393,7 +326,8 @@
     "method_zh": "DSRL（diffusion steering via RL）完全不改BC策略的权重，而是训练一个RL策略来选择输入diffusion采样器的latent噪声，借此引导输出动作。这种方法只需要对基础策略的黑盒访问，因此也能用来适配预训练的通用策略。",
     "results_zh": "作者在仿真benchmark、真实机器人任务和预训练通用策略适配三类场景中验证了DSRL，称其样本效率高、能有效实现真实世界中的自主策略改进。摘要没有给出具体数值。",
     "why_it_matters_zh": "这是一种不改权重、简单易用的办法，可以用真实世界RL提升diffusion或VLA策略，对机器人基础模型的post-training很有参考价值。主要局限是只能得到基础策略本身生成得出的动作。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-a9RXjOt5bU",
@@ -421,12 +355,15 @@
    "pdf": "https://openreview.net/pdf?id=a9RXjOt5bU",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2507.02864",
    "doi": null,
    "published": null,
    "abstract": "Robots must integrate multiple sensory modalities to act effectively in the real world. Yet, learning such multimodal policies at scale remains challenging. Simulation offers a viable solution, but while vision has benefited from high-fidelity simulators, other modalities (e.g. sound) can be notoriously difficult to simulate. As a result, sim-to-real transfer has succeeded primarily in vision-based tasks, with multimodal transfer still largely unrealized. In this work, we tackle these challenges by introducing MultiGen, a framework that integrates large-scale generative models into traditional physics simulators, enabling multisensory simulation. We showcase our framework on the dynamic task of robot pouring, which inherently relies on multimodal feedback. By synthesizing realistic audio conditioned on simulation video, our method enables training on rich audiovisual trajectories---without any real robot data. We demonstrate effective zero-shot transfer to real-world pouring with novel containers and liquids, highlighting the potential of generative modeling to both simulate hard-to-model modalities and close the multimodal sim-to-real gap.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "figure": "https://arxiv.org/html/2507.02864v2/teaser.png",
    "score": null,
    "score_reason": "",
    "source": "https://openreview.net/forum?id=a9RXjOt5bU",
@@ -448,7 +385,91 @@
     "method_zh": "MultiGen把大规模生成模型接入传统物理仿真器，让仿真能输出多种感官信号。它以仿真视频为条件合成逼真音频，从而得到丰富的视听轨迹，训练策略时完全不需要真实机器人数据。该框架在机器人倒水任务上做了验证，这一动态任务本身就依赖多模态反馈。",
     "results_zh": "作者报告在真实倒水任务中实现了有效的零样本迁移，并能泛化到新容器和新液体。摘要没有给出定量指标。",
     "why_it_matters_zh": "这项工作表明，在sim-to-real中可以用生成模型替代难以建模的传感器物理过程，但目前只在倒水这一个任务上做了验证。"
-   }
+   },
+   "arxiv_checked": true
+  },
+  {
+   "id": "or-vlhoswksBO",
+   "column": "corl-2025",
+   "tier": "finalist",
+   "award": "Award Finalist",
+   "evidence": "https://2025.corl.org/program/awards",
+   "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+   "authors": [
+    "Kevin Black",
+    "Noah Brown",
+    "James Darpinian",
+    "Karan Dhabalia",
+    "Danny Driess",
+    "Adnan Esmail",
+    "Michael Robert Equi",
+    "Chelsea Finn",
+    "Niccolo Fusai",
+    "Manuel Y. Galliker",
+    "Dibya Ghosh",
+    "Lachy Groom",
+    "Karol Hausman",
+    "brian ichter",
+    "Szymon Jakubczak",
+    "Tim Jones",
+    "Liyiming Ke",
+    "Devin LeBlanc",
+    "Sergey Levine",
+    "Adrian Li-Bell",
+    "Mohith Mothukuri",
+    "Suraj Nair",
+    "Karl Pertsch",
+    "Allen Z. Ren",
+    "Lucy Xiaoyang Shi",
+    "Laura Smith",
+    "Jost Tobias Springenberg",
+    "Kyle Stachowicz",
+    "James Tanner",
+    "Quan Vuong",
+    "Homer Walke",
+    "Anna Walling",
+    "Haohuan Wang",
+    "Lili Yu",
+    "Ury Zhilinsky"
+   ],
+   "venue": "CoRL 2025",
+   "year": 2025,
+   "url": "https://openreview.net/forum?id=vlhoswksBO",
+   "pdf": "https://openreview.net/pdf?id=vlhoswksBO",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2504.16054",
+   "doi": null,
+   "published": null,
+   "abstract": "In order for robots to be useful, they must perform practically relevant tasks in the real world, outside of the lab. While vision-language-action (VLA) models have demonstrated impressive results for end-to-end robot control, it remains an open question how far such models can generalize in the wild. We describe $\\pi_{0.5}$, a new model based on $\\pi_0$ that uses co-training on heterogeneous tasks to enable broad generalization. $\\pi_{0.5}$ uses data from multiple robots, high-level semantic prediction, web data, and other sources to enable broadly generalizable real-world robotic manipulation. Our system uses a combination of co-training and hybrid multi-modal examples that combine image observations, language commands, object detections, semantic subtask prediction, and low-level actions. Our experiments show that this kind of knowledge transfer is essential for effective generalization, and we demonstrate for the first time that an end-to-end learning-enabled robotic system can perform long-horizon and dexterous manipulation skills, such as cleaning a kitchen or bedroom, in entirely new homes.",
+   "categories": [
+    "cs.LG",
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2504.16054v1/final_fig2.png",
+   "score": null,
+   "score_reason": "",
+   "source": "https://openreview.net/forum?id=vlhoswksBO",
+   "added": "2026-12-09T08:31:34+00:00",
+   "summary": {
+    "tldr": "π0.5 extends π0 with heterogeneous co-training so a VLA can do long-horizon household manipulation in homes it never saw.",
+    "problem": "VLA models give strong end-to-end robot control, but it's still unclear how well they generalize outside the lab, in real environments they haven't seen.",
+    "method": "Built on π0, π0.5 is co-trained on heterogeneous sources: data from multiple robots, high-level semantic subtask prediction, web data and other sources. Hybrid multi-modal training examples combine image observations, language commands, object detections, semantic subtask predictions and low-level actions in one model, so knowledge transfers across tasks and embodiments.",
+    "results": "The abstract reports no numbers. It claims that knowledge transfer from co-training is essential for generalization, and that this is the first end-to-end learned robot system to perform long-horizon, dexterous tasks such as cleaning a kitchen or bedroom in entirely new homes.",
+    "why_it_matters": "This is a flagship VLA from Physical Intelligence and offers a co-training recipe for open-world generalization, but the abstract gives only qualitative claims, so judge the evidence from the full paper.",
+    "tags": [
+     "vla",
+     "robot manipulation",
+     "co-training",
+     "generalization"
+    ],
+    "tldr_zh": "π0.5通过异构数据co-training，让VLA在全新家庭中完成长时程操作。",
+    "problem_zh": "VLA模型在端到端机器人控制上效果亮眼，但走出实验室后，在没见过的真实环境里能泛化到什么程度，目前仍不清楚。",
+    "method_zh": "π0.5在π0的基础上，用异构数据做co-training，数据来源包括多种机器人的数据、高层语义子任务预测、web数据等。训练时使用混合多模态样本，把图像观测、语言指令、目标检测、语义子任务预测和低层动作放进同一个模型，实现跨任务、跨本体的知识迁移。",
+    "results_zh": "摘要没有给出具体数字。论文称co-training带来的知识迁移是有效泛化的关键，并且首次展示了端到端学习的机器人系统能在完全陌生的家庭中完成长时程、灵巧的操作任务，例如打扫厨房或卧室。",
+    "why_it_matters_zh": "这是Physical Intelligence的代表性VLA工作，给出了一套面向开放世界泛化的co-training方案；不过摘要只有定性结论，证据强弱需要看正文。"
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-bt1Tovn0SW",
@@ -1786,5 +1807,5 @@
  "year": 2025,
  "title": "CoRL 2025",
  "field": "robotics",
- "updated": "2026-12-09T08:34:37+00:00"
+ "updated": "2026-12-09T09:55:21+00:00"
 }

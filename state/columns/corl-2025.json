@@ -167,6 +167,10 @@
   "immimic cross domain imitation from human videos via mapping and interpolation": [
    7,
    "Useful human-video co-training for cross-embodiment manipulation; solid but incremental method."
+  ],
+  "0 5 a vision language action model with open world generalization": [
+   10,
+   "Major VLA foundation model with open-world generalization in real homes; highly relevant to robotics interests."
   ]
  },
  "awards": {
