@@ -454,6 +454,7 @@ function openPaper(id) {
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const worker = navigator.serviceWorker?.register("sw.js").then(() => navigator.serviceWorker.ready).catch(() => null);
 let push = "hidden";
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 async function pushState() {
   if (!index?.vapid_public_key) return "hidden";
@@ -461,7 +462,12 @@ async function pushState() {
   const reg = await worker;
   if (!reg?.pushManager || !("Notification" in window)) return "hidden";
   if (Notification.permission === "denied") return "denied";
-  return (await reg.pushManager.getSubscription()) ? "on" : "off";
+  const sub = await reg.pushManager.getSubscription();
+  if (sub && String(new Uint8Array(sub.options.applicationServerKey)) !== String(b64url(index.vapid_public_key))) {
+    await sub.unsubscribe();  // made with a VAPID key that was since replaced, so no push can reach it
+    return "off";
+  }
+  return sub ? "on" : "off";
 }
 
 async function refreshPush() {
@@ -474,8 +480,6 @@ function paintPush() {
   $("notify").textContent = push === "on" ? ui.notifyOn : ui.notify;
   $("notify").setAttribute("aria-pressed", push === "on");
 }
-
-const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 async function onNotify() {
   if (push !== "off") return showPush(push, push === "on" ? await (await worker).pushManager.getSubscription() : null);
