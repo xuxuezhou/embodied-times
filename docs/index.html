@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Paper Digest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f7; --surface: #ffffff; --ink: #1c1917; --muted: #78716c; --soft: #57534e;
+    --line: #e7e5e4; --chip: #f4f1ec; --accent: #c2410c; --accent-soft: #fff1e8;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151311; --surface: #1d1a17; --ink: #f2efe9; --muted: #a29b93; --soft: #c9c2b9;
+      --line: #2e2a26; --chip: #2a2622; --accent: #fb8c4f; --accent-soft: #33221a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  header h1 { font: 600 34px/1.15 var(--serif); margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { color: var(--muted); margin: 0; max-width: 620px; }
+
+  .daybar { display: flex; align-items: center; gap: 8px; margin: 28px 0 18px; flex-wrap: wrap; }
+  .daybar button, .daybar select { font: 500 14px var(--sans); color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .daybar button:disabled { opacity: .35; cursor: default; }
+  .daybar .meta { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+  .overview { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .overview h2 { font: 600 22px/1.3 var(--serif); margin: 0 0 10px; }
+  .overview p { margin: 0; color: var(--soft); }
+  .themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .theme { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    text-align: left; font: inherit; color: inherit; max-width: 100%; }
+  .theme b { display: block; font-size: 13.5px; }
+  .theme span { font-size: 12.5px; color: var(--muted); }
+  .theme.on { border-color: var(--accent); background: var(--accent-soft); }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 22px 0 6px; }
+  .chip { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--surface); color: var(--soft);
+    border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip small { opacity: .65; margin-left: 4px; }
+  .search { flex: 1; min-width: 180px; font: 14px var(--sans); padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .active-filter { font-size: 13px; color: var(--muted); margin: 6px 0 0; min-height: 20px; }
+  .active-filter button { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; }
+
+  .paper { border-top: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: 52px 1fr; gap: 0 16px; }
+  .score { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font: 600 17px var(--sans);
+    background: var(--chip); color: var(--soft); }
+  .score.hi { background: var(--accent-soft); color: var(--accent); }
+  .venue { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
+  .paper h3 { font: 600 19px/1.35 var(--serif); margin: 0 0 4px; }
+  .paper h3 a { text-decoration: none; }
+  .paper h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .authors { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .tldr { margin: 0 0 8px; }
+  details { margin: 4px 0 8px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 13.5px; font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { margin-bottom: 8px; }
+  .detail p { margin: 0 0 8px; color: var(--soft); font-size: 14.5px; }
+  .detail b { color: var(--ink); font-weight: 600; }
+  .detail .abstract { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { font-size: 12px; background: var(--chip); color: var(--soft); border: 0; border-radius: 999px; padding: 2px 9px; cursor: pointer; }
+  .tag:hover { color: var(--accent); }
+  .links { margin-left: auto; font-size: 13px; display: flex; gap: 12px; }
+  .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 560px) {
+    .paper { grid-template-columns: 1fr; }
+    .score { width: auto; height: auto; padding: 2px 8px; display: inline-block; margin-bottom: 6px; justify-self: start; }
+    .links { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Daily Paper Digest</h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <div class="daybar">
+    <button id="prev" aria-label="Previous day">←</button>
+    <select id="day" aria-label="Choose day"></select>
+    <button id="next" aria-label="Next day">→</button>
+    <span class="meta" id="meta"></span>
+  </div>
+
+  <section class="overview" id="overview" hidden>
+    <h2 id="headline"></h2>
+    <p id="ovtext"></p>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <div class="controls" id="cats"></div>
+  <div class="controls"><input class="search" id="q" type="search" placeholder="Search titles, authors, summaries…"></div>
+  <div class="active-filter" id="active"></div>
+
+  <main id="list"></main>
+  <footer>Papers from the arXiv RSS feed, rated and summarized by Claude. Summaries are generated from abstracts and can be wrong: check the paper.</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let index = null, day = null;
+const state = { cat: "all", q: "", theme: null, tag: null };
+
+async function getJSON(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+
+async function init() {
+  try { index = await getJSON("data/index.json"); }
+  catch { $("list").innerHTML = '<p class="empty">No digest yet. The first one appears after the daily job runs.</p>'; return; }
+  document.title = index.title;
+  $("title").textContent = index.title;
+  $("subtitle").textContent = index.subtitle;
+  $("day").innerHTML = index.days.map((d) => `<option value="${d.date}">${fmtDate(d.date)}</option>`).join("");
+  $("day").onchange = () => loadDay($("day").value);
+  $("prev").onclick = () => step(1);
+  $("next").onclick = () => step(-1);
+  $("q").oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); render(); };
+  const want = new URLSearchParams(location.search).get("date");
+  loadDay(index.days.some((d) => d.date === want) ? want : index.days[0]?.date);
+}
+
+function fmtDate(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+}
+function step(dir) {
+  const i = index.days.findIndex((d) => d.date === day.date) + dir;
+  if (i >= 0 && i < index.days.length) loadDay(index.days[i].date);
+}
+
+async function loadDay(date) {
+  if (!date) return;
+  day = await getJSON(`data/${date}.json`);
+  Object.assign(state, { cat: "all", theme: null, tag: null });
+  $("day").value = date;
+  const i = index.days.findIndex((d) => d.date === date);
+  $("prev").disabled = i >= index.days.length - 1;
+  $("next").disabled = i <= 0;
+  history.replaceState(null, "", "?date=" + date);
+  $("meta").textContent = `${day.stats.selected} of ${day.stats.total} papers`;
+
+  const ov = day.overview;
+  $("overview").hidden = !ov;
+  if (ov) {
+    $("headline").textContent = ov.headline;
+    $("ovtext").textContent = ov.overview;
+  }
+  render();
+}
+
+function matches(p, opts = {}) {
+  if (!opts.ignoreCat && state.cat !== "all" && !p.categories.includes(state.cat)) return false;
+  if (state.theme && !state.theme.paper_ids.includes(p.id)) return false;
+  if (state.tag && !(p.summary?.tags || []).includes(state.tag)) return false;
+  if (state.q) {
+    const s = p.summary || {};
+    const hay = [p.title, p.authors.join(" "), p.abstract, s.tldr, s.method, (s.tags || []).join(" ")].join(" ").toLowerCase();
+    if (!hay.includes(state.q)) return false;
+  }
+  return true;
+}
+
+function render() {
+  // themes
+  $("themes").innerHTML = (day.overview?.themes || []).map((t, i) =>
+    `<button class="theme ${state.theme === t ? "on" : ""}" data-i="${i}"><b>${esc(t.name)} · ${t.paper_ids.length}</b><span>${esc(t.description)}</span></button>`).join("");
+  $("themes").querySelectorAll(".theme").forEach((b) => b.onclick = () => {
+    const t = day.overview.themes[+b.dataset.i];
+    state.theme = state.theme === t ? null : t; render();
+  });
+
+  // category chips (counts reflect the other active filters)
+  const pool = day.papers.filter((p) => matches(p, { ignoreCat: true }));
+  const cats = ["all", ...index.categories];
+  $("cats").innerHTML = cats.map((c) => {
+    const n = c === "all" ? pool.length : pool.filter((p) => p.categories.includes(c)).length;
+    return `<button class="chip ${state.cat === c ? "on" : ""}" data-c="${c}">${c === "all" ? "All" : c}<small>${n}</small></button>`;
+  }).join("");
+  $("cats").querySelectorAll(".chip").forEach((b) => b.onclick = () => { state.cat = b.dataset.c; render(); });
+
+  const bits = [];
+  if (state.theme) bits.push(`theme “${esc(state.theme.name)}”`);
+  if (state.tag) bits.push(`tag “${esc(state.tag)}”`);
+  $("active").innerHTML = bits.length ? `Showing ${bits.join(" and ")} <button id="clear">clear</button>` : "";
+  if (bits.length) $("clear").onclick = () => { state.theme = null; state.tag = null; render(); };
+
+  const shown = day.papers.filter((p) => matches(p));
+  $("list").innerHTML = shown.length ? shown.map(card).join("")
+    : '<p class="empty">No papers match. Clear the search or pick another filter.</p>';
+  $("list").querySelectorAll(".tag").forEach((b) => b.onclick = () => { state.tag = b.dataset.t; render(); scrollTo({ top: 0, behavior: "smooth" }); });
+}
+
+function card(p) {
+  const s = p.summary;
+  const authors = p.authors.slice(0, 6).join(", ") + (p.authors.length > 6 ? ", et al." : "");
+  const detail = s ? `
+    <p><b>Problem.</b> ${esc(s.problem)}</p>
+    <p><b>Method.</b> ${esc(s.method)}</p>
+    <p><b>Results.</b> ${esc(s.results)}</p>
+    <p><b>Why it matters.</b> ${esc(s.why_it_matters)}</p>` : "";
+  return `<article class="paper">
+    <div class="score ${p.score >= 8 ? "hi" : ""}" title="${esc(p.score_reason)}">${p.score}</div>
+    <div>
+      <div class="venue">${esc(p.categories.slice(0, 3).join(" · "))}${p.announce_type === "cross" ? " · cross-list" : ""} · ${esc(p.id)}</div>
+      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+      <div class="authors">${esc(authors)}</div>
+      <p class="tldr">${esc(s?.tldr || p.score_reason)}</p>
+      <details><summary>Summary &amp; abstract</summary>
+        <div class="detail">${detail}<p class="abstract">${esc(p.abstract)}</p></div>
+      </details>
+      <div class="row">
+        ${(s?.tags || []).map((t) => `<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
+        <span class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">arXiv ↗</a><a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a></span>
+      </div>
+    </div>
+  </article>`;
+}
+
+init();
+</script>
+</body>
+</html>

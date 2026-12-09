@@ -1,0 +1,114 @@
+"""Daily pipeline: fetch arXiv -> rate -> summarize top papers -> write docs/data -> email.
+
+Usage:
+  python run.py                    # full run
+  python run.py --no-email         # build the site data only
+  python run.py --limit 80         # rate only the first 80 papers (cheap test)
+  python run.py --feed feed.xml    # use a saved RSS file instead of downloading
+  python run.py --email-only       # resend the email for the latest saved day
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from digest import fetch, llm, mailer
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "docs" / "data"
+
+log = logging.getLogger("digest")
+
+
+def load_config() -> dict:
+    return yaml.safe_load((ROOT / "config.yaml").read_text())
+
+
+def write_day(day: dict, cfg: dict) -> None:
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / f"{day['date']}.json").write_text(json.dumps(day, ensure_ascii=False, indent=1))
+    index_path = DATA / "index.json"
+    index = json.loads(index_path.read_text()) if index_path.exists() else {"days": []}
+    entry = {
+        "date": day["date"],
+        "headline": (day.get("overview") or {}).get("headline", ""),
+        "selected": day["stats"]["selected"],
+        "total": day["stats"]["total"],
+    }
+    days = [d for d in index["days"] if d["date"] != day["date"]] + [entry]
+    index = {
+        "title": cfg["site"]["title"],
+        "subtitle": cfg["site"]["subtitle"],
+        "categories": cfg["arxiv"]["categories"],
+        "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "days": sorted(days, key=lambda d: d["date"], reverse=True),
+    }
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-email", action="store_true")
+    ap.add_argument("--email-only", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--feed", type=Path)
+    ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    cfg = load_config()
+
+    if args.email_only:
+        index = json.loads((DATA / "index.json").read_text())
+        day = json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
+        mailer.send_email(*mailer.render_email(day, cfg))
+        log.info("email sent for %s", day["date"])
+        return 0
+
+    xml = args.feed.read_bytes() if args.feed else fetch.fetch_feed(cfg["arxiv"]["categories"])
+    date, papers = fetch.parse_feed(xml, cfg["arxiv"]["announce_types"])
+    if not papers or not date:
+        log.info("no new announcements today (arXiv skips weekends and holidays)")
+        return 0
+    if (DATA / f"{date}.json").exists() and not args.force:
+        log.info("%s already built; nothing to do (use --force to rebuild)", date)
+        return 0
+    log.info("%s: %d papers", date, len(papers))
+    total = len(papers)
+    if args.limit:
+        papers = papers[: args.limit]
+
+    llm.rate_papers(papers, cfg)
+    ranked = sorted(papers, key=lambda p: p["score"], reverse=True)
+    top = [p for p in ranked if p["score"] >= cfg["ranking"]["min_score"]][: cfg["ranking"]["top_n"]]
+    if not top:
+        log.error("no paper passed rating; check API errors above")
+        return 1
+
+    llm.summarize_papers(top, cfg)
+    overview = llm.write_overview(top, total, cfg)
+
+    day = {
+        "date": date,
+        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "overview": overview,
+        "stats": {"total": total, "rated": len(papers), "selected": len(top)},
+        "papers": top,
+    }
+    write_day(day, cfg)
+    log.info("wrote docs/data/%s.json", date)
+
+    if cfg["email"]["enabled"] and not args.no_email:
+        mailer.send_email(*mailer.render_email(day, cfg))
+        log.info("email sent")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

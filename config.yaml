@@ -1,0 +1,43 @@
+# Paper Digest configuration. Edit freely; the daily job reads this file.
+
+site:
+  title: "Daily Paper Digest"
+  subtitle: "New arXiv papers in robotics, ML, vision and language, ranked and summarized by Claude every weekday."
+  # Public URL of the GitHub Pages site, used for the "open on the web" link in the email.
+  url: "https://xuxuezhou.github.io/paper-digest/"
+
+arxiv:
+  categories: [cs.RO, cs.LG, cs.CV, cs.CL]
+  # new = first-time submissions, cross = cross-listed into these categories. ("replace" = revised versions, usually noise.)
+  announce_types: [new, cross]
+
+# Who you are and what you care about. Claude uses this to rate how relevant each paper is.
+# The more specific, the better the ranking.
+interests: |
+  I follow robotics, machine learning / reinforcement learning, computer vision and LLMs/NLP.
+  Rank higher: robot learning (locomotion, manipulation, sim-to-real, RL for control), foundation models
+  for robotics (VLA / VLM-based policies), world models, embodied agents, LLM reasoning and agents,
+  post-training / RL for LLMs, efficient training and inference, 3D vision and video understanding.
+  Rank higher: papers with strong empirical results, new open-source code/data, or ideas that are
+  broadly useful. Rank lower: narrow applications with incremental changes, pure surveys, and
+  domain-specific benchmarks outside these interests.
+
+# Optional keyword boost: papers whose title/abstract mention these get +1 relevance (max 10).
+boost_keywords: [sim-to-real, legged, humanoid, manipulation, vision-language-action, world model, reinforcement learning]
+
+ranking:
+  model: sonnet                   # rates every paper (~35 calls/day); sonnet keeps subscription usage down, opus ranks a bit better
+  batch_size: 40                  # papers per rating call
+  top_n: 30                       # papers that get a full summary and appear on the page/email
+  min_score: 5                    # never include papers rated below this (1-10)
+
+summary:
+  model: opus                     # writes the detailed summaries and the daily overview
+  effort: medium
+
+email:
+  enabled: true
+  top_n: 15                       # papers listed in the email (the page shows all top_n)
+  subject_prefix: "[Paper Digest]"
+
+concurrency: 3                    # parallel claude processes; keep low to stay under subscription rate limits

@@ -1,0 +1,252 @@
+"""Claude calls: rate every paper, then summarize the top ones and write a daily overview.
+
+Every call runs the Claude Code CLI headless (`claude -p`) under your own Claude subscription,
+not the API. Each run is isolated: no tools, no settings/MCP/hooks/skills, no saved session,
+an empty scratch directory, and a JSON schema for the reply.
+Auth: whatever `claude` is signed in with locally, or CLAUDE_CODE_OAUTH_TOKEN (from
+`claude setup-token`) in CI.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+log = logging.getLogger(__name__)
+
+
+class ClaudeError(RuntimeError):
+    pass
+
+
+def _env() -> dict:
+    env = dict(os.environ)
+    # Never fall back to API billing: drop any API key so the subscription login is used.
+    env.pop("ANTHROPIC_API_KEY", None)
+    env.update(CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_AUTOUPDATER="1", DISABLE_TELEMETRY="1")
+    return env
+
+
+def _call_json(model: str, system: str, user: str, schema: dict, effort: str, timeout: int = 600, retries: int = 3) -> dict | None:
+    """One structured-output request through `claude -p`. Returns parsed JSON, or None on failure."""
+    exe = shutil.which("claude")
+    if not exe:
+        raise ClaudeError("`claude` CLI not found. Install Claude Code and sign in with your subscription.")
+    argv = [
+        exe, "-p",
+        "--output-format", "json",
+        "--model", model,
+        "--effort", effort,
+        "--system-prompt", system,
+        "--json-schema", json.dumps(schema),
+        "--tools", "",
+        "--setting-sources", "",
+        "--strict-mcp-config",
+        "--no-session-persistence",
+        "--disable-slash-commands",
+    ]
+    for attempt in range(1, retries + 1):
+        with tempfile.TemporaryDirectory(prefix="digest-") as cwd:
+            try:
+                r = subprocess.run(argv, input=user, capture_output=True, text=True, cwd=cwd, env=_env(), timeout=timeout)
+            except subprocess.TimeoutExpired:
+                log.warning("claude timed out (attempt %d)", attempt)
+                continue
+        try:
+            out = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            out = None
+        if out and not out.get("is_error") and out.get("structured_output") is not None:
+            return out["structured_output"]
+        detail = (out or {}).get("result") or r.stderr.strip() or r.stdout.strip()
+        low = str(detail).lower()
+        if "not logged in" in low or "authentication" in low or "/login" in low:
+            raise ClaudeError(f"claude is not signed in: {detail[:300]}")
+        log.warning("claude call failed (attempt %d): %s", attempt, str(detail)[:300])
+        if "usage limit" in low or "limit reached" in low or "limit will reset" in low:  # usage limit on the subscription: retrying immediately won't help
+            raise ClaudeError(f"subscription usage limit reached: {str(detail)[:300]}")
+        time.sleep(5 * attempt)
+    return None
+
+
+# ---------------------------------------------------------------- rating
+
+RATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "ratings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "score": {"type": "integer"},
+                    "reason": {"type": "string"},
+                },
+                "required": ["id", "score", "reason"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["ratings"],
+    "additionalProperties": False,
+}
+
+RATE_SYSTEM = """You triage new arXiv papers for one researcher. Their interests:
+
+{interests}
+
+For every paper you are given, return a relevance-and-quality score from 1 to 10:
+10 = must read today; 7-9 = clearly relevant and promising; 4-6 = loosely relevant or incremental; 1-3 = off-topic.
+Judge from the title and abstract only. Be decisive and use the full range: on a typical day only a few
+percent of papers deserve 8 or more. Give a reason of at most 15 words. Return one rating per paper, using its id."""
+
+
+def _rate_batch(papers: list[dict], cfg: dict) -> dict[str, dict]:
+    lines = [f"[{p['id']}] {p['title']}\nCategories: {', '.join(p['categories'])}\n{p['abstract']}" for p in papers]
+    out = _call_json(
+        model=cfg["ranking"]["model"],
+        system=RATE_SYSTEM.format(interests=cfg["interests"].strip()),
+        user="Papers:\n\n" + "\n\n".join(lines),
+        schema=RATE_SCHEMA,
+        effort="low",
+    )
+    if not out:
+        return {}
+    return {r["id"]: r for r in out["ratings"]}
+
+
+def rate_papers(papers: list[dict], cfg: dict) -> None:
+    """Adds `score` and `score_reason` to each paper in place."""
+    size = cfg["ranking"]["batch_size"]
+    batches = [papers[i : i + size] for i in range(0, len(papers), size)]
+    log.info("rating %d papers in %d batches", len(papers), len(batches))
+    with ThreadPoolExecutor(cfg.get("concurrency", 6)) as pool:
+        results = list(pool.map(lambda b: _rate_batch(b, cfg), batches))
+    ratings = {k: v for r in results for k, v in r.items()}
+    boost = [k.lower() for k in cfg.get("boost_keywords") or []]
+    for p in papers:
+        r = ratings.get(p["id"])
+        score = max(1, min(10, int(r["score"]))) if r else 0
+        text = (p["title"] + " " + p["abstract"]).lower()
+        if score and any(k in text for k in boost):
+            score = min(10, score + 1)
+        p["score"] = score
+        p["score_reason"] = r["reason"] if r else ""
+    missing = sum(1 for p in papers if not p["score"])
+    if missing:
+        log.warning("%d papers got no rating", missing)
+
+
+# ---------------------------------------------------------------- summaries
+
+SUMMARY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "tldr": {"type": "string"},
+        "problem": {"type": "string"},
+        "method": {"type": "string"},
+        "results": {"type": "string"},
+        "why_it_matters": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["tldr", "problem", "method", "results", "why_it_matters", "tags"],
+    "additionalProperties": False,
+}
+
+SUMMARY_SYSTEM = """You write concise, accurate summaries of research papers for a busy researcher. Their interests:
+
+{interests}
+
+Write in English, working only from the title and abstract given. Never invent numbers, datasets or claims that
+the abstract does not state; if the abstract gives no quantitative result, say what is claimed qualitatively.
+- tldr: one sentence, at most 30 words, saying what the paper does and its main finding.
+- problem: 1-2 sentences on the gap or question.
+- method: 2-3 sentences on the key idea, specific enough to tell it apart from prior work.
+- results: 1-2 sentences, with the concrete numbers the abstract reports.
+- why_it_matters: 1 sentence on why this researcher might care, or the main caveat.
+- tags: 2-4 short lowercase topic tags (e.g. "sim-to-real", "llm agents", "3d reconstruction")."""
+
+
+def _summarize(p: dict, cfg: dict) -> None:
+    try:
+        out = _call_json(
+            model=cfg["summary"]["model"],
+            system=SUMMARY_SYSTEM.format(interests=cfg["interests"].strip()),
+            user=f"Title: {p['title']}\nAuthors: {', '.join(p['authors'][:12])}\n"
+            f"Categories: {', '.join(p['categories'])}\n\nAbstract:\n{p['abstract']}",
+            schema=SUMMARY_SCHEMA,
+            effort=cfg["summary"].get("effort", "medium"),
+        )
+    except ClaudeError:
+        raise
+    except Exception as e:
+        log.warning("summary failed for %s: %s", p["id"], e)
+        out = None
+    p["summary"] = out
+
+
+def summarize_papers(papers: list[dict], cfg: dict) -> None:
+    log.info("summarizing %d papers", len(papers))
+    with ThreadPoolExecutor(cfg.get("concurrency", 6)) as pool:
+        list(pool.map(lambda p: _summarize(p, cfg), papers))
+
+
+OVERVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "headline": {"type": "string"},
+        "overview": {"type": "string"},
+        "themes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "description": {"type": "string"},
+                    "paper_ids": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["name", "description", "paper_ids"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["headline", "overview", "themes"],
+    "additionalProperties": False,
+}
+
+OVERVIEW_SYSTEM = """You write the opening of a daily research digest for one researcher. Their interests:
+
+{interests}
+
+You get today's top papers, already ranked. Write:
+- headline: at most 12 words naming the most notable thing today.
+- overview: one paragraph of 3-5 sentences on what stands out today and why, naming specific papers by short title.
+- themes: 2-5 themes that group today's papers; each has a short name, a one-sentence description, and the ids of its papers.
+Be specific and plain; no hype words."""
+
+
+def write_overview(papers: list[dict], total: int, cfg: dict) -> dict | None:
+    lines = []
+    for p in papers:
+        s = p.get("summary") or {}
+        lines.append(f"[{p['id']}] (score {p['score']}) {p['title']}\nTL;DR: {s.get('tldr') or p['abstract'][:400]}")
+    try:
+        return _call_json(
+            model=cfg["summary"]["model"],
+            system=OVERVIEW_SYSTEM.format(interests=cfg["interests"].strip()),
+            user=f"{total} papers were announced today; these {len(papers)} ranked highest:\n\n" + "\n\n".join(lines),
+            schema=OVERVIEW_SCHEMA,
+            effort=cfg["summary"].get("effort", "medium"),
+        )
+    except ClaudeError:
+        raise
+    except Exception as e:
+        log.warning("overview failed: %s", e)
+        return None

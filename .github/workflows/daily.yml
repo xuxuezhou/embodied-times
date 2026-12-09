@@ -1,0 +1,60 @@
+name: Daily digest
+
+on:
+  schedule:
+    # arXiv announces Sun–Thu at 20:00 US Eastern (01:00 UTC Mon–Fri in winter).
+    # 03:30 UTC Mon–Fri leaves margin for the feed to update and for DST.
+    - cron: "30 3 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      no_email:
+        description: "Skip the email"
+        type: boolean
+        default: false
+      force:
+        description: "Rebuild today's digest even if it exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies and Claude Code
+        run: |
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+      - name: Build digest and send email
+        env:
+          # Your Claude subscription, from `claude setup-token` (not an API key)
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.no_email }}" = "true" ]; then ARGS="$ARGS --no-email"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python run.py $ARGS
+      - name: Commit new data
+        run: |
+          git config user.name "paper-digest-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || (git commit -m "digest: $(date -u +%F)" && git push)
