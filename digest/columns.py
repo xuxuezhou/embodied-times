@@ -334,15 +334,11 @@ STOPWORDS = {"and", "the", "for", "via", "with", "from", "into", "onto", "are", 
 
 
 def arxiv_by_title(title: str) -> dict | None:
-    """The arXiv paper with this title, or None."""
+    """The arXiv paper with this title, or None. Raises when arXiv cannot be asked (rate limit, network)."""
     words = [w for w in _norm(title).split() if len(w) > 2 and w not in STOPWORDS][:8]  # arXiv matches no stopword
     if not words:
         return None
-    try:
-        hits = _arxiv_query({"search_query": " AND ".join(f"ti:{w}" for w in words), "max_results": 5})
-    except Exception as e:
-        log.info("arXiv search failed for %r: %s", title[:80], e)
-        return None
+    hits = _arxiv_query({"search_query": " AND ".join(f"ti:{w}" for w in words), "max_results": 5})
     return next((h for h in hits if library.same_title(h["title"], title)), None)
 
 
@@ -386,7 +382,11 @@ def resolve(title: str, pool: dict[str, dict], venue: dict | None, year: int | N
             rec = openreview_by_title(template.format(year=year), title)
             if rec:
                 return rec
-    hit = arxiv_by_title(title)
+    try:
+        hit = arxiv_by_title(title)
+    except Exception as e:
+        log.info("arXiv search failed for %r: %s", title[:80], e)
+        hit = None
     if hit:
         return record(hit["title"], hit["authors"], hit["abstract"], url=f"https://arxiv.org/abs/{hit['id']}",
                       pdf=f"https://arxiv.org/pdf/{hit['id']}", source=f"https://arxiv.org/abs/{hit['id']}",
@@ -529,7 +529,13 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
                 score: int | None = None, reason: str = "") -> dict | None:
     """A column entry: the record, completed from arXiv (abstract, id, figure) when it has one, and summarized.
     None when there is no abstract to summarize from. Raises llm.ClaudeError on a usage limit."""
-    hit = rec.get("arxiv") or arxiv_by_title(rec["title"])
+    hit, checked = rec.get("arxiv"), True
+    if not hit:
+        try:
+            hit = arxiv_by_title(rec["title"])
+        except Exception as e:
+            log.info("arXiv search failed for %r: %s", rec["title"][:80], e)
+            checked = False
     abstract = rec["abstract"] or (hit or {}).get("abstract", "")
     if len(abstract) < 200:
         return None
@@ -554,6 +560,7 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         "abstract": abstract,
         "categories": (hit or {}).get("categories", []),
         "figure": fetch.find_figure(hit["id"]) if hit else None,
+        "arxiv_checked": checked,
         "score": score,
         "score_reason": reason,
         "source": rec["source"],
@@ -568,6 +575,22 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         return None
     entry["summary"] = paper["summary"]
     return entry
+
+
+def fill_arxiv(col: dict) -> None:
+    """Look up the arXiv version of entries whose earlier lookup failed (a rate limit), once each."""
+    for p in col["papers"]:
+        if p.get("arxiv_id") or p.get("arxiv_checked"):
+            continue
+        try:
+            hit = arxiv_by_title(p["title"])
+        except Exception as e:
+            log.info("arXiv search failed again for %r: %s", p["title"][:80], e)
+            continue
+        p["arxiv_checked"] = True
+        if hit:
+            p.update(arxiv_id=hit["id"], categories=hit["categories"], figure=fetch.find_figure(hit["id"]),
+                     pdf=p.get("pdf") or f"https://arxiv.org/pdf/{hit['id']}")
 
 
 def save_column(col: dict) -> None:
@@ -592,6 +615,8 @@ def add_entries(col: dict, todo: list[dict], cfg: dict, drops: list) -> int:
             old.update(tier=t["tier"], award=t["award"], evidence=t["evidence"])
             changed = True
     todo = [t for t in todo if _norm(t["rec"]["title"]) not in have]
+    if col["papers"]:
+        fill_arxiv(col)
     if changed or (col["papers"] and not todo):
         save_column(col)
     added = 0
