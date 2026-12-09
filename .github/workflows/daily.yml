@@ -15,6 +15,10 @@ on:
         description: "Rebuild today's digest even if it exists"
         type: boolean
         default: false
+      resend_email:
+        description: "Email the latest digest even if nothing new was built"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -56,7 +60,7 @@ jobs:
           git add docs/data
           git diff --cached --quiet || (git commit -m "digest: $(date -u +%F)" && git push)
       - name: Send email
-        if: steps.build.outputs.built == 'true' && inputs.no_email != true
+        if: (steps.build.outputs.built == 'true' || inputs.resend_email) && inputs.no_email != true
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}

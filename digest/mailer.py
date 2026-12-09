@@ -102,6 +102,9 @@ def send_email(subject: str, text: str, html_body: str) -> None:
     msg.set_content(text)
     msg.add_alternative(html_body, subtype="html")
 
+    # Shape only, never the values: helps spot a wrong secret.
+    print(f"SMTP user: {len(user)} chars, has @: {'@' in user}; password: {len(password)} chars, "
+          f"letters only: {password.isalpha()}, ascii: {password.isascii()}; recipients: {len(recipients)}", flush=True)
     ports = [port] + ([587] if port == 465 else [])
     for i, p in enumerate(ports):
         try:
