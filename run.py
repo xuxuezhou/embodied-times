@@ -6,6 +6,7 @@ Usage:
   python run.py --limit 80         # rate only the first 80 papers (cheap test)
   python run.py --feed feed.xml    # use a saved RSS file instead of downloading
   python run.py --email-only       # resend the email for the latest saved day
+  python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
 """
 
 from __future__ import annotations
@@ -39,14 +40,20 @@ def build_sections(papers: list[dict], overview: dict | None) -> list[dict]:
     """Group papers under the overview's themes; a paper goes to the first theme that lists it, the rest to the end."""
     ranked = sorted(papers, key=lambda p: p["score"], reverse=True)
     themes = (overview or {}).get("themes", [])
-    rest = {"name": "More papers" if overview else "Today", "description": "", "paper_ids": [p["id"] for p in ranked]}
+    rest = {
+        "name": "More papers" if overview else "Today",
+        "name_zh": "其他论文" if overview else "今日",
+        "description": "",
+        "description_zh": "",
+        "paper_ids": [p["id"] for p in ranked],
+    }
     placed: set[str] = set()
     sections = []
     for g in themes + [rest]:
         ids = [p["id"] for p in ranked if p["id"] in g["paper_ids"] and p["id"] not in placed]
         placed.update(ids)
         if ids:
-            sections.append({"name": g["name"], "description": g["description"], "paper_ids": ids})
+            sections.append({**g, "paper_ids": ids})
     return sections
 
 
@@ -55,9 +62,11 @@ def write_day(day: dict, cfg: dict) -> None:
     (DATA / f"{day['date']}.json").write_text(json.dumps(day, ensure_ascii=False, indent=1))
     index_path = DATA / "index.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {"days": []}
+    overview = day.get("overview") or {}
     entry = {
         "date": day["date"],
-        "headline": (day.get("overview") or {}).get("headline", ""),
+        "headline": overview.get("headline", ""),
+        "headline_zh": overview.get("headline_zh", ""),
         "selected": day["stats"]["selected"],
         "total": day["stats"]["total"],
     }
@@ -72,6 +81,26 @@ def write_day(day: dict, cfg: dict) -> None:
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1))
 
 
+def resummarize(date: str, cfg: dict) -> None:
+    """Rewrite a saved day's summaries, overview and sections; ratings, figures, top picks and order stay."""
+    if date == "latest":
+        date = json.loads((DATA / "index.json").read_text())["days"][0]["date"]
+    day = json.loads((DATA / f"{date}.json").read_text())
+    papers = day["papers"]
+    old = {p["id"]: p.get("summary") for p in papers}
+    llm.summarize_papers(papers, cfg)
+    for p in papers:  # a failed call keeps the old summary rather than erasing it
+        p["summary"] = p["summary"] or old[p["id"]]
+    failed = sum(1 for p in papers if p["summary"] is old[p["id"]])
+    overview = llm.write_overview(papers, day["stats"]["total"], cfg)
+    if overview is None:
+        log.warning("overview failed; keeping the old one")
+    day["overview"] = overview or day.get("overview")
+    day["sections"] = build_sections(papers, day["overview"])
+    write_day(day, cfg)
+    log.info("rewrote docs/data/%s.json: %d of %d summaries new", date, len(papers) - failed, len(papers))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-email", action="store_true")
@@ -79,6 +108,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--feed", type=Path)
     ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
+    ap.add_argument("--resummarize", nargs="?", const="latest", metavar="DATE",
+                    help="rewrite the summaries and overview of a saved day (default: latest); sends no email")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
@@ -88,6 +119,10 @@ def main() -> int:
         day = json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
         mailer.send_email(*mailer.render_email(day, cfg))
         log.info("email sent for %s", day["date"])
+        return 0
+
+    if args.resummarize:
+        resummarize(args.resummarize, cfg)
         return 0
 
     xml = args.feed.read_bytes() if args.feed else fetch.fetch_feed(cfg["arxiv"]["categories"])
