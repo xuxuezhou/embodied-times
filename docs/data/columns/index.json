@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:16:01+00:00",
+ "updated": "2026-12-09T12:05:41+00:00",
  "columns": [
   {
    "id": "corl-2026",
@@ -117,6 +117,172 @@
    "updated": "2026-12-09T11:11:40+00:00"
   },
   {
+   "id": "neurips-2026",
+   "kind": "conference",
+   "venue": "NeurIPS",
+   "title": "NeurIPS 2026",
+   "field": "ml",
+   "year": 2026,
+   "counts": {
+    "best": 5,
+    "finalist": 3,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 24,
+   "updated": "2026-12-09T11:26:20+00:00"
+  },
+  {
+   "id": "neurips-2025",
+   "kind": "conference",
+   "venue": "NeurIPS",
+   "title": "NeurIPS 2025",
+   "field": "ml",
+   "year": 2025,
+   "counts": {
+    "best": 4,
+    "finalist": 3,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 23,
+   "updated": "2026-12-09T11:49:37+00:00"
+  },
+  {
+   "id": "icml-2026",
+   "kind": "conference",
+   "venue": "ICML",
+   "title": "ICML 2026",
+   "field": "ml",
+   "year": 2026,
+   "counts": {
+    "best": 3,
+    "finalist": 6,
+    "oral": 10,
+    "spotlight": 4
+   },
+   "total": 23,
+   "updated": "2026-12-09T11:29:57+00:00"
+  },
+  {
+   "id": "icml-2025",
+   "kind": "conference",
+   "venue": "ICML",
+   "title": "ICML 2025",
+   "field": "ml",
+   "year": 2025,
+   "counts": {
+    "best": 8,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 24,
+   "updated": "2026-12-09T11:52:42+00:00"
+  },
+  {
+   "id": "iclr-2026",
+   "kind": "conference",
+   "venue": "ICLR",
+   "title": "ICLR 2026",
+   "field": "ml",
+   "year": 2026,
+   "counts": {
+    "best": 2,
+    "finalist": 1,
+    "oral": 10
+   },
+   "total": 13,
+   "updated": "2026-12-09T11:31:52+00:00"
+  },
+  {
+   "id": "iclr-2025",
+   "kind": "conference",
+   "venue": "ICLR",
+   "title": "ICLR 2025",
+   "field": "ml",
+   "year": 2025,
+   "counts": {
+    "best": 3,
+    "finalist": 3,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 22,
+   "updated": "2026-12-09T11:55:48+00:00"
+  },
+  {
+   "id": "cvpr-2026",
+   "kind": "conference",
+   "venue": "CVPR",
+   "title": "CVPR 2026",
+   "field": "cv",
+   "year": 2026,
+   "tier_names": {
+    "spotlight": "Highlight"
+   },
+   "counts": {
+    "best": 2,
+    "finalist": 63,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 81,
+   "updated": "2026-12-09T11:41:48+00:00"
+  },
+  {
+   "id": "cvpr-2025",
+   "kind": "conference",
+   "venue": "CVPR",
+   "title": "CVPR 2025",
+   "field": "cv",
+   "year": 2025,
+   "tier_names": {
+    "spotlight": "Highlight"
+   },
+   "counts": {
+    "best": 2,
+    "finalist": 13,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 31,
+   "updated": "2026-12-09T12:00:07+00:00"
+  },
+  {
+   "id": "iccv-2025",
+   "kind": "conference",
+   "venue": "ICCV",
+   "title": "ICCV 2025",
+   "field": "cv",
+   "year": 2025,
+   "tier_names": {
+    "spotlight": "Highlight"
+   },
+   "counts": {
+    "best": 2,
+    "finalist": 7,
+    "oral": 10,
+    "spotlight": 6
+   },
+   "total": 25,
+   "updated": "2026-12-09T12:05:41+00:00"
+  },
+  {
+   "id": "eccv-2026",
+   "kind": "conference",
+   "venue": "ECCV",
+   "title": "ECCV 2026",
+   "field": "cv",
+   "year": 2026,
+   "counts": {
+    "finalist": 4,
+    "oral": 9,
+    "spotlight": 6
+   },
+   "total": 19,
+   "updated": "2026-12-09T11:45:47+00:00"
+  },
+  {
    "id": "science-robotics",
    "kind": "journal",
    "venue": "Science Robotics",
@@ -143,6 +309,62 @@
    },
    "total": 5,
    "updated": "2026-12-09T11:16:01+00:00"
+  },
+  {
+   "id": "ijrr",
+   "kind": "journal",
+   "venue": "IJRR",
+   "title": "IJRR",
+   "short": "IJRR",
+   "field": "journal",
+   "all": false,
+   "counts": {
+    "article": 12
+   },
+   "total": 12,
+   "updated": "2026-12-09T11:17:17+00:00"
+  },
+  {
+   "id": "ra-l",
+   "kind": "journal",
+   "venue": "IEEE RA-L",
+   "title": "IEEE RA-L",
+   "short": "RA-L",
+   "field": "journal",
+   "all": false,
+   "counts": {
+    "article": 12
+   },
+   "total": 12,
+   "updated": "2026-12-09T11:20:15+00:00"
+  },
+  {
+   "id": "nature",
+   "kind": "journal",
+   "venue": "Nature",
+   "title": "Nature",
+   "short": "Nature",
+   "field": "journal",
+   "all": false,
+   "counts": {
+    "article": 2
+   },
+   "total": 2,
+   "updated": "2026-12-09T11:21:20+00:00"
+  },
+  {
+   "id": "science",
+   "kind": "journal",
+   "venue": "Science",
+   "title": "Science",
+   "short": "Science",
+   "field": "journal",
+   "all": false,
+   "counts": {
+    "article": 1
+   },
+   "total": 1,
+   "updated": "2026-12-09T11:22:14+00:00"
   }
  ]
 }

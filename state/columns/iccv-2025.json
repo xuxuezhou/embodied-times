@@ -1,0 +1,1397 @@
+{
+ "ratings": {
+  "corrclip reconstructing patch correlations in clip for open vocabulary semantic segmentation": [
+   4,
+   "Open-vocab segmentation with CLIP; solid but narrow incremental."
+  ],
+  "token activation map to visually explain multimodal llms": [
+   5,
+   "MLLM explainability; useful but not core interest."
+  ],
+  "nullswap proactive identity cloaking against deepfake face swapping": [
+   3,
+   "Deepfake defense, off-topic."
+  ],
+  "dynamic typography bringing text to life via video diffusion prior": [
+   3,
+   "Text animation via video diffusion; niche."
+  ],
+  "chartcap mitigating hallucination of dense chart captioning": [
+   4,
+   "Chart captioning dataset for VLMs; domain-specific."
+  ],
+  "test time prompt tuning for zero shot depth completion": [
+   4,
+   "Depth completion with foundation model prompt tuning; moderate."
+  ],
+  "stolenlora exploring lora extraction attacks via synthetic data": [
+   3,
+   "LoRA extraction attacks; security niche."
+  ],
+  "exploring view consistency for scene adaptive low light light field image enhancement": [
+   2,
+   "Light field enhancement; narrow."
+  ],
+  "unziplora separating content and style from a single image": [
+   4,
+   "LoRA style/content separation; generative niche."
+  ],
+  "cobl toward zero shot ordinal layering without user prompting": [
+   4,
+   "Object layer decomposition via diffusion; moderately interesting."
+  ],
+  "hierarchical material recognition from local appearance": [
+   2,
+   "Material recognition; off-interest."
+  ],
+  "disenq disentangling q former for activity biometrics": [
+   2,
+   "Activity biometrics; narrow."
+  ],
+  "reflex text guided editing of real images in rectified flow via mid step feature extraction and attention adaptation": [
+   3,
+   "Image editing in rectified flow; incremental."
+  ],
+  "lots of fashion multi conditioning for image generation via sketch text pairing": [
+   2,
+   "Fashion image generation; narrow."
+  ],
+  "diffusion image prior": [
+   3,
+   "Blind image restoration with diffusion prior; low relevance."
+  ],
+  "removing cost volumes from optical flow estimators": [
+   5,
+   "Efficient optical flow without cost volumes; strong efficiency gains."
+  ],
+  "event based visual vibrometry": [
+   2,
+   "Event-based vibrometry; niche."
+  ],
+  "riemannian geometric fingerprints of generative models": [
+   3,
+   "Generative model fingerprinting; theory-heavy, off-focus."
+  ],
+  "trajectorycrafter redirecting camera trajectory for monocular videos via diffusion models": [
+   7,
+   "Camera trajectory redirection for videos; 4D video generation, code promised."
+  ],
+  "registration beyond points general affine subspace alignment via geodesic distance on grassmann manifold": [
+   3,
+   "Registration geometry math; niche."
+  ],
+  "inverse image based rendering for light field generation from single images": [
+   4,
+   "Single-image light field/novel view synthesis; moderate."
+  ],
+  "boosting domain generalized and adaptive detection with diffusion models fitness generalization and transferability": [
+   3,
+   "Domain-general detection with diffusion; incremental."
+  ],
+  "objectrelator enabling cross view object relation understanding across ego centric and exo centric perspectives": [
+   5,
+   "Ego-exo object correspondence; relevant to embodied vision."
+  ],
+  "maskcontrol spatio temporal control for masked motion synthesis": [
+   4,
+   "Motion synthesis control; tangential."
+  ],
+  "towards foundational models for single chip radar": [
+   4,
+   "Radar foundation model with large dataset; scaling insights."
+  ],
+  "easy3d a simple yet effective method for 3d interactive segmentation": [
+   5,
+   "3D interactive segmentation; simple, decent."
+  ],
+  "spatially varying autofocus": [
+   2,
+   "Computational optics lens; off-topic."
+  ],
+  "importance based token merging for efficient image and video generation": [
+   5,
+   "Efficient token merging for generation; broadly useful."
+  ],
+  "larender training free occlusion control in image generation via latent rendering": [
+   3,
+   "Occlusion control in image generation; niche."
+  ],
+  "udc vit a real world video dataset for under display cameras": [
+   1,
+   "UDC video dataset; off-topic."
+  ],
+  "scenesplat gaussian splatting based scene understanding with vision language pretraining": [
+   6,
+   "3DGS scene understanding pretraining with large dataset, code release."
+  ],
+  "superdec 3d scene decomposition with superquadrics primitives": [
+   4,
+   "Superquadric scene decomposition; some robotics use."
+  ],
+  "soft local completeness rethinking completeness in xai": [
+   3,
+   "XAI attribution; low relevance."
+  ],
+  "miore var miore benchmarks to push the boundaries of restoration": [
+   2,
+   "Restoration benchmark; off-interest."
+  ],
+  "counting stacked objects": [
+   3,
+   "Counting stacked objects; narrow."
+  ],
+  "roar reducing inversion error in generative image watermarking": [
+   2,
+   "Generative watermarking; off-topic."
+  ],
+  "layertracer cognitive aligned layered svg synthesis via diffusion transformer": [
+   3,
+   "Layered SVG generation; niche."
+  ],
+  "wir3d visually informed and geometry aware 3d shape abstraction": [
+   3,
+   "3D shape abstraction curves; niche."
+  ],
+  "generating physically stable and buildable brick structures from text": [
+   6,
+   "LLM autoregressive LEGO generation with physics checks, robot assembly, dataset."
+  ],
+  "teeth reconstruction and performance capture using a phone camera": [
+   2,
+   "Dental reconstruction; narrow."
+  ],
+  "objectmate a recurrence prior for object insertion and subject driven generation": [
+   5,
+   "Useful subject-driven generation data idea, but image generation, not core interests."
+  ],
+  "raloc enhancing outdoor lidar localization via rotation awareness": [
+   3,
+   "LiDAR localization, narrow application."
+  ],
+  "stable sim2real exploring simulation of real captured 3d data with two stage depth diffusion": [
+   4,
+   "Sim2real depth diffusion; moderately relevant to 3D data."
+  ],
+  "moto latent motion token as the bridging language for learning robot manipulation from videos": [
+   9,
+   "Latent motion tokens from videos for robot manipulation; relevant foundation policy."
+  ],
+  "automated model evaluation for object detection via prediction consistency and reliability": [
+   3,
+   "Detection auto-evaluation, niche."
+  ],
+  "ct scangaze a dataset and baselines for 3d volumetric scanpath modeling": [
+   1,
+   "Medical CT gaze dataset, off-topic."
+  ],
+  "learning streaming video representation via multitask training": [
+   6,
+   "Streaming video backbone, relevant to embodied and video understanding."
+  ],
+  "loftup learning a coordinate based feature upsampler for vision foundation models": [
+   6,
+   "Broadly useful feature upsampler for VFMs."
+  ],
+  "towards a unified copernicus foundation model for earth vision": [
+   2,
+   "Earth observation foundation model, off-domain."
+  ],
+  "forecasting continuous non conservative dynamical systems in so 3": [
+   3,
+   "SO(3) dynamics forecasting, niche."
+  ],
+  "guiding diffusion based articulated object generation by partial point cloud alignment and physical plausibility constraints": [
+   4,
+   "Articulated object generation, tangentially robotics-relevant."
+  ],
+  "derm1m a million scale vision language dataset aligned with clinical ontology knowledge for dermatology": [
+   1,
+   "Dermatology dataset, off-topic."
+  ],
+  "where what why towards explainable driver attention prediction": [
+   3,
+   "Driver attention dataset, narrow."
+  ],
+  "summdiff generative modeling of video summarization with diffusion": [
+   3,
+   "Video summarization with diffusion, niche."
+  ],
+  "unleashing vecset diffusion model for fast shape generation": [
+   6,
+   "Big speedup for 3D shape generation, open-source."
+  ],
+  "fuxi rtm a physics guided prediction framework with radiative transfer modeling": [
+   1,
+   "Weather forecasting, off-topic."
+  ],
+  "vrm knowledge distillation via virtual relation matching": [
+   4,
+   "Knowledge distillation improvement, incremental."
+  ],
+  "one trajectory one token grounded video tokenization via panoptic sub object trajectory": [
+   7,
+   "Efficient trajectory-based video tokenization with strong VideoLLM gains."
+  ],
+  "wins winograd structured pruning for fast winograd convolution": [
+   3,
+   "Winograd pruning for CNNs, narrow."
+  ],
+  "e sam training free segment every entity model": [
+   3,
+   "Training-free SAM entity segmentation, incremental."
+  ],
+  "no pose at all self supervised pose free 3d gaussian splatting from sparse views": [
+   6,
+   "Pose-free feed-forward Gaussian splatting, solid 3D vision."
+  ],
+  "dreamlayer simultaneous multi layer generation via diffusion model": [
+   4,
+   "Layered image generation, off-focus."
+  ],
+  "autoocc automatic open ended semantic occupancy annotation via vision language guided gaussian splatting": [
+   4,
+   "Occupancy auto-annotation for driving, moderate."
+  ],
+  "rep mtl unleashing the power of representation level task saliency for multi task learning": [
+   5,
+   "Multi-task learning optimization, generic."
+  ],
+  "multi view 3d point tracking": [
+   7,
+   "Multi-view feed-forward 3D point tracker with released code and data."
+  ],
+  "less is more empowering gui agent with context aware simplification": [
+   6,
+   "GUI agent efficiency, relevant to agents."
+  ],
+  "eventups uncalibrated photometric stereo using an event camera": [
+   2,
+   "Event camera photometric stereo, niche."
+  ],
+  "noise modeled diffusion models for low light spike image restoration": [
+   2,
+   "Spike image restoration, niche."
+  ],
+  "fixtalk taming identity leakage for high quality talking head generation in extreme cases": [
+   3,
+   "Talking head generation, off-focus."
+  ],
+  "video motion graphs": [
+   4,
+   "Human motion video generation, moderate."
+  ],
+  "integrating biological knowledge for robust microscopy image profiling on de novo cell lines": [
+   1,
+   "Microscopy profiling, off-topic."
+  ],
+  "contact aware amodal completion for human object interaction via multi regional inpainting": [
+   4,
+   "Amodal completion for HOI, moderate."
+  ],
+  "mind the gap preserving and compensating for the modality gap in clip based continual learning": [
+   3,
+   "CLIP continual learning, incremental."
+  ],
+  "buffer x towards zero shot point cloud registration in diverse scenes": [
+   4,
+   "Zero-shot point cloud registration, useful for robotics but narrow."
+  ],
+  "flowedit inversion free text based editing using pre trained flow models": [
+   5,
+   "Popular inversion-free flow editing, but image editing."
+  ],
+  "learning visual hierarchies in hyperbolic space for image retrieval": [
+   3,
+   "Hyperbolic retrieval, niche."
+  ],
+  "uncalibrated structure from motion on a sphere": [
+   3,
+   "Geometric SfM special case, niche."
+  ],
+  "radiant foam real time differentiable ray tracing": [
+   5,
+   "Differentiable ray tracing alternative to splatting, interesting."
+  ],
+  "retracker exploring image matching for robust online any point tracking": [
+   6,
+   "Online point tracking with strong matching priors, useful."
+  ],
+  "a linear n point solver for structure and motion from asynchronous tracks": [
+   3,
+   "Geometric solver for asynchronous tracks, niche."
+  ],
+  "differentiable room acoustic rendering with multi view vision priors": [
+   3,
+   "Room acoustic rendering; off-topic niche."
+  ],
+  "long lrm long sequence large reconstruction model for wide coverage gaussian splats": [
+   7,
+   "Fast feed-forward long-sequence Gaussian reconstruction with Mamba hybrid; strong efficiency."
+  ],
+  "gt loc unifying when and where in images through a joint embedding space": [
+   3,
+   "Timestamp/geo-localization embedding; narrow."
+  ],
+  "2 5 years in class a multimodal textbook for vision language pretraining": [
+   6,
+   "Large video-derived interleaved VLM pretraining corpus; useful data."
+  ],
+  "mastering collaborative multi modal data selection a focus on informativeness uniqueness and representativeness": [
+   5,
+   "MLLM instruction data selection; efficient but incremental."
+  ],
+  "bootstrapping grounded chain of thought in multimodal llms for data efficient model adaptation": [
+   5,
+   "Grounded CoT for MLLM adaptation; moderately relevant."
+  ],
+  "dissecting generalized category discovery multiplex consensus under self deconstruction": [
+   2,
+   "Generalized category discovery; narrow."
+  ],
+  "scaling language free visual representation learning": [
+   8,
+   "Web-SSL scaling shows visual SSL matches CLIP on VQA; broadly important."
+  ],
+  "diffrefine diffusion based proposal specific point cloud densification for cross domain object detection": [
+   3,
+   "Domain-adaptive 3D detection; narrow."
+  ],
+  "ensemble foreground management for unsupervised object discovery": [
+   3,
+   "Unsupervised object discovery; incremental."
+  ],
+  "confound from all sides distill with resilience multi objective adversarial paths to zero shot robustness": [
+   4,
+   "Robust distillation for VLMs; niche adversarial."
+  ],
+  "volumetricsmpl a neural volumetric body model for efficient interactions contacts and collisions": [
+   4,
+   "Neural volumetric body model; graphics-focused."
+  ],
+  "ever exact volumetric ellipsoid rendering for real time view synthesis": [
+   5,
+   "Exact ray-traced ellipsoid rendering; alternative to 3DGS."
+  ],
+  "fast globally optimal and geometrically consistent 3d shape matching": [
+   2,
+   "3D shape matching; off-interest."
+  ],
+  "diving into the fusion of monocular priors for generalized stereo matching": [
+   4,
+   "Stereo matching with monocular priors; incremental."
+  ],
+  "evading data provenance in deep neural networks": [
+   2,
+   "Dataset ownership verification evasion; off-topic."
+  ],
+  "haircup hair compositional universal prior for 3d gaussian avatars": [
+   3,
+   "Hair-compositional avatars; narrow."
+  ],
+  "recammaster camera controlled generative rendering from a single video": [
+   6,
+   "Camera-controlled video re-rendering; useful video generation with data."
+  ],
+  "what to distill fast knowledge distillation with adaptive sampling": [
+   4,
+   "Knowledge distillation sampling; incremental efficiency."
+  ],
+  "multispectral demosaicing via dual cameras": [
+   2,
+   "Multispectral demosaicing; off-topic."
+  ],
+  "human in the loop local corrections of 3d scene layouts via infilling": [
+   3,
+   "3D layout correction with infilling; narrow."
+  ],
+  "sac gnc sample consensus for adaptive graduated non convexity": [
+   3,
+   "Robust estimation GNC; niche."
+  ],
+  "is tracking really more challenging in first person egocentric vision": [
+   3,
+   "Egocentric tracking benchmark study; domain-specific."
+  ],
+  "cotracker3 simpler and better point tracking by pseudo labelling real videos": [
+   7,
+   "SOTA point tracker with pseudo-labelling real videos; useful for robotics."
+  ],
+  "scenemi motion in betweening for modeling human scene interaction": [
+   4,
+   "Human-scene motion in-betweening; moderate relevance."
+  ],
+  "reposed efficient relative pose estimation with known depth information": [
+   4,
+   "Relative pose solvers with depth; niche geometry."
+  ],
+  "learning large motion estimation from intermediate representations with a high resolution optical flow dataset featuring long range dynamic motion": [
+   4,
+   "High-res optical flow dataset; incremental."
+  ],
+  "embodied videoagent persistent memory from egocentric videos and embodied sensors enables dynamic scene understanding": [
+   7,
+   "LLM agent with persistent memory for embodied scene understanding."
+  ],
+  "corvid improving multimodal large language models towards chain of thought reasoning": [
+   5,
+   "MLLM CoT reasoning with inference scaling; incremental."
+  ],
+  "sparseflex high resolution and arbitrary topology 3d shape modeling": [
+   5,
+   "High-res sparse mesh representation and generation; solid 3D."
+  ],
+  "stabledepth scene consistent and scale invariant monocular depth": [
+   5,
+   "Consistent video monocular depth; useful but incremental."
+  ],
+  "hccepose bf predicting front back surfaces to construct ultra dense 2d 3d correspondences for pose estimation": [
+   3,
+   "Object pose estimation BOP; narrow."
+  ],
+  "dynamic point maps a versatile representation for dynamic 3d reconstruction": [
+   7,
+   "Dynamic DUSt3R-style point maps for 4D reconstruction; strong results."
+  ],
+  "find any part in 3d": [
+   7,
+   "Data engine for open-world 3D part segmentation; scalable."
+  ],
+  "advdreamer unveils are vision language models truly ready for real world 3d variations": [
+   5,
+   "VLM 3D robustness benchmark; domain benchmark."
+  ],
+  "unsupervised joint learning of optical flow and intensity with event cameras": [
+   3,
+   "Event camera flow and intensity; niche."
+  ],
+  "memfof high resolution training for memory efficient multi frame optical flow estimation": [
+   4,
+   "Memory-efficient optical flow; solid but narrow."
+  ],
+  "etch generalizing body fitting to clothed humans via equivariant tightness": [
+   3,
+   "Clothed human body fitting; narrow."
+  ],
+  "mags reconstructing and simulating dynamic 3d objects with mesh adsorbed gaussian splatting": [
+   4,
+   "Mesh-Gaussian dynamic reconstruction and simulation; incremental."
+  ],
+  "diorama unleashing zero shot single view 3d indoor scene modeling": [
+   5,
+   "Zero-shot single-view indoor scene modeling; relevant to sim assets."
+  ],
+  "bokehlicious photorealistic bokeh rendering with controllable apertures": [
+   3,
+   "Bokeh rendering; low-level vision, off-interest."
+  ],
+  "progait a multi purpose video dataset and benchmark for transfemoral prosthesis users": [
+   2,
+   "Prosthesis gait dataset; narrow domain benchmark."
+  ],
+  "wonderplay dynamic 3d scene generation from a single image and actions": [
+   7,
+   "Physics sim plus video generation for action-conditioned 3D scenes; world-model-like."
+  ],
+  "chrome clothed human reconstruction with occlusion resilience and multiview consistency from a single image": [
+   3,
+   "Clothed human reconstruction; narrow 3D application."
+  ],
+  "combinative matching for geometric shape assembly": [
+   4,
+   "Shape assembly matching; some robotics relevance, niche."
+  ],
+  "flashdepth real time streaming video depth estimation at 2k resolution": [
+   7,
+   "Real-time streaming video depth at 2K; useful for robotics and 3D."
+  ],
+  "towards immersive human x interaction a real time framework for physically plausible motion synthesis": [
+   7,
+   "Human-robot interaction motion with RL tracking policy; moderately relevant."
+  ],
+  "mixture of experts guided by gaussian splatters matters a new approach to weakly supervised video anomaly detection": [
+   2,
+   "Video anomaly detection; narrow."
+  ],
+  "x dancer expressive music to human dance video generation": [
+   3,
+   "Music-to-dance video generation; off-focus."
+  ],
+  "f bench rethinking human preference evaluation metrics for benchmarking face generation customization and restoration": [
+   2,
+   "Face quality benchmark; off-topic."
+  ],
+  "beyond spatial frequency pixel wise temporal frequency based deepfake video detection": [
+   2,
+   "Deepfake detection; off-topic."
+  ],
+  "disentangled clothed avatar generation with layered representation": [
+   3,
+   "Avatar generation; narrow graphics."
+  ],
+  "genmo a generalist model for human motion": [
+   6,
+   "Unified human motion estimation and generation generalist model."
+  ],
+  "isp2hrnet learning to reconstruct high resolution image from irregularly sampled pixels via hierarchical gradient learning": [
+   2,
+   "Irregular pixel image reconstruction; niche."
+  ],
+  "sequential keypoint density estimator an overlooked baseline of skeleton based video anomaly detection": [
+   2,
+   "Skeleton anomaly detection; narrow."
+  ],
+  "gamefactory creating new games with generative interactive videos": [
+   6,
+   "Action-controlled game video generation, interactive world-model flavor, dataset and code."
+  ],
+  "video individual counting for moving drones": [
+   2,
+   "Drone crowd counting; narrow."
+  ],
+  "visual chronicles using multimodal llms to analyze massive collections of images": [
+   5,
+   "MLLM system for large image collections analysis; interesting but applied."
+  ],
+  "unified multimodal understanding via byte pair visual encoding": [
+   5,
+   "BPE visual tokens for MLLMs; interesting idea."
+  ],
+  "tiling artifacts and trade offs of feature normalization in the segmentation of large biological images": [
+   2,
+   "Biological image segmentation normalization; off-topic."
+  ],
+  "uniphys unified planner and controller with diffusion for flexible physics based character control": [
+   6,
+   "Diffusion planner-controller for physics-based character control; relevant to control."
+  ],
+  "go to zero towards zero shot motion generation with million scale data": [
+   6,
+   "Million-scale motion dataset, 7B scaled text-to-motion model."
+  ],
+  "meshllm empowering large language models to progressively understand and generate 3d mesh": [
+   5,
+   "LLM for 3D mesh generation; moderately relevant."
+  ],
+  "dexvlg dexterous vision language grasp model at scale": [
+   8,
+   "Large-scale vision-language dexterous grasp model with 170M grasp dataset."
+  ],
+  "discord discrete tokens to continuous motion via rectified flow decoding": [
+   4,
+   "Motion token decoding with rectified flow; incremental."
+  ],
+  "animalclue recognizing animals by their traces": [
+   2,
+   "Animal trace dataset; domain-specific."
+  ],
+  "ominicontrol minimal and universal control for diffusion transformer": [
+   5,
+   "Minimal DiT control; useful but image generation."
+  ],
+  "rayzer a self supervised large view synthesis model": [
+   7,
+   "Self-supervised pose-free large view synthesis; strong 3D vision idea."
+  ],
+  "straighten viscous rectified flow via noise optimization": [
+   4,
+   "Rectified flow straightening; generative modeling technical."
+  ],
+  "scalable dual fingerprinting for hierarchical attribution of text to image models": [
+   2,
+   "T2I fingerprinting; off-topic."
+  ],
+  "iqa adapter exploring knowledge transfer from image quality assessment to diffusion based generative models": [
+   3,
+   "IQA-conditioned diffusion; niche."
+  ],
+  "dropletvideo a dataset and approach to explore integral spatio temporal consistent video generation": [
+   5,
+   "10M video dataset and consistent video generation model."
+  ],
+  "magic insert style aware drag and drop": [
+   3,
+   "Style-aware image insertion; creative application."
+  ],
+  "outlier aware post training quantization for image super resolution": [
+   4,
+   "PTQ for super-resolution; efficiency but narrow."
+  ],
+  "edit360 2d image edits to 3d assets from any angle": [
+   3,
+   "3D asset editing via video diffusion; niche."
+  ],
+  "adversarial distribution matching for diffusion distillation towards efficient image and video synthesis": [
+   6,
+   "Improved diffusion distillation for efficient image and video generation."
+  ],
+  "from image to video an empirical study of diffusion representations": [
+   5,
+   "Empirical study of video vs image diffusion representations."
+  ],
+  "processing and acquisition traces in visual encoders what does clip know about your camera": [
+   4,
+   "Analysis of CLIP encoding camera traces; modest."
+  ],
+  "rectifying magnitude neglect in linear attention": [
+   6,
+   "Linear attention fix surpassing softmax; broadly useful efficiency."
+  ],
+  "ragdiffusion faithful cloth generation via external knowledge assimilation": [
+   2,
+   "Cloth generation; narrow application."
+  ],
+  "essential episodic and semantic memory integration for video class incremental learning": [
+   3,
+   "Video class-incremental learning; niche continual learning, incremental."
+  ],
+  "the silent assistant noisequery as implicit guidance for goal driven image generation": [
+   4,
+   "Noise initialization for T2I; generic but peripheral."
+  ],
+  "gfpack attention driven gradient fields for optimizing 2d irregular packing": [
+   2,
+   "2D packing optimization; off-topic."
+  ],
+  "contrastive test time composition of multiple lora models for image generation": [
+   3,
+   "Multi-LoRA image generation composition; peripheral."
+  ],
+  "comatch dynamic covisibility aware transformer for bilateral subpixel level semi dense image matching": [
+   4,
+   "Image matching, 3D vision-adjacent but incremental."
+  ],
+  "dct shield a robust frequency domain defense against malicious image editing": [
+   2,
+   "Image-editing protection adversarial defense; off-interest."
+  ],
+  "bi level optimization for self supervised ai generated face detection": [
+   3,
+   "AI-generated face detection; off-topic."
+  ],
+  "blended point cloud diffusion for localized text guided shape editing": [
+   3,
+   "Point cloud shape editing; niche."
+  ],
+  "dlf extreme image compression with dual generative latent fusion": [
+   2,
+   "Image compression; off-topic."
+  ],
+  "towards robust defense against customization via protective perturbation resistant to diffusion based purification": [
+   2,
+   "Protective perturbation against diffusion customization; off-interest."
+  ],
+  "on the provable importance of gradients for autonomous language assisted image clustering": [
+   2,
+   "Language-assisted image clustering; niche."
+  ],
+  "captionsmiths flexibly controlling language pattern in image captioning": [
+   3,
+   "Controllable captioning; incremental."
+  ],
+  "visual test time scaling for gui agent grounding": [
+   6,
+   "GUI agent test-time scaling with large gains; agent-relevant."
+  ],
+  "gecko gigapixel vision concept contrastive pretraining in histopathology": [
+   2,
+   "Histopathology pretraining; domain-specific."
+  ],
+  "test time adaptation for foundation medical segmentation model without parametric updates": [
+   2,
+   "Medical segmentation TTA; domain-specific."
+  ],
+  "feature purification matters suppressing outlier propagation for training free open vocabulary semantic segmentation": [
+   4,
+   "Training-free open-vocab segmentation with CLIP; incremental."
+  ],
+  "diffps leveraging prior knowledge of diffusion model for person search": [
+   2,
+   "Person search; narrow."
+  ],
+  "geo4d leveraging video generators for geometric 4d scene reconstruction": [
+   8,
+   "Video diffusion repurposed for 4D dynamic reconstruction; strong, broadly useful."
+  ],
+  "rhythmguassian repurposing generalizable gaussian model for remote physiological measurement": [
+   2,
+   "rPPG measurement; off-topic."
+  ],
+  "on the recovery of cameras from fundamental matrices": [
+   4,
+   "Camera recovery from fundamental matrices; geometry, niche."
+  ],
+  "evev2 improved baselines for encoder free vision language models": [
+   6,
+   "Encoder-free VLM baselines; relevant VLM architecture study."
+  ],
+  "few shot pattern detection via template matching and regression": [
+   3,
+   "Few-shot pattern detection; incremental."
+  ],
+  "weaveseg iterative contrast weaving and spectral feature refining for nuclei instance segmentation": [
+   1,
+   "Nuclei segmentation; off-topic."
+  ],
+  "modeling saliency dataset bias": [
+   2,
+   "Saliency dataset bias; off-interest."
+  ],
+  "interpretable point cloud classification using multiple instance learning": [
+   2,
+   "Biomedical point cloud classification; narrow."
+  ],
+  "bidirectional likelihood estimation with multi modal large language models for text video retrieval": [
+   5,
+   "MLLM text-video retrieval with prior debiasing; moderately relevant."
+  ],
+  "progressive test time energy adaptation for medical image segmentation": [
+   1,
+   "Medical segmentation TTA; off-topic."
+  ],
+  "lvbench an extreme long video understanding benchmark": [
+   5,
+   "Long video understanding benchmark; relevant but benchmark."
+  ],
+  "similarity memory prior is all you need for medical image segmentation": [
+   1,
+   "Medical segmentation; off-topic."
+  ],
+  "cross architecture distillation made simple with redundancy suppression": [
+   4,
+   "Cross-architecture distillation; simple baseline, moderate."
+  ],
+  "prior2former evidential modeling of mask transformers for assumption free open world panoptic segmentation": [
+   3,
+   "Open-world panoptic segmentation uncertainty; niche."
+  ],
+  "omnisam omnidirectional segment anything model for uda in panoramic semantic segmentation": [
+   3,
+   "Panoramic segmentation UDA with SAM2; narrow."
+  ],
+  "emulating self attention with convolution for efficient image super resolution": [
+   4,
+   "Efficient super-resolution; efficiency but narrow."
+  ],
+  "token efficient vlm high resolution image understanding via dynamic region proposal": [
+   5,
+   "Token-efficient high-res VLM; useful efficiency idea."
+  ],
+  "enrich and detect video temporal grounding with multimodal llms": [
+   5,
+   "MLLM video temporal grounding with strong results."
+  ],
+  "rescue crowd evacuation simulation via controlling sdm united characters": [
+   2,
+   "Crowd evacuation simulation; off-topic."
+  ],
+  "prm photometric stereo based large reconstruction model": [
+   4,
+   "Large reconstruction model with photometric stereo; 3D but narrow."
+  ],
+  "benchmarking egocentric visual inertial slam at city scale": [
+   4,
+   "Egocentric SLAM benchmark; domain benchmark but useful data."
+  ],
+  "rayletdf raylet distance fields for generalizable 3d surface reconstruction from point clouds or gaussians": [
+   4,
+   "Generalizable surface reconstruction; incremental 3D."
+  ],
+  "hineus high fidelity neural surface mitigating low texture and reflective ambiguity": [
+   3,
+   "Neural surface reconstruction; incremental."
+  ],
+  "degradation modeled multipath diffusion for tunable metalens photography": [
+   2,
+   "Metalens imaging restoration; off-topic niche application."
+  ],
+  "metascope optics driven neural network for ultra micro metalens endoscopy": [
+   2,
+   "Metalens endoscopy; narrow medical optics."
+  ],
+  "discontinuity aware normal integration for generic central camera models": [
+   3,
+   "Normal integration geometry; niche 3D vision."
+  ],
+  "edm efficient deep feature matching": [
+   4,
+   "Efficient feature matching; incremental but 3D-vision relevant."
+  ],
+  "materialmvp illumination invariant material generation via multi view pbr diffusion": [
+   3,
+   "PBR texture generation; graphics-oriented."
+  ],
+  "polaranything diffusion based polarimetric image synthesis": [
+   2,
+   "Polarimetric image synthesis; niche."
+  ],
+  "spatio spectral pattern illumination for direct and indirect separation from a single hyperspectral image": [
+   1,
+   "Hyperspectral illumination optics; off-topic."
+  ],
+  "explaining human preferences via metrics for structured 3d reconstruction": [
+   2,
+   "Metrics evaluation for structured 3D reconstruction; benchmark-style."
+  ],
+  "cooptrack exploring end to end learning for efficient cooperative sequential perception": [
+   3,
+   "Cooperative driving tracking; narrow application."
+  ],
+  "inverse 3d microscopy rendering for cell shape inference with active mesh": [
+   1,
+   "Microscopy differentiable rendering; off-topic."
+  ],
+  "sgad semantic and geometric aware descriptor for local feature matching": [
+   4,
+   "Feature matching speedup; moderately relevant 3D vision."
+  ],
+  "planar affine rectification from local change of scale and orientation": [
+   2,
+   "Classical geometry affine rectification; niche."
+  ],
+  "saft shape and appearance of fabrics from template via differentiable physical simulations from monocular video": [
+   3,
+   "Fabric reconstruction from video; narrow."
+  ],
+  "thermal polarimetric multi view stereo": [
+   2,
+   "Thermal polarimetric stereo; niche."
+  ],
+  "aaa gaussians anti aliased and artifact free 3d gaussian rendering": [
+   4,
+   "Gaussian splatting rendering improvements; useful but incremental."
+  ],
+  "bridgedepth bridging monocular and stereo reasoning with latent alignment": [
+   5,
+   "Mono-stereo depth fusion with strong zero-shot results; code promised."
+  ],
+  "flowr flowing from sparse to dense 3d reconstructions": [
+   5,
+   "Flow-matching multi-view enhancement for sparse 3DGS; solid NVS."
+  ],
+  "neuframeq neural frame fields for scalable and generalizable anisotropic quadrangulation": [
+   2,
+   "Quad meshing; graphics niche."
+  ],
+  "wasserstein style distribution analysis and transform for stylized image generation": [
+   3,
+   "Stylized diffusion generation; incremental."
+  ],
+  "neuraleaf neural parametric leaf models with shape and deformation disentanglement": [
+   1,
+   "Plant leaf parametric model; off-topic."
+  ],
+  "stochastic gradient estimation for higher order differentiable rendering": [
+   3,
+   "Higher-order differentiable rendering; niche."
+  ],
+  "housecrafter lifting floorplans to 3d scenes with 2d diffusion models": [
+   4,
+   "Floorplan to 3D scenes via diffusion; code promised."
+  ],
+  "interaction merged motion planning effectively leveraging diverse motion datasets for robust planning": [
+   4,
+   "Model merging for motion planning; modest relevance."
+  ],
+  "lidar waveforms are worth 40x128x33 words": [
+   2,
+   "Lidar waveform DSP; sensor-specific."
+  ],
+  "lbm latent bridge matching for fast image to image translation": [
+   4,
+   "Fast single-step image translation; broadly useful."
+  ],
+  "super resolved imaging with adaptive optics": [
+   1,
+   "Astronomy adaptive optics; off-topic."
+  ],
+  "vmem consistent interactive video scene generation with surfel indexed view memory": [
+   6,
+   "Memory for long-term consistent scene generation; world-model-like."
+  ],
+  "back on track bundle adjustment for dynamic scene reconstruction": [
+   5,
+   "Dynamic scene SLAM with 3D tracker; strong 3D vision."
+  ],
+  "self ensembling gaussian splatting for few shot novel view synthesis": [
+   3,
+   "Few-shot 3DGS regularization; incremental."
+  ],
+  "knowledge distillation for learned image compression": [
+   3,
+   "Learned image compression distillation; niche efficiency."
+  ],
+  "variance based pruning for accelerating and compressing trained networks": [
+   5,
+   "Simple one-shot pruning for ViTs; efficient inference."
+  ],
+  "rs vheat heat conduction guided efficient remote sensing foundation model": [
+   2,
+   "Remote sensing foundation model; domain-specific."
+  ],
+  "understanding co speech gestures in the wild": [
+   3,
+   "Gesture understanding benchmarks; peripheral."
+  ],
+  "dposer x diffusion model as robust 3d whole body human pose prior": [
+   3,
+   "Diffusion human pose prior; moderate."
+  ],
+  "certifiably optimal anisotropic rotation averaging": [
+   3,
+   "Rotation averaging optimization; niche geometry."
+  ],
+  "mikudance animating character art with mixed motion dynamics": [
+   3,
+   "Character animation diffusion; incremental."
+  ],
+  "diffusion transformer meets multi level wavelet spectrum for single image super resolution": [
+   3,
+   "Diffusion super-resolution; incremental."
+  ],
+  "online reasoning video segmentation with just in time digital twins": [
+   6,
+   "LLM agent for online video reasoning segmentation, embodied angle."
+  ],
+  "m2sformer multi spectral and multi scale attention with edge aware difficulty guidance for image forgery localization": [
+   2,
+   "Image forgery localization; off-topic."
+  ],
+  "forestformer3d a unified framework for end to end segmentation of forest lidar 3d point clouds": [
+   2,
+   "Forest LiDAR segmentation; narrow application."
+  ],
+  "deterministic object pose confidence region estimation": [
+   3,
+   "Pose uncertainty estimation; niche, moderate relevance to robotics perception."
+  ],
+  "gmmamba group masking mamba for whole slide image classification": [
+   1,
+   "Pathology WSI classification; off-topic."
+  ],
+  "heavy labels out dataset distillation with label space lightening": [
+   4,
+   "Dataset distillation efficiency; tangential to interests."
+  ],
+  "distilling diffusion models to efficient 3d lidar scene completion": [
+   4,
+   "Diffusion distillation for LiDAR completion; narrow application."
+  ],
+  "image as an imu estimating camera motion from a single motion blurred image": [
+   5,
+   "Camera motion from blur; useful for robotics, moderately niche."
+  ],
+  "scaling laws for native multimodal models": [
+   7,
+   "Large-scale scaling-law study of native multimodal models; broadly useful."
+  ],
+  "adaptive dual uncertainty optimization boosting monocular 3d object detection under test time shifts": [
+   3,
+   "Test-time adaptation for monocular 3D detection; narrow."
+  ],
+  "sana sprint one step diffusion with continuous time consistency distillation": [
+   6,
+   "One-step diffusion distillation with strong speed results; efficient inference."
+  ],
+  "beyond losses reweighting empowering multi task learning via the generalization perspective": [
+   5,
+   "Multi-task learning gradient method; generic, incremental."
+  ],
+  "consensus driven active model selection": [
+   3,
+   "Active model selection; loosely relevant."
+  ],
+  "rethinking key frame based micro expression recognition a robust and accurate framework against key frame errors": [
+   1,
+   "Micro-expression recognition; off-topic."
+  ],
+  "dso aligning 3d generators with simulation feedback for physical soundness": [
+   6,
+   "Aligning 3D generators with simulator feedback via DPO; interesting."
+  ],
+  "move to understand a 3d scene bridging visual grounding and exploration for efficient and versatile embodied navigation": [
+   9,
+   "Embodied navigation unifying 3D grounding and exploration, real robot deployment."
+  ],
+  "gazegaussian high fidelity gaze redirection with 3d gaussian splatting": [
+   2,
+   "Gaze redirection with Gaussians; narrow."
+  ],
+  "not all frame features are equal video to 4d generation via decoupling dynamic static features": [
+   4,
+   "Video-to-4D generation incremental module."
+  ],
+  "a unified interpretation of training time out of distribution detection": [
+   3,
+   "OOD detection interpretation; low relevance."
+  ],
+  "cost efficient collaborative perception from unified spatiotemporal perspective": [
+   4,
+   "Collaborative perception; driving-specific."
+  ],
+  "asynchronous event error minimizing noise for safeguarding event dataset": [
+   2,
+   "Unlearnable event data protection; off-topic."
+  ],
+  "efficient input level backdoor defense on text to image synthesis via neuron activation variation": [
+   2,
+   "T2I backdoor defense; narrow security."
+  ],
+  "omnihuman 1 rethinking the scaling up of one stage conditioned human animation models": [
+   6,
+   "Strong human animation DiT scaling; video generation relevance."
+  ],
+  "synthesizing near boundary ood samples for out of distribution detection": [
+   3,
+   "OOD detection with CLIP; incremental."
+  ],
+  "countse soft exemplar open set object counting": [
+   2,
+   "Object counting; narrow."
+  ],
+  "sparfels fast reconstruction from sparse unposed imagery": [
+   5,
+   "Fast sparse-view reconstruction using 3D foundation model."
+  ],
+  "underwater visual slam with depth uncertainty and medium modeling": [
+   3,
+   "Underwater SLAM; niche."
+  ],
+  "fine structure preserved real world image super resolution via transfer vae training": [
+   3,
+   "Super-resolution VAE tweak; narrow."
+  ],
+  "att adapter a robust and precise domain specific multi attributes t2i diffusion adapter via conditional variational autoencoder": [
+   3,
+   "Diffusion attribute adapter; narrow."
+  ],
+  "dap mae domain adaptive point cloud masked autoencoder for effective cross domain learning": [
+   3,
+   "Point cloud MAE pretraining; incremental."
+  ],
+  "panollama generating endless and coherent panoramas with next token prediction llms": [
+   3,
+   "Panorama generation via AR; niche."
+  ],
+  "dadet safeguarding image conditional diffusion models against adversarial and backdoor attacks via diffusion anomaly detection": [
+   2,
+   "Diffusion attack detection; security niche."
+  ],
+  "reme a data centric framework for training free open vocabulary segmentation": [
+   3,
+   "Training-free open-vocab segmentation; incremental."
+  ],
+  "casp improving semi dense feature matching pipeline leveraging cascaded correspondence priors for guidance": [
+   4,
+   "Efficient feature matching for SLAM; moderate."
+  ],
+  "plmp point line minimal problems for projective sfm": [
+   3,
+   "Theoretical SfM minimal problems; niche."
+  ],
+  "tpg inr target prior guided implicit 3d ct reconstruction for enhanced sparse view imaging": [
+   1,
+   "CT reconstruction; off-topic."
+  ],
+  "unidxmd towards unified representation for cross modal unsupervised domain adaptation in 3d semantic segmentation": [
+   3,
+   "3D segmentation domain adaptation; incremental."
+  ],
+  "zim zero shot image matting for anything": [
+   4,
+   "SAM-based matting; useful but narrow."
+  ],
+  "backdoor mitigation by distance driven detoxification": [
+   2,
+   "Backdoor defense; off-interest."
+  ],
+  "unrealzoo enriching photo realistic virtual worlds for embodied ai": [
+   7,
+   "Large UE-based embodied AI environments for RL agents; open-source."
+  ],
+  "height fidelity dense global fusion for multi modal 3d object detection": [
+   4,
+   "Mamba camera-LiDAR fusion detection; driving-specific."
+  ],
+  "smstracker tri path score mask sigma fusion for multi modal tracking": [
+   2,
+   "Multi-modal tracking; incremental."
+  ],
+  "two losses one goal balancing conflict gradients for semi supervised semantic segmentation": [
+   3,
+   "Semi-supervised segmentation gradient balancing; incremental."
+  ],
+  "region based cluster discrimination for visual representation learning": [
+   6,
+   "Vision encoder for MLLMs, localized representation; beats SigLIP, relevant."
+  ],
+  "shape of motion 4d reconstruction from a single video": [
+   8,
+   "Strong 4D dynamic reconstruction from monocular video; influential, broadly useful."
+  ],
+  "fpem face prior enhanced facial attractiveness prediction for live videos with face retouching": [
+   1,
+   "Facial attractiveness prediction; off-topic niche."
+  ],
+  "dataset distillation via vision language category prototype": [
+   3,
+   "Dataset distillation with text prototypes; narrow."
+  ],
+  "a plug and play physical motion restoration approach for in the wild high difficulty motions": [
+   5,
+   "Physics-based human motion imitation from video; somewhat related to control."
+  ],
+  "stereo any video temporally consistent stereo matching": [
+   6,
+   "Video stereo matching using video depth priors; solid 3D vision."
+  ],
+  "dirichlet constrained variational codebook learning for temporally coherent video face restoration": [
+   2,
+   "Video face restoration; narrow application."
+  ],
+  "when confidence fails revisiting pseudo label selection in semi supervised semantic segmentation": [
+   3,
+   "Semi-supervised segmentation pseudo-label selection; incremental."
+  ],
+  "scendi score prompt aware diversity evaluation via schur complement of clip embeddings": [
+   3,
+   "Diversity metric for text-to-image models; niche evaluation."
+  ],
+  "seeing the trees for the forest rethinking weakly supervised medical visual grounding": [
+   2,
+   "Medical visual grounding; domain-specific."
+  ],
+  "learning robust stereo matching in the wild with selective mixture of experts": [
+   5,
+   "Stereo matching with VFM adaptation via MoE-LoRA; moderately relevant."
+  ],
+  "dimo diverse 3d motion generation for arbitrary objects": [
+   5,
+   "3D motion generation from video priors; interesting but generative."
+  ],
+  "structure matters revisiting boundary refinement in video object segmentation": [
+   4,
+   "Video object segmentation boundary refinement; incremental."
+  ],
+  "aim amending inherent interpretability via self supervised masking": [
+   3,
+   "Interpretability via masking; generic classification."
+  ],
+  "ggtalker talking head systhesis with generalizable gaussian priors and identity specific adaptation": [
+   3,
+   "Talking head synthesis; narrow."
+  ],
+  "a constrained optimization approach for gaussian splatting from coarsely posed images and noisy lidar point clouds": [
+   4,
+   "3DGS pose-free with lidar; niche incremental."
+  ],
+  "towards scalable spatial intelligence via 2d to 3d data lifting": [
+   7,
+   "Scalable 2D-to-3D data lifting for spatial intelligence, released datasets, MLLM reasoning."
+  ],
+  "sega a stepwise evolution paradigm for content aware layout generation with design prior": [
+   2,
+   "Layout generation for posters; off-topic."
+  ],
+  "turbovsr fantastic video upscalers and where to find them": [
+   4,
+   "Fast video super-resolution; efficient but application-specific."
+  ],
+  "kaleidoscopic background attack disrupting pose estimation with multi fold radial symmetry textures": [
+   3,
+   "Adversarial attack on pose estimation; narrow."
+  ],
+  "rethinking dpo style diffusion aligning frameworks": [
+   5,
+   "DPO for diffusion alignment; preference optimization relevant somewhat."
+  ],
+  "infiniteyou flexible photo recrafting while preserving your identity": [
+   3,
+   "Identity-preserving image generation; application-specific."
+  ],
+  "the scalability of simplicity empirical analysis of vision language learning with a single transformer": [
+   7,
+   "Single-transformer MLLM scaling analysis; broadly useful, code planned."
+  ],
+  "counterpc counterfactual feature realignment for unsupervised domain adaptation on point clouds": [
+   3,
+   "Point cloud domain adaptation; niche."
+  ],
+  "geobench vlm benchmarking vision language models for geospatial tasks": [
+   2,
+   "Geospatial VLM benchmark; domain-specific."
+  ],
+  "embodied image captioning self supervised learning agents for spatially coherent image descriptions": [
+   5,
+   "Embodied agent captioning with self-supervision; modest relevance."
+  ],
+  "legion learning to ground and explain for synthetic image detection": [
+   4,
+   "Synthetic image detection with MLLM; off-focus."
+  ],
+  "beyond walking a large scale image text benchmark for text based person anomaly search": [
+   2,
+   "Person anomaly search benchmark; domain-specific."
+  ],
+  "images as noisy labels unleashing the potential of the diffusion model for open vocabulary semantic segmentation": [
+   4,
+   "Open-vocab segmentation with diffusion; incremental."
+  ],
+  "residualvit for efficient temporally dense video encoding": [
+   5,
+   "Efficient dense video encoding; useful efficiency idea."
+  ],
+  "mega memory efficient 4d gaussian splatting for dynamic scenes": [
+   4,
+   "Memory-efficient 4DGS compression; incremental."
+  ],
+  "dynfacerestore balancing fidelity and quality in diffusion guided blind face restoration with dynamic blur level mapping and guidance": [
+   2,
+   "Blind face restoration; narrow."
+  ],
+  "phantom subject consistent video generation via cross modal alignment": [
+   4,
+   "Subject-consistent video generation; generative, moderately relevant."
+  ],
+  "sliced wasserstein bridge for open vocabulary video instance segmentation": [
+   4,
+   "Open-vocab video instance segmentation; incremental."
+  ],
+  "self calibrating gaussian splatting for large field of view reconstruction": [
+   4,
+   "Gaussian splatting for fisheye self-calibration; niche."
+  ],
+  "lvface progressive cluster optimization for large vision models in face recognition": [
+   2,
+   "Face recognition ViT training; narrow."
+  ],
+  "srefiner soft braid attention for multi agent trajectory refinement": [
+   3,
+   "Trajectory refinement for driving; narrow."
+  ],
+  "lmm4lmm benchmarking and evaluating large multimodal image generation with lmms": [
+   3,
+   "T2I evaluation benchmark; off-focus."
+  ],
+  "geometry distributions": [
+   4,
+   "Diffusion-based geometry representation; some 3D interest."
+  ],
+  "superevent cross modal learning of event based keypoint detection for slam": [
+   4,
+   "Event-based keypoints for SLAM; niche."
+  ],
+  "moga 3d generative avatar prior for monocular gaussian avatar reconstruction": [
+   5,
+   "3D avatar reconstruction from single image; relevant to 3D vision but niche."
+  ],
+  "atctrack aligning target context cues with dynamic target states for robust vision language tracking": [
+   4,
+   "Vision-language tracking; incremental SOTA on tracking benchmarks."
+  ],
+  "score scene context matters in open vocabulary remote sensing instance segmentation": [
+   3,
+   "Remote sensing open-vocab segmentation; narrow domain application."
+  ],
+  "learning to generalize without bias for open vocabulary action recognition": [
+   4,
+   "Open-vocab action recognition with meta-learning; video understanding but incremental."
+  ],
+  "tikzero zero shot text guided graphics program synthesis": [
+   4,
+   "Text-to-TikZ program synthesis; code released, but niche application."
+  ],
+  "mvqa mamba with unified sampling for efficient video quality assessment": [
+   3,
+   "Efficient video quality assessment with Mamba; narrow domain."
+  ],
+  "prior flow enhancing primitive panoramic optical flow with orthogonal view": [
+   3,
+   "Panoramic optical flow; niche incremental improvement."
+  ]
+ },
+ "awards": {
+  "checked": "2026-12-09T12:03:00+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "Generating Physically Stable and Buildable Brick Structures from Text",
+    "award": "Best Paper Award (Marr Prize)",
+    "winner": true,
+    "evidence_urls": [
+     "https://tc.computer.org/tcpami/awards/iccv-paper-awards/",
+     "https://github.com/SarahRastegar/Best-Papers-Top-Venues"
+    ]
+   },
+   {
+    "title": "FlowEdit: Inversion-Free Text-Based Editing Using Pre-Trained Flow Models",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://tc.computer.org/tcpami/awards/iccv-paper-awards/",
+     "https://github.com/SarahRastegar/Best-Papers-Top-Venues"
+    ]
+   },
+   {
+    "title": "Spatially-Varying Autofocus",
+    "award": "Best Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://tc.computer.org/tcpami/awards/iccv-paper-awards/",
+     "https://github.com/SarahRastegar/Best-Papers-Top-Venues",
+     "https://www.rsipvision.com/ICCV2025-Thursday/"
+    ]
+   },
+   {
+    "title": "RayZer: A Self-supervised Large View Synthesis Model",
+    "award": "Best Student Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://github.com/hwjiang1510/RayZer",
+     "https://github.com/SarahRastegar/Best-Papers-Top-Venues",
+     "https://tc.computer.org/tcpami/awards/iccv-paper-awards/"
+    ]
+   },
+   {
+    "title": "LaRender: Training-Free Occlusion Control in Image Generation via Latent Rendering",
+    "award": "Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://www.rsipvision.com/ICCV2025-Thursday/"
+    ]
+   },
+   {
+    "title": "Back on Track: Bundle Adjustment for Dynamic Scene Reconstruction",
+    "award": "Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://rsipvision.com/ICCV2025-Tuesday/"
+    ]
+   },
+   {
+    "title": "FixTalk: Taming Identity Leakage for High-Quality Talking Head Generation in Extreme Cases",
+    "award": "Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://rsipvision.com/ICCV2025-Tuesday/"
+    ]
+   },
+   {
+    "title": "Certifiably Optimal Anisotropic Rotation Averaging",
+    "award": "Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://www.rsipvision.com/ICCV2025-Wednesday/"
+    ]
+   },
+   {
+    "title": "MaskControl: Spatio-Temporal Control for Masked Motion Synthesis",
+    "award": "Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://research.charlotte.edu/2025/10/22/maskcontrol-spatio-temporal-control-for-masked-motion-synthesis-selected-as-award-candidate-at-iccv-2025/"
+    ]
+   }
+  ]
+ },
+ "drops": []
+}

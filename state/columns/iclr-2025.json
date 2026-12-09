@@ -1,0 +1,2431 @@
+{
+ "ratings": {
+  "data shapley in one training run": [
+   6,
+   "Efficient data attribution for pretraining; broadly useful for LLM data curation."
+  ],
+  "timemixer a general time series pattern machine for universal predictive analysis": [
+   3,
+   "Time series model; off-focus."
+  ],
+  "turning up the heat min p sampling for creative and coherent llm outputs": [
+   6,
+   "Widely adopted LLM sampling method, practical but modest."
+  ],
+  "do llms recognize your preferences evaluating personalized preference following in llms": [
+   4,
+   "LLM personalization benchmark; domain-specific benchmark."
+  ],
+  "lora done rite robust invariant transformation equilibration for lora optimization": [
+   6,
+   "Better LoRA optimizer, efficient finetuning with consistent gains."
+  ],
+  "when is task vector provably effective for model editing a generalization analysis of nonlinear transformers": [
+   4,
+   "Theory of task vectors; limited practical impact."
+  ],
+  "block diffusion interpolating between autoregressive and diffusion language models": [
+   7,
+   "Block diffusion LMs, efficient inference, open code; strong LLM relevance."
+  ],
+  "learning to discretize denoising diffusion odes": [
+   4,
+   "Diffusion sampler discretization; efficiency but image generation niche."
+  ],
+  "variational diffusion posterior sampling with midpoint guidance": [
+   3,
+   "Diffusion posterior sampling for inverse problems; off-focus."
+  ],
+  "pathgen 1 6m 1 6 million pathology image text pairs generation through multi agent collaboration": [
+   3,
+   "Pathology dataset; narrow domain."
+  ],
+  "artificial kuramoto oscillatory neurons": [
+   4,
+   "Novel neuron design; interesting but speculative."
+  ],
+  "composing unbalanced flows for flexible docking and relaxation": [
+   2,
+   "Molecular docking; off-topic."
+  ],
+  "brain bandit a biologically grounded neural network for efficient control of exploration": [
+   4,
+   "Brain-inspired bandit exploration; niche."
+  ],
+  "open vocabulary customization from clip via data free knowledge distillation": [
+   4,
+   "Data-free distillation of CLIP; incremental."
+  ],
+  "feedback favors the generalization of neural odes": [
+   4,
+   "Neural ODE feedback with quadrotor control; modest."
+  ],
+  "learning randomized algorithms with transformers": [
+   4,
+   "Learned randomization in transformers; conceptual."
+  ],
+  "topolm brain like spatio functional organization in a topographic language model": [
+   2,
+   "Neuroscience-aligned language model; off-topic."
+  ],
+  "prioritized generative replay": [
+   7,
+   "Generative replay with diffusion for online RL; sample efficiency gains."
+  ],
+  "joint graph rewiring and feature denoising via spectral resonance": [
+   2,
+   "Graph rewiring; off-topic."
+  ],
+  "learning stochastic dynamics from snapshots through regularized unbalanced optimal transport": [
+   2,
+   "Single-cell dynamics; off-topic."
+  ],
+  "problem parameter free federated learning": [
+   2,
+   "Federated learning theory; off-topic."
+  ],
+  "moe accelerating mixture of experts methods with zero computation experts": [
+   6,
+   "Efficient MoE with throughput gains; relevant to efficient LLMs."
+  ],
+  "learning and aligning single neuron invariance manifolds in visual cortex": [
+   1,
+   "Visual cortex neuroscience; off-topic."
+  ],
+  "sparse feature circuits discovering and editing interpretable causal graphs in language models": [
+   5,
+   "Interpretability circuits in LMs; influential but not core."
+  ],
+  "a theoretically principled sparse connected and rigid graph representation of molecules": [
+   2,
+   "Molecular graph construction; off-topic."
+  ],
+  "optionzero planning with learned options": [
+   6,
+   "MuZero with learned options; RL planning, Atari only."
+  ],
+  "tight lower bounds under asymmetric high order h lder smoothness and uniform convexity": [
+   1,
+   "Optimization lower bounds theory; off-topic."
+  ],
+  "geometry of neural reinforcement learning in continuous state and action spaces": [
+   5,
+   "RL geometry theory with some control experiments."
+  ],
+  "measuring and enhancing trustworthiness of llms in rag through grounded attributions and learning to refuse": [
+   5,
+   "RAG trustworthiness alignment with code; moderately relevant."
+  ],
+  "proxy denoising for source free domain adaptation": [
+   3,
+   "Source-free domain adaptation; incremental."
+  ],
+  "probabilistic learning to defer handling missing expert annotations and controlling workload distribution": [
+   2,
+   "Learning to defer; off-topic."
+  ],
+  "aflow automating agentic workflow generation": [
+   7,
+   "Automated agentic workflow search via MCTS, open code, strong results."
+  ],
+  "transformers provably solve parity efficiently with chain of thought": [
+   5,
+   "Theory of CoT for transformers on parity."
+  ],
+  "alphaedit null space constrained knowledge editing for language models": [
+   5,
+   "LLM knowledge editing; solid but narrower."
+  ],
+  "unlocking the power of function vectors for characterizing and mitigating catastrophic forgetting in continual instruction tuning": [
+   4,
+   "Continual instruction tuning forgetting; moderate."
+  ],
+  "tractable multi agent reinforcement learning through behavioral economics": [
+   4,
+   "Game-theoretic MARL theory; niche."
+  ],
+  "sd lora scalable decoupled low rank adaptation for class incremental learning": [
+   4,
+   "LoRA continual learning; incremental."
+  ],
+  "exploring the loss landscape of regularized neural networks via convex duality": [
+   2,
+   "Loss landscape theory; off-focus."
+  ],
+  "on scaling up 3d gaussian splatting training": [
+   7,
+   "Distributed 3DGS training system, open source, strong scaling results."
+  ],
+  "from exploration to mastery enabling llms to master tools via self driven interactions": [
+   5,
+   "LLM tool-use documentation refinement; agent-relevant, moderate."
+  ],
+  "steering protein family design through profile bayesian flow": [
+   2,
+   "Protein design; off-topic."
+  ],
+  "progressive compression with universally quantized diffusion models": [
+   4,
+   "Diffusion-based compression; generative but narrow."
+  ],
+  "booster tackling harmful fine tuning for large language models via attenuating harmful perturbation": [
+   5,
+   "LLM safety fine-tuning defense; moderately relevant."
+  ],
+  "accelerated training through iterative gradient propagation along the residual path": [
+   6,
+   "Parallel backprop speedup; efficient training, broadly useful idea."
+  ],
+  "star synthesis of tailored architectures": [
+   6,
+   "Architecture search for efficient LMs; interesting but heavy."
+  ],
+  "dynamic multimodal evaluation with flexible complexity by vision language bootstrapping": [
+   4,
+   "VLM benchmark evaluation; benchmark-focused."
+  ],
+  "kan kolmogorov arnold networks": [
+   5,
+   "KAN famous, but small-scale and limited practical impact."
+  ],
+  "lvsm a large view synthesis model with minimal 3d inductive bias": [
+   7,
+   "Scalable transformer novel view synthesis; strong 3D vision results."
+  ],
+  "olmoe open mixture of experts language models": [
+   7,
+   "Fully open MoE LLM with data and code."
+  ],
+  "how much of my dataset did you use quantitative data usage inference in machine learning": [
+   3,
+   "Data usage inference; privacy niche."
+  ],
+  "interpreting emergent planning in model free reinforcement learning": [
+   7,
+   "Mechanistic evidence of planning in RL agents; relevant."
+  ],
+  "linear representations of political perspective emerge in large language models": [
+   3,
+   "Political representation probing; narrow interpretability."
+  ],
+  "syntactic and semantic control of large language models via sequential monte carlo": [
+   6,
+   "SMC for controlled LLM generation; inference-time method with code."
+  ],
+  "hira parameter efficient hadamard high rank adaptation for large language models": [
+   5,
+   "LoRA variant; incremental PEFT."
+  ],
+  "gesubnet gene interaction inference for disease subtype network generation": [
+   1,
+   "Gene networks; off-topic."
+  ],
+  "neuralplane structured 3d reconstruction in planar primitives with neural fields": [
+   4,
+   "Planar 3D reconstruction; narrow."
+  ],
+  "what should a neuron aim for designing local objective functions based on information theory": [
+   3,
+   "Local neuron objectives; far from interests."
+  ],
+  "no pose no problem surprisingly simple 3d gaussian splats from sparse unposed images": [
+   7,
+   "Pose-free feed-forward 3DGS; strong results and code."
+  ],
+  "improved finite particle convergence rates for stein variational gradient descent": [
+   2,
+   "SVGD theory; off-topic."
+  ],
+  "classic but everlasting traditional gradient based algorithms converge fast even in time varying multi player games": [
+   2,
+   "Game theory convergence; off-topic."
+  ],
+  "population transformer learning population level representations of neural activity": [
+   2,
+   "Neural recording representations; off-topic."
+  ],
+  "representation alignment for generation training diffusion transformers is easier than you think": [
+   8,
+   "REPA: big diffusion training speedup, broadly useful."
+  ],
+  "chartmoe mixture of diversely aligned expert connector for chart understanding": [
+   4,
+   "Chart understanding MLLM; domain-specific."
+  ],
+  "geometry aware rl for manipulation of varying shapes and deformable objects": [
+   8,
+   "Equivariant RL policy for manipulation of deformable objects."
+  ],
+  "lamplace learning to optimize cross stage metrics in macro placement": [
+   2,
+   "Chip macro placement; off-topic."
+  ],
+  "inference scaling for long context retrieval augmented generation": [
+   6,
+   "Inference scaling laws for RAG; relevant LLM test-time compute."
+  ],
+  "latent bayesian optimization via autoregressive normalizing flows": [
+   3,
+   "Latent Bayesian optimization for molecules; niche."
+  ],
+  "root cause analysis of anomalies in multivariate time series through granger causal discovery": [
+   2,
+   "Time series root cause analysis; off-topic."
+  ],
+  "rmp sam towards real time multi purpose segment anything": [
+   5,
+   "Real-time multi-task segmentation; code released."
+  ],
+  "influence functions for scalable data attribution in diffusion models": [
+   4,
+   "Data attribution for diffusion; moderate."
+  ],
+  "restructuring vector quantization with the rotation trick": [
+   5,
+   "VQ-VAE gradient trick; broadly applicable, modest."
+  ],
+  "navigating the digital world as humans do universal visual grounding for gui agents": [
+   7,
+   "Large GUI grounding dataset and model for agents."
+  ],
+  "reasoning elicitation in language models via counterfactual feedback": [
+   4,
+   "Counterfactual reasoning fine-tuning; modest."
+  ],
+  "map multi human value alignment palette": [
+   4,
+   "Multi-value alignment; theory-heavy."
+  ],
+  "self improvement in language models the sharpening mechanism": [
+   6,
+   "Theory of LLM self-improvement post-training."
+  ],
+  "capturing the temporal dependence of training data influence": [
+   5,
+   "Training data influence over trajectory; data curation insights."
+  ],
+  "unlocking state tracking in linear rnns through negative eigenvalues": [
+   6,
+   "Linear RNN state-tracking; efficient architectures, scaled to 1.3B."
+  ],
+  "flat reward in policy parameter space implies robust reinforcement learning": [
+   6,
+   "Flat reward and RL robustness; moderately relevant."
+  ],
+  "rb modulation training free stylization using reference based modulation": [
+   3,
+   "Style transfer diffusion; narrow."
+  ],
+  "cheating automatic llm benchmarks null models achieve high win rates": [
+   6,
+   "Exposes LLM benchmark gaming; notable evaluation finding."
+  ],
+  "bigcodebench benchmarking code generation with diverse function calls and complex instructions": [
+   6,
+   "Widely used code-gen benchmark; relevant to LLM agents but benchmark."
+  ],
+  "knowledge entropy decay during language model pretraining hinders new knowledge acquisition": [
+   5,
+   "Interesting pretraining analysis of knowledge acquisition; moderately relevant."
+  ],
+  "cax cellular automata accelerated in jax": [
+   3,
+   "Cellular automata JAX library; niche."
+  ],
+  "differential transformer": [
+   7,
+   "Influential attention architecture improving LLMs; broadly useful."
+  ],
+  "when selection meets intervention additional complexities in causal discovery": [
+   2,
+   "Causal discovery theory; off-topic."
+  ],
+  "learning to search from demonstration sequences": [
+   6,
+   "Differentiable tree search from demonstrations with world model; moderately relevant."
+  ],
+  "improving probabilistic diffusion models with optimal diagonal covariance matching": [
+   4,
+   "Diffusion covariance improvement; incremental sampling efficiency."
+  ],
+  "subgraph federated learning for local generalization": [
+   2,
+   "Subgraph federated learning; off-topic."
+  ],
+  "symmetricdiffusers learning discrete diffusion on finite symmetric groups": [
+   3,
+   "Discrete diffusion on permutations; niche."
+  ],
+  "maestromotif skill design from artificial intelligence feedback": [
+   7,
+   "LLM-designed rewards and skills with RL in NetHack; relevant agents."
+  ],
+  "on the identification of temporal causal representation with instantaneous dependence": [
+   2,
+   "Causal representation identifiability theory; off-topic."
+  ],
+  "global convergence in neural odes impact of activation functions": [
+   2,
+   "Neural ODE convergence theory; off-topic."
+  ],
+  "scaling llm test time compute optimally can be more effective than scaling parameters for reasoning": [
+   9,
+   "Seminal test-time compute scaling for LLM reasoning; highly relevant."
+  ],
+  "dspo direct score preference optimization for diffusion model alignment": [
+   5,
+   "Diffusion preference optimization; peripheral to interests."
+  ],
+  "tango co speech gesture video reenactment with hierarchical audio motion embedding and diffusion interpolation": [
+   3,
+   "Co-speech gesture video generation; narrow application."
+  ],
+  "loopy taming audio driven portrait avatar with long term motion dependency": [
+   3,
+   "Audio-driven portrait avatar; narrow."
+  ],
+  "cyberhost a one stage diffusion framework for audio driven talking body generation": [
+   3,
+   "Audio-driven talking body generation; narrow."
+  ],
+  "physbench benchmarking and enhancing vision language models for physical world understanding": [
+   6,
+   "VLM physical understanding benchmark for embodied agents; relevant."
+  ],
+  "emergence of meta stable clustering in mean field transformer models": [
+   2,
+   "Mathematical transformer clustering theory; off-topic."
+  ],
+  "ecd a machine learning benchmark for predicting enhanced precision electronic charge density in crystalline inorganic materials": [
+   1,
+   "Materials science dataset; off-topic."
+  ],
+  "can a misl fly analysis and ingredients for mutual information skill learning": [
+   7,
+   "Skill learning RL analysis with simpler METRA alternative; relevant."
+  ],
+  "faster cascades via speculative decoding": [
+   6,
+   "Efficient LLM inference combining cascades and speculative decoding."
+  ],
+  "ai as humanity s salieri quantifying linguistic creativity of language models via systematic attribution of machine text against web text": [
+   3,
+   "Linguistic creativity metric; peripheral."
+  ],
+  "retrieval head mechanistically explains long context factuality": [
+   7,
+   "Mechanistic insight on retrieval heads; useful for KV compression and reasoning."
+  ],
+  "kinetix investigating the training of general agents through open ended physics based control tasks": [
+   8,
+   "Large-scale open-ended RL pretraining with fast JAX physics; open-source."
+  ],
+  "a decade s battle on dataset bias are we there yet": [
+   5,
+   "Interesting dataset bias revisit in vision; moderate relevance."
+  ],
+  "mmie massive multimodal interleaved comprehension benchmark for large vision language models": [
+   4,
+   "Multimodal interleaved benchmark; domain benchmark."
+  ],
+  "training language models to self correct via reinforcement learning": [
+   9,
+   "Multi-turn RL for LLM self-correction; strong post-training relevance."
+  ],
+  "regenesis llms can grow into reasoning generalists via self improvement": [
+   6,
+   "Self-improvement reasoning post-training with OOD generalization."
+  ],
+  "more rlhf more trust on the impact of preference alignment on trustworthiness": [
+   5,
+   "RLHF trustworthiness analysis; moderately relevant."
+  ],
+  "unlearning based neural interpretations": [
+   3,
+   "Gradient attribution interpretability; peripheral."
+  ],
+  "spread preference annotation direct preference judgment for efficient llm alignment": [
+   5,
+   "Data-efficient self-annotated preference alignment for LLMs."
+  ],
+  "computationally efficient rl under linear bellman completeness for deterministic dynamics": [
+   4,
+   "RL theory for linear Bellman completeness; niche."
+  ],
+  "standard gaussian process is all you need for high dimensional bayesian optimization": [
+   3,
+   "High-dimensional Bayesian optimization; off-focus."
+  ],
+  "feedback schr dinger bridge matching": [
+   3,
+   "Schrödinger bridge matching; peripheral generative modeling."
+  ],
+  "mle bench evaluating machine learning agents on machine learning engineering": [
+   7,
+   "Influential ML engineering agent benchmark with open code."
+  ],
+  "on conformal isometry of grid cells learning distance preserving position embedding": [
+   2,
+   "Grid cell neuroscience modeling; off-topic."
+  ],
+  "deepltl learning to efficiently satisfy complex ltl specifications for multi task rl": [
+   6,
+   "Multi-task RL with LTL specifications; relevant to control."
+  ],
+  "the geometry of categorical and hierarchical concepts in large language models": [
+   5,
+   "LLM representation geometry; interpretability, moderately relevant."
+  ],
+  "mind the gap examining the self improvement capabilities of large language models": [
+   7,
+   "Systematic study of LLM self-improvement scaling; relevant to post-training."
+  ],
+  "knowing your target target aware transformer makes better spatio temporal video grounding": [
+   4,
+   "Video grounding transformer; solid but narrow incremental."
+  ],
+  "bird a trustworthy bayesian inference framework for large language models": [
+   4,
+   "LLM probability estimation via Bayesian networks; moderate relevance."
+  ],
+  "iterative nash policy optimization aligning llms with general preferences via no regret learning": [
+   8,
+   "Online RLHF via Nash learning; strong results, post-training relevance."
+  ],
+  "proteina scaling flow based protein structure generative models": [
+   2,
+   "Protein generation, off-topic."
+  ],
+  "open world reinforcement learning over long short term imagination": [
+   8,
+   "World-model RL with long-horizon imagination in MineDojo."
+  ],
+  "synthetic continued pretraining": [
+   7,
+   "Synthetic continued pretraining; broadly useful data-efficiency idea."
+  ],
+  "comparing noisy neural population dynamics using optimal transport distances": [
+   2,
+   "Neural dynamics metric, off-topic."
+  ],
+  "safety alignment should be made more than just a few tokens deep": [
+   6,
+   "Influential LLM safety alignment analysis; somewhat outside core interests."
+  ],
+  "context parametric inversion why instruction finetuning may not actually improve context reliance": [
+   6,
+   "Interesting finding on instruction tuning and context reliance."
+  ],
+  "progressive distillation induces an implicit curriculum": [
+   5,
+   "Distillation theory, moderate interest."
+  ],
+  "llm sr scientific equation discovery via programming with large language models": [
+   5,
+   "LLM equation discovery; science application."
+  ],
+  "one step diffusion via shortcut models": [
+   7,
+   "Simple one-step diffusion method, broadly useful for efficient generation."
+  ],
+  "the hidden cost of waiting for accurate predictions": [
+   1,
+   "Societal allocation theory, off-topic."
+  ],
+  "rethinking reward modeling in preference based large language model alignment": [
+   6,
+   "Reward modeling theory and large empirical study for LLM alignment."
+  ],
+  "dept decoupled embeddings for pre training language models": [
+   5,
+   "Efficient pretraining with decoupled embeddings; federated niche."
+  ],
+  "protcomposer compositional protein structure generation with 3d ellipsoids": [
+   2,
+   "Protein generation, off-topic."
+  ],
+  "toward guidance free ar visual generation via condition contrastive alignment": [
+   6,
+   "Guidance-free AR visual generation, links alignment and guidance."
+  ],
+  "minictx neural theorem proving with long contexts": [
+   4,
+   "Theorem proving benchmark; domain-specific."
+  ],
+  "larp tokenizing videos with a learned autoregressive generative prior": [
+   6,
+   "Video tokenizer for AR generation, solid."
+  ],
+  "ctrl adapter an efficient and versatile framework for adapting diverse controls to any diffusion model": [
+   5,
+   "Controllable video diffusion adapter; useful but incremental."
+  ],
+  "homomorphism expressivity of spectral invariant graph neural networks": [
+   1,
+   "GNN expressivity theory, off-topic."
+  ],
+  "a probabilistic perspective on unlearning and alignment for large language models": [
+   5,
+   "Probabilistic LLM evaluation for unlearning; moderate."
+  ],
+  "the complexity of two team polymatrix games with independent adversaries": [
+   1,
+   "Game complexity theory, off-topic."
+  ],
+  "a computational framework for modeling emergence of color vision in the human brain": [
+   2,
+   "Color vision modeling, off-topic."
+  ],
+  "simplifying stabilizing and scaling continuous time consistency models": [
+   7,
+   "Scaled continuous-time consistency models, strong fast generation results."
+  ],
+  "copyright protected language generation via adaptive model fusion": [
+   3,
+   "Copyright protection niche."
+  ],
+  "spider 2 0 evaluating language models on real world enterprise text to sql workflows": [
+   5,
+   "Agent benchmark for text-to-SQL; domain-specific but agentic."
+  ],
+  "modegpt modular decomposition for large language model compression": [
+   6,
+   "Efficient LLM compression with strong compute savings."
+  ],
+  "open yolo 3d towards fast and accurate open vocabulary 3d instance segmentation": [
+   5,
+   "Fast open-vocab 3D segmentation with code."
+  ],
+  "towards a complete logical framework for gnn expressiveness": [
+   1,
+   "GNN logic theory, off-topic."
+  ],
+  "rm bench benchmarking reward models of language models with subtlety and style": [
+   6,
+   "Reward model benchmark; useful but benchmark."
+  ],
+  "can neural networks achieve optimal computational statistical tradeoff an analysis on single index model": [
+   2,
+   "Learning theory on single-index models."
+  ],
+  "consistency checks for language model forecasters": [
+   4,
+   "LLM forecaster consistency evaluation; niche."
+  ],
+  "compositional entailment learning for hyperbolic vision language models": [
+   4,
+   "Hyperbolic VLM representation learning, incremental."
+  ],
+  "oscillatory state space models": [
+   6,
+   "New SSM with theory and strong long-sequence results."
+  ],
+  "instant policy in context imitation learning via graph diffusion": [
+   8,
+   "In-context imitation learning for robot manipulation, sim and real."
+  ],
+  "scaling laws for precision": [
+   8,
+   "Precision scaling laws, highly useful for efficient training/inference."
+  ],
+  "wizardmath empowering mathematical reasoning for large language models via reinforced evol instruct": [
+   7,
+   "RL for math reasoning in LLMs; somewhat dated."
+  ],
+  "on the benefits of memory for modeling time dependent pdes": [
+   3,
+   "PDE modeling, off-interest."
+  ],
+  "darkbench benchmarking dark patterns in large language models": [
+   3,
+   "LLM dark patterns benchmark; off-core."
+  ],
+  "high dynamic radar sequence prediction for weather nowcasting using spatiotemporal coherent gaussian representation": [
+   3,
+   "Weather radar nowcasting; narrow application, Gaussian splatting tangential."
+  ],
+  "predictive inverse dynamics models are scalable learners for robotic manipulation": [
+   10,
+   "Seer: predictive inverse dynamics, strong manipulation results, pretrained on DROID, code promised."
+  ],
+  "flexprefill a context aware sparse attention mechanism for efficient long sequence inference": [
+   7,
+   "Dynamic sparse attention for long-context prefill; useful efficient inference."
+  ],
+  "transfusion predict the next token and diffuse images with one multi modal model": [
+   8,
+   "Transfusion: unified text-diffusion multimodal training with scaling laws; influential."
+  ],
+  "do as we do not as you think the conformity of large language models": [
+   4,
+   "LLM multi-agent conformity study; benchmark, modest relevance."
+  ],
+  "mind over body adaptive thinking using dynamic computation": [
+   4,
+   "Adaptive computation idea; surprising claims, limited relevance."
+  ],
+  "amortized control of continuous state space feynman kac model for irregular time series": [
+   2,
+   "Irregular time series SDE modeling; off-interest."
+  ],
+  "second order min max optimization with lazy hessians": [
+   1,
+   "Convex-concave optimization theory; off-topic."
+  ],
+  "gridmix exploring spatial modulation for neural fields in pde modeling": [
+   2,
+   "Neural fields for PDE modeling; off-topic."
+  ],
+  "data selection via optimal control for language models": [
+   7,
+   "Principled pretraining data selection with scaling validation and open code."
+  ],
+  "scaling and evaluating sparse autoencoders": [
+   6,
+   "Scaling sparse autoencoders for LLM interpretability; code released."
+  ],
+  "wide neural networks trained with weight decay provably exhibit neural collapse": [
+   2,
+   "Neural collapse theory; off-interest."
+  ],
+  "residual deep gaussian processes on manifolds": [
+   3,
+   "Gaussian processes on manifolds; marginal robotics link."
+  ],
+  "topological blindspots understanding and extending topological deep learning through the lens of expressivity": [
+   1,
+   "Topological deep learning expressivity; off-topic."
+  ],
+  "cut your losses in large vocabulary language models": [
+   7,
+   "Cut Cross-Entropy: big memory savings for LLM training; practical."
+  ],
+  "combatting dimensional collapse in llm pre training data via submodular file selection": [
+   6,
+   "Pretraining data selection for diversity; efficiency gains, code available."
+  ],
+  "flow matching with general discrete paths a kinetic optimal perspective": [
+   5,
+   "Discrete flow matching design space; generative theory, moderate relevance."
+  ],
+  "judge decoding faster speculative sampling requires going beyond model alignment": [
+   7,
+   "Judge decoding gives large speculative decoding speedups on Llama."
+  ],
+  "on the role of attention heads in large language model safety": [
+   5,
+   "LLM safety attention head interpretability; moderately relevant."
+  ],
+  "language representations can be what recommenders need findings and potentials": [
+   3,
+   "Language representations for recommenders; narrow application."
+  ],
+  "reef representation encoding fingerprints for large language models": [
+   3,
+   "LLM fingerprinting for IP protection; niche."
+  ],
+  "generator matching generative modeling with arbitrary markov processes": [
+   5,
+   "Generator matching unifies generative models; theory-heavy."
+  ],
+  "training on the test task confounds evaluation and emergence": [
+   6,
+   "Important LLM evaluation insight on training on test task."
+  ],
+  "robustness inspired graph backdoor defense": [
+   1,
+   "Graph backdoor defense; off-topic."
+  ],
+  "mmqa evaluating llms with multi table multi hop complex questions": [
+   3,
+   "Multi-table QA benchmark; domain-specific."
+  ],
+  "cross entropy is all you need to invert the data generating process": [
+   3,
+   "Identifiability theory for supervised learning; off-focus."
+  ],
+  "towards understanding why fixmatch generalizes better than supervised learning": [
+   2,
+   "FixMatch theory; semi-supervised, off-focus."
+  ],
+  "trust or escalate llm judges with provable guarantees for human agreement": [
+   5,
+   "LLM judges with guarantees; useful evaluation method."
+  ],
+  "regent a retrieval augmented generalist agent that can act in context in new environments": [
+   7,
+   "Retrieval-augmented generalist agent for robotics and games; in-context adaptation."
+  ],
+  "scaling in the wild training for diffusion based illumination harmonization and editing by imposing consistent light transport": [
+   6,
+   "IC-Light relighting diffusion; scalable training, image editing."
+  ],
+  "sam 2 segment anything in images and videos": [
+   8,
+   "SAM 2: foundation video segmentation, open model and dataset."
+  ],
+  "two effects one trigger on the modality gap object bias and information imbalance in contrastive vision language models": [
+   4,
+   "CLIP modality gap analysis; moderate insight."
+  ],
+  "tetsphere splatting representing high quality geometry with lagrangian volumetric meshes": [
+   4,
+   "Tetrahedral mesh geometry representation; 3D but niche."
+  ],
+  "rethinking the generalization of drug target affinity prediction algorithms via similarity aware evaluation": [
+   1,
+   "Drug target affinity evaluation; off-topic."
+  ],
+  "energy based backdoor defense against federated graph learning": [
+   1,
+   "Federated graph backdoor defense; off-topic."
+  ],
+  "learning dynamics of llm finetuning": [
+   7,
+   "Learning dynamics of LLM finetuning explaining DPO squeezing; insightful."
+  ],
+  "learning to discover regulatory elements for gene expression prediction": [
+   1,
+   "Gene expression prediction; off-topic."
+  ],
+  "shepherd diffusing shape electrostatics and pharmacophores for bioisosteric drug design": [
+   1,
+   "Drug design diffusion; off-topic."
+  ],
+  "attention as a hypernetwork": [
+   5,
+   "Attention as hypernetwork for compositional generalization; interpretability insight."
+  ],
+  "embodiedsam online segment any 3d thing in real time": [
+   7,
+   "Real-time online 3D segmentation for embodied agents using SAM."
+  ],
+  "data scaling laws in imitation learning for robotic manipulation": [
+   10,
+   "Large-scale real-robot data scaling laws for imitation learning; strong empirical, broadly useful."
+  ],
+  "on the h lder stability of multiset and graph neural networks": [
+   2,
+   "Graph neural network separation theory; off-topic."
+  ],
+  "your mixture of experts llm is secretly an embedding model for free": [
+   5,
+   "Neat MoE LLM embedding trick, training-free; moderately relevant."
+  ],
+  "do vision language models represent space and how evaluating spatial frame of reference under ambiguities": [
+   5,
+   "VLM spatial reasoning benchmark; relevant but benchmark-only."
+  ],
+  "cybench a framework for evaluating cybersecurity capabilities and risks of language models": [
+   5,
+   "LLM agent cybersecurity benchmark; agents but domain-specific."
+  ],
+  "backtracking improves generation safety": [
+   5,
+   "Backtracking token for LLM safety; simple idea, moderate relevance."
+  ],
+  "diffusion based planning for autonomous driving with flexible guidance": [
+   6,
+   "Diffusion planner for driving; learned control, solid results."
+  ],
+  "limits to scalable evaluation at the frontier llm as judge won t beat twice the data": [
+   5,
+   "Theory on LLM-as-judge evaluation limits; useful insight."
+  ],
+  "do i know this entity knowledge awareness and hallucinations in language models": [
+   5,
+   "SAE interpretability of hallucination; interesting but peripheral."
+  ],
+  "mos model synergy for test time adaptation on lidar based 3d object detection": [
+   3,
+   "LiDAR 3D detection test-time adaptation; narrow."
+  ],
+  "advantage alignment algorithms": [
+   6,
+   "Multi-agent RL opponent shaping; moderate relevance."
+  ],
+  "learning distributions of complex fluid simulations with diffusion graph networks": [
+   2,
+   "Fluid simulation diffusion graph networks; off-topic."
+  ],
+  "sana efficient high resolution text to image synthesis with linear diffusion transformers": [
+   7,
+   "Efficient high-res text-to-image with linear DiT; strong efficiency, open."
+  ],
+  "deem diffusion models serve as the eyes of large language models for image perception": [
+   5,
+   "Diffusion feedback improves LMM perception; moderate."
+  ],
+  "boosting ray search procedure of hard label attacks with transfer based priors": [
+   2,
+   "Hard-label adversarial attacks; off-topic."
+  ],
+  "higher order graphon neural networks approximation and cut distance": [
+   1,
+   "Graphon GNN theory; off-topic."
+  ],
+  "active task disambiguation with llms": [
+   5,
+   "LLM agents asking clarifying questions; moderate relevance."
+  ],
+  "spectral compressive imaging via unmixing driven subspace diffusion refinement": [
+   2,
+   "Spectral compressive imaging; narrow application."
+  ],
+  "birdset a large scale dataset for audio classification in avian bioacoustics": [
+   2,
+   "Bird audio dataset; off-topic."
+  ],
+  "walk the talk measuring the faithfulness of large language model explanations": [
+   5,
+   "LLM explanation faithfulness measurement; moderately relevant."
+  ],
+  "mmau a massive multi task audio understanding and reasoning benchmark": [
+   3,
+   "Audio understanding benchmark; outside interests."
+  ],
+  "geometric inductive biases of deep networks the role of data and architecture": [
+   3,
+   "Deep network geometry theory; loosely relevant."
+  ],
+  "severing spurious correlations with data pruning": [
+   3,
+   "Spurious correlation data pruning; generic."
+  ],
+  "tabwak a watermark for tabular diffusion models": [
+   1,
+   "Tabular diffusion watermark; off-topic."
+  ],
+  "osda agent leveraging large language models for de novo design of organic structure directing agents": [
+   2,
+   "LLM agent for zeolite chemistry; narrow application."
+  ],
+  "fair clustering in the sliding window model": [
+   1,
+   "Fair clustering streaming theory; off-topic."
+  ],
+  "systems with switching causal relations a meta causal perspective": [
+   2,
+   "Causality theory; off-topic."
+  ],
+  "improved convergence rate for diffusion probabilistic models": [
+   3,
+   "Diffusion convergence theory; peripheral."
+  ],
+  "analyzing neural scaling laws in two layer networks with power law data spectra": [
+   4,
+   "Theory of neural scaling laws; loosely relevant."
+  ],
+  "learning equivariant non local electron density functionals": [
+   1,
+   "Density functional theory ML; off-topic."
+  ],
+  "topograph an efficient graph based framework for strictly topology preserving image segmentation": [
+   2,
+   "Topology-preserving segmentation; narrow."
+  ],
+  "nesterov acceleration in benignly non convex landscapes": [
+   3,
+   "Nesterov optimization theory; peripheral."
+  ],
+  "topological schr dinger bridge matching": [
+   2,
+   "Topological Schrödinger bridge; off-topic."
+  ],
+  "physics of language models part 3 3 knowledge capacity scaling laws": [
+   7,
+   "Influential LLM knowledge capacity scaling law results."
+  ],
+  "scaling up the banded matrix factorization mechanism for large scale differentially private ml": [
+   3,
+   "Differentially private training scaling; niche."
+  ],
+  "reinforcement learning for control of non markovian cellular population dynamics": [
+   4,
+   "RL for cell population control; narrow application."
+  ],
+  "resum a rare event surrogate model for physics detector design": [
+   1,
+   "Physics detector surrogate model; off-topic."
+  ],
+  "how to find the exact pareto front for multi objective mdps": [
+   4,
+   "Pareto front for multi-objective MDPs; RL theory."
+  ],
+  "multi robot motion planning with diffusion models": [
+   6,
+   "Diffusion-based multi-robot planning; robotics relevant."
+  ],
+  "gold graph out of distribution detection via implicit adversarial latent generation": [
+   2,
+   "Graph OOD detection; off-topic."
+  ],
+  "softcvi contrastive variational inference with self generated soft labels": [
+   2,
+   "Variational inference methodology; off-interest."
+  ],
+  "perm a parametric representation for multi style 3d hair modeling": [
+   3,
+   "3D hair modeling; niche graphics application."
+  ],
+  "credal wrapper of model averaging for uncertainty estimation in classification": [
+   2,
+   "Uncertainty estimation in classification; off-topic."
+  ],
+  "competition dynamics shape algorithmic phases of in context learning": [
+   5,
+   "ICL mechanistic analysis; interesting but synthetic and theoretical."
+  ],
+  "one prompt one story free lunch consistent text to image generation using a single prompt": [
+   4,
+   "Training-free consistent T2I; image generation, modestly relevant."
+  ],
+  "on the optimization and generalization of two layer transformers with sign gradient descent": [
+   4,
+   "Transformer optimization theory with SignGD; narrow theory."
+  ],
+  "broaden your scope efficient multi turn conversation planning for llms with semantic space": [
+   5,
+   "Efficient LLM conversation planning; moderately relevant, open code."
+  ],
+  "ode based smoothing neural network for reinforcement learning tasks": [
+   6,
+   "RL policy smoothness for control; incremental architecture."
+  ],
+  "how feature learning can improve neural scaling laws": [
+   4,
+   "Scaling law theory; solvable model, limited practical use."
+  ],
+  "provably accurate shapley value estimation via leverage score sampling": [
+   2,
+   "Shapley estimation; off-topic."
+  ],
+  "dartcontrol a diffusion based autoregressive motion model for real time text driven motion control": [
+   8,
+   "Real-time text-driven motion control with RL; code released, relevant to embodied."
+  ],
+  "a periodic bayesian flow for material generation": [
+   1,
+   "Crystal generation; off-topic."
+  ],
+  "progressive compositionality in text to image generative models": [
+   4,
+   "Compositional T2I curriculum; incremental."
+  ],
+  "simplifying deep temporal difference learning": [
+   8,
+   "Simplified deep Q-learning, fast, broadly useful RL result."
+  ],
+  "3dis depth driven decoupled image synthesis for universal multi instance generation": [
+   3,
+   "Multi-instance image generation; narrow."
+  ],
+  "fairmt bench benchmarking fairness for multi turn dialogue in conversational llms": [
+   2,
+   "Fairness benchmark; domain-specific."
+  ],
+  "linear scm identification in the presence of confounders and gaussian noise": [
+   1,
+   "Causal identifiability theory; off-topic."
+  ],
+  "streaming algorithms for p flows and p regression": [
+   1,
+   "Streaming algorithms theory; off-topic."
+  ],
+  "bi factorial preference optimization balancing safety helpfulness in language models": [
+   6,
+   "Safety-helpfulness preference optimization; moderately relevant post-training."
+  ],
+  "improving convergence guarantees of random subspace second order algorithm for nonconvex optimization": [
+   2,
+   "Nonconvex optimization theory; off-interest."
+  ],
+  "loki a comprehensive synthetic data detection benchmark using large multimodal models": [
+   3,
+   "Synthetic data detection benchmark; domain-specific."
+  ],
+  "d fine redefine regression task of detrs as fine grained distribution refinement": [
+   5,
+   "Strong real-time detector with code; CV but incremental."
+  ],
+  "os atlas foundation action model for generalist gui agents": [
+   6,
+   "Open GUI agent foundation model with large dataset."
+  ],
+  "simba simplicity bias for scaling up parameters in deep reinforcement learning": [
+   8,
+   "Scaling parameters in deep RL, strong results incl. humanoid."
+  ],
+  "how much is unseen depends chiefly on information about the seen": [
+   1,
+   "Missing mass estimation statistics; off-topic."
+  ],
+  "livebench a challenging contamination limited llm benchmark": [
+   5,
+   "Useful LLM benchmark, but benchmark only."
+  ],
+  "differential learning kinetics govern the transition from memorization to generalization during in context learning": [
+   4,
+   "ICL dynamics on synthetic task; theoretical."
+  ],
+  "relitlrm generative relightable radiance for large reconstruction models": [
+   5,
+   "Feed-forward relightable 3D reconstruction; relevant 3D vision."
+  ],
+  "high dimensional analysis of knowledge distillation weak to strong generalization and scaling laws": [
+   3,
+   "Distillation theory on regression; limited relevance."
+  ],
+  "language model alignment in multilingual trolley problems": [
+   2,
+   "Moral alignment evaluation; off-interest."
+  ],
+  "recovering manifold structure using ollivier ricci curvature": [
+   2,
+   "Manifold learning graph pruning; off-topic."
+  ],
+  "probabilistic geometric principal component analysis with application to neural data": [
+   1,
+   "Neuroscience dimensionality reduction; off-topic."
+  ],
+  "nd sdf learning normal deflection fields for high fidelity indoor reconstruction": [
+   5,
+   "Indoor neural implicit reconstruction; relevant 3D but incremental."
+  ],
+  "towards marginal fairness sliced wasserstein barycenter": [
+   1,
+   "Wasserstein barycenter fairness; off-topic."
+  ],
+  "magicpig lsh sampling for efficient llm generation": [
+   7,
+   "Efficient long-context LLM inference via LSH sampling, strong speedups."
+  ],
+  "in vivo cell type and brain region classification via multimodal contrastive learning": [
+   1,
+   "Neuroscience cell-type classification; off-topic."
+  ],
+  "emergent orientation maps mechanisms coding efficiency and robustness": [
+   1,
+   "Neuroscience orientation maps; off-topic."
+  ],
+  "nonlinear multiregion neural dynamics with parametric impulse response communication channels": [
+   1,
+   "Neural dynamics modeling; off-topic."
+  ],
+  "the computational complexity of circuit discovery for inner interpretability": [
+   3,
+   "Interpretability complexity theory; tangential."
+  ],
+  "representative guidance diffusion model sampling with coherence": [
+   5,
+   "Diffusion sampling guidance with SSL representations; broadly useful."
+  ],
+  "conditional diffusion with ordinal regression longitudinal data generation for neurodegenerative disease studies": [
+   2,
+   "Medical longitudinal data generation; off-topic."
+  ],
+  "moner motion correction in undersampled radial mri with unsupervised neural representation": [
+   2,
+   "MRI motion correction; off-interest application."
+  ],
+  "what does it mean to be a transformer insights from a theoretical hessian analysis": [
+   5,
+   "Theoretical Hessian analysis of Transformers; useful insight but theory-only."
+  ],
+  "bayesian experimental design via contrastive diffusions": [
+   3,
+   "Bayesian experimental design with diffusion; tangential."
+  ],
+  "graph neural networks can often count substructures": [
+   2,
+   "GNN substructure counting theory; off-topic."
+  ],
+  "spa bench a comprehensive benchmark for smartphone agent evaluation": [
+   5,
+   "Smartphone agent benchmark; agents but domain-specific benchmark."
+  ],
+  "online reinforcement learning in non stationary context driven environments": [
+   6,
+   "Online RL under non-stationarity; relevant RL but modest."
+  ],
+  "adam exploits geometry of loss landscape via coordinate wise adaptivity": [
+   5,
+   "Adam vs SGD theory for LMs; interesting optimization insight."
+  ],
+  "enhancing the scalability and applicability of kohn sham hamiltonians for molecular systems": [
+   2,
+   "DFT Hamiltonian prediction; off-topic."
+  ],
+  "knowledge localization mission not accomplished enter query localization": [
+   4,
+   "LLM knowledge localization interpretability; moderate relevance."
+  ],
+  "the power of llm generated synthetic data for stance detection in online political discussions": [
+   2,
+   "Stance detection narrow NLP application."
+  ],
+  "synflownet design of diverse and novel molecules with synthesis constraints": [
+   2,
+   "Molecule generation with GFlowNets; off-topic."
+  ],
+  "adaptive gradient clipping for robust federated learning": [
+   2,
+   "Robust federated learning; off-interest."
+  ],
+  "enhancing learning with label differential privacy by vector approximation": [
+   1,
+   "Label differential privacy; off-topic."
+  ],
+  "overcoming false illusions in real world face restoration with multi modal guided diffusion model": [
+   3,
+   "Face restoration diffusion; narrow application."
+  ],
+  "perturbollava reducing multimodal hallucinations with perturbative visual training": [
+   5,
+   "MLLM hallucination reduction; decent but incremental."
+  ],
+  "test time alignment of diffusion models without reward over optimization": [
+   5,
+   "Test-time diffusion alignment with SMC; broadly useful, code available."
+  ],
+  "wasserstein distances neuronal entanglement and sparsity": [
+   4,
+   "LLM neuron entanglement and sparsity; interpretability, niche."
+  ],
+  "weighted point set embedding for multimodal contrastive learning toward optimal similarity metric": [
+   3,
+   "Contrastive learning with point sets; theoretical, limited."
+  ],
+  "adiff explaining audio difference using natural language": [
+   3,
+   "Audio difference explanation; off-core modality."
+  ],
+  "lightweight neural app control": [
+   5,
+   "Lightweight VLM-based app control agent; relevant but narrow."
+  ],
+  "mars a fast sampler for mean reverting diffusion based on ode and sde solvers": [
+   3,
+   "Fast sampler for mean-reverting diffusion; niche."
+  ],
+  "petra parallel end to end training with reversible architectures": [
+   5,
+   "Reversible architectures for parallel training; efficient training, small-scale."
+  ],
+  "beyond squared error exploring loss design for enhanced training of generative flow networks": [
+   3,
+   "GFlowNet loss design; niche."
+  ],
+  "discovering temporally compositional neural manifolds with switching infinite gpfa": [
+   1,
+   "Neuroscience latent factor model; off-topic."
+  ],
+  "direct post training preference alignment for multi agent motion generation model using implicit feedback from pre training demonstrations": [
+   7,
+   "Preference alignment for motion generation models; post-training, embodied driving."
+  ],
+  "omnicorpus a unified multimodal corpus of 10 billion level images interleaved with text": [
+   6,
+   "Large interleaved multimodal corpus for MLLMs; useful data."
+  ],
+  "config towards conflict free training of physics informed neural networks": [
+   3,
+   "PINN gradient conflict method; niche."
+  ],
+  "poison splat computation cost attack on 3d gaussian splatting": [
+   5,
+   "Attack on 3DGS training cost; 3D vision, code available."
+  ],
+  "netformer an interpretable model for recovering dynamical connectivity in neuronal population dynamics": [
+   1,
+   "Neuroscience connectivity model; off-topic."
+  ],
+  "tokenformer rethinking transformer scaling with tokenized model parameters": [
+   7,
+   "TokenFormer scalable architecture reduces training cost; broadly useful, code."
+  ],
+  "a clip powered framework for robust and generalizable data selection": [
+   4,
+   "CLIP-based data selection; moderately relevant efficiency."
+  ],
+  "causalrivers scaling up benchmarking of causal discovery for real world time series": [
+   2,
+   "Causal discovery river benchmark; off-topic."
+  ],
+  "diffusion attribution score evaluating training data influence in diffusion models": [
+   4,
+   "Data attribution for diffusion models; moderate."
+  ],
+  "monst3r a simple approach for estimating geometry in the presence of motion": [
+   8,
+   "MonST3R dynamic scene geometry; strong 3D/4D vision with code."
+  ],
+  "seper measure retrieval utility through the lens of semantic perplexity reduction": [
+   4,
+   "RAG retrieval utility metric; evaluation-focused."
+  ],
+  "probabilistic neural pruning via sparsity evolutionary fokker planck kolmogorov equation": [
+   4,
+   "Neural pruning via FPK equation; efficiency, theoretical."
+  ],
+  "enhancing compositional text to image generation with reliable random seeds": [
+   4,
+   "Compositional T2I via reliable seeds; incremental."
+  ],
+  "mquake remastered multi hop knowledge editing can only be advanced with reliable evaluations": [
+   4,
+   "Knowledge editing benchmark fix; narrow."
+  ],
+  "coper correlation based permutations for multi view clustering": [
+   1,
+   "Multi-view clustering; off-topic."
+  ],
+  "correcting the mythos of kl regularization direct alignment without overoptimization via chi squared preference optimization": [
+   8,
+   "Simple DPO modification with provable overoptimization robustness; relevant to LLM post-training."
+  ],
+  "meta dynamical state space models for integrative neural data analysis": [
+   2,
+   "Neural data analysis, off-interest."
+  ],
+  "differentiable integer linear programming": [
+   3,
+   "ILP learning; off-topic for interests."
+  ],
+  "svbench a benchmark with temporal multi turn dialogues for streaming video understanding": [
+   5,
+   "Streaming video understanding benchmark plus model; moderately relevant."
+  ],
+  "quality measures for dynamic graph generative models": [
+   2,
+   "Dynamic graph generative metrics; off-topic."
+  ],
+  "budgeted online continual learning by adaptive layer freezing and frequency based sampling": [
+   4,
+   "Efficient continual learning; loosely relevant."
+  ],
+  "top erl transformer based off policy episodic reinforcement learning": [
+   7,
+   "Off-policy episodic RL with transformer critic on robot learning tasks."
+  ],
+  "provably reliable conformal prediction sets in the presence of data poisoning": [
+   2,
+   "Conformal prediction under poisoning; off-topic."
+  ],
+  "joint gradient balancing for data ordering in finite sum multi objective optimization": [
+   2,
+   "Multi-objective optimization data ordering; niche."
+  ],
+  "diffputer empowering diffusion models for missing data imputation": [
+   3,
+   "Diffusion for tabular imputation; narrow."
+  ],
+  "better autoregressive regression with llms via regression aware fine tuning": [
+   4,
+   "LLM regression fine-tuning; modest relevance."
+  ],
+  "dailydilemmas revealing value preferences of llms with quandaries of daily life": [
+   3,
+   "LLM values benchmark; domain-specific."
+  ],
+  "towards hyperparameter free optimization with differential privacy": [
+   3,
+   "DP hyperparameter-free optimization; niche."
+  ],
+  "counterfactual realizability": [
+   3,
+   "Causal theory; off-interest."
+  ],
+  "demystifying the token dynamics of deep selective state space models": [
+   4,
+   "Theory of Mamba token dynamics; some relevance."
+  ],
+  "exact certification of graph neural networks against label poisoning": [
+   2,
+   "GNN label poisoning certification; off-topic."
+  ],
+  "zapbench a benchmark for whole brain activity prediction in zebrafish": [
+   2,
+   "Zebrafish brain benchmark; off-topic."
+  ],
+  "rethinking and improving autoformalization towards a faithful metric and a dependency retrieval based approach": [
+   4,
+   "Autoformalization with retrieval; narrow LLM application."
+  ],
+  "anti exposure bias in diffusion models": [
+   4,
+   "Diffusion exposure bias fix; incremental."
+  ],
+  "lean star learning to interleave thinking and proving": [
+   6,
+   "LLM reasoning with thoughts and expert iteration for theorem proving."
+  ],
+  "correlated proxies a new definition and improved mitigation for reward hacking": [
+   7,
+   "Reward hacking definition and chi-squared occupancy regularization; relevant to RLHF."
+  ],
+  "lora pro are low rank adapters properly optimized": [
+   5,
+   "Improved LoRA optimization; useful efficient fine-tuning."
+  ],
+  "svdquant absorbing outliers by low rank component for 4 bit diffusion models": [
+   7,
+   "Practical 4-bit diffusion quantization with open-source engine; efficient inference."
+  ],
+  "a geometric framework for understanding memorization in generative models": [
+   3,
+   "Memorization theory in generative models; loosely relevant."
+  ],
+  "exploring the camera bias of person re identification": [
+   2,
+   "Person ReID camera bias; narrow."
+  ],
+  "deeprtl bridging verilog understanding and generation with a unified representation model": [
+   2,
+   "Verilog LLM; narrow application."
+  ],
+  "include evaluating multilingual language understanding with regional knowledge": [
+   3,
+   "Multilingual benchmark; domain-specific."
+  ],
+  "mitigating information loss in tree based reinforcement learning via direct optimization": [
+   5,
+   "Interpretable tree RL; niche."
+  ],
+  "revisiting random walks for learning on graphs": [
+   3,
+   "Random walks on graphs; off-interest."
+  ],
+  "gap dependent bounds for q learning using reference advantage decomposition": [
+   2,
+   "Tabular Q-learning regret theory; off-interest."
+  ],
+  "lefusion controllable pathology synthesis via lesion focused diffusion models": [
+   2,
+   "Medical lesion synthesis; narrow."
+  ],
+  "oasis uncovers high quality t2i models same old stereotypes": [
+   2,
+   "T2I stereotype measurement; off-interest."
+  ],
+  "generalization guarantees for representation learning via data dependent gaussian mixture priors": [
+   2,
+   "Generalization bounds; off-interest."
+  ],
+  "inversebench benchmarking plug and play diffusion priors for inverse problems in physical sciences": [
+   2,
+   "Scientific inverse problem benchmark; off-interest."
+  ],
+  "what makes a good diffusion planner for decision making": [
+   7,
+   "Systematic study of diffusion planners in offline RL with open code."
+  ],
+  "morphodiff cellular morphology painting with diffusion models": [
+   1,
+   "Cell morphology generation; off-topic."
+  ],
+  "sharpness aware minimization efficiently selects flatter minima late in training": [
+   4,
+   "SAM training dynamics insight; general but theoretical."
+  ],
+  "embedllm learning compact representations of large language models": [
+   4,
+   "LLM embeddings for routing; moderate."
+  ],
+  "boltzmann aligned inverse folding model as a predictor of mutational effects on protein protein interactions": [
+   1,
+   "Protein binding prediction; off-topic."
+  ],
+  "modeling complex system dynamics with flow matching across time and conditions": [
+   3,
+   "Flow matching for single-cell dynamics; niche."
+  ],
+  "llava interleave tackling multi image video and 3d in large multimodal models": [
+   7,
+   "Open LMM unifying multi-image, video, 3D; strong results, dataset released."
+  ],
+  "graph sparsification via mixture of graphs": [
+   2,
+   "GNN graph sparsification, off-topic."
+  ],
+  "autodan turbo a lifelong agent for strategy self exploration to jailbreak llms": [
+   4,
+   "LLM jailbreak agent; agentic but safety red-teaming."
+  ],
+  "metaurban an embodied ai simulation platform for urban micromobility": [
+   7,
+   "Embodied AI sim platform with RL/IL baselines; open-source."
+  ],
+  "tuning frequency bias of state space models": [
+   4,
+   "SSM frequency bias theory; modest relevance."
+  ],
+  "enhancing pre trained representation classifiability can boost its interpretability": [
+   3,
+   "Representation interpretability vs classifiability; peripheral."
+  ],
+  "holistically evaluating the environmental impact of creating language models": [
+   3,
+   "Environmental impact accounting of LMs; not core."
+  ],
+  "monitoring latent world states in language models with propositional probes": [
+   5,
+   "LM interpretability probes for latent world states."
+  ],
+  "fast uncovering of protein sequence diversity from structure": [
+   1,
+   "Protein inverse folding, off-topic."
+  ],
+  "century a framework and dataset for evaluating historical contextualisation of sensitive images": [
+   2,
+   "Sensitive historical image benchmark, domain-specific."
+  ],
+  "agenttrek agent trajectory synthesis via guiding replay with web tutorials": [
+   7,
+   "Scalable GUI agent trajectory synthesis; useful agent training data."
+  ],
+  "unicbe an uniformity driven comparing based evaluation framework with unified multi objective optimization": [
+   3,
+   "Efficient LLM comparison-based evaluation; narrow."
+  ],
+  "strong model collapse": [
+   4,
+   "Theory of model collapse from synthetic data."
+  ],
+  "benchmarking predictive coding networks made simple": [
+   2,
+   "Predictive coding network benchmarks, niche."
+  ],
+  "bright a realistic and challenging benchmark for reasoning intensive retrieval": [
+   5,
+   "Reasoning-intensive retrieval benchmark; useful but benchmark."
+  ],
+  "hymba a hybrid head architecture for small language models": [
+   6,
+   "Efficient hybrid attention-SSM small LM with strong results."
+  ],
+  "knowledge distillation with multi granularity mixture of priors for image super resolution": [
+   2,
+   "Super-resolution distillation, narrow."
+  ],
+  "advantage guided distillation for preference alignment in small language models": [
+   5,
+   "Preference alignment distillation for small LMs; code available."
+  ],
+  "4k4dgen panoramic 4d generation at 4k resolution": [
+   4,
+   "Panoramic 4D generation; 3D-related but generative application."
+  ],
+  "pabbo preferential amortized black box optimization": [
+   4,
+   "Preferential Bayesian optimization amortization, niche."
+  ],
+  "interleaved scene graphs for interleaved text and image generation assessment": [
+   3,
+   "Interleaved text-image generation benchmark."
+  ],
+  "rag sr retrieval augmented generation for neural symbolic regression": [
+   2,
+   "Symbolic regression, off-topic."
+  ],
+  "srsa skill retrieval and adaptation for robotic assembly tasks": [
+   8,
+   "Robot assembly skill retrieval with sim-to-real results."
+  ],
+  "token statistics transformer linear time attention via variational rate reduction": [
+   6,
+   "Linear-time attention alternative with competitive results."
+  ],
+  "deft decoding with flash tree attention for efficient tree structured llm inference": [
+   6,
+   "Efficient tree-structured LLM inference kernel, code released."
+  ],
+  "diffusion bridge autoencoders for unsupervised representation learning": [
+   3,
+   "Diffusion autoencoder representation learning, incremental."
+  ],
+  "atlas gaussians diffusion for 3d generation": [
+   4,
+   "3D Gaussian generation, feed-forward; generative focus."
+  ],
+  "blendrl a framework for merging symbolic and neural policy learning": [
+   5,
+   "Neuro-symbolic RL on Atari; modest relevance."
+  ],
+  "weak to strong preference optimization stealing reward from weak aligned model": [
+   5,
+   "Weak-to-strong alignment method with solid results."
+  ],
+  "learning from negative feedback or positive feedback or both": [
+   5,
+   "Preference learning from unpaired feedback, EM-based RL."
+  ],
+  "dellma decision making under uncertainty with large language models": [
+   4,
+   "LLM decision-making under uncertainty with test-time reasoning."
+  ],
+  "autocgp closed loop concept guided policies from unlabeled demonstrations": [
+   7,
+   "Imitation learning with discovered concepts for manipulation; code."
+  ],
+  "creimbo cross regional ensemble interactions in multi view brain observations": [
+   1,
+   "Neuroscience neural dynamics, off-topic."
+  ],
+  "answer assemble ace understanding how lms answer multiple choice questions": [
+   4,
+   "Mechanistic interpretability of MCQA in LMs."
+  ],
+  "exploring local memorization in diffusion models via bright ending attention": [
+   3,
+   "Diffusion memorization localization, narrow."
+  ],
+  "multi session multi task neural decoding from distinct cell types and brain regions": [
+   2,
+   "Neural decoding of mouse brain, off-topic."
+  ],
+  "reducing hallucinations in large vision language models via latent space steering": [
+   5,
+   "Training-free VLM hallucination mitigation via steering."
+  ],
+  "uncovering gaps in how humans and llms interpret subjective language": [
+   4,
+   "Analysis of LLM subjective language misalignment."
+  ],
+  "rewarding progress scaling automated process verifiers for llm reasoning": [
+   10,
+   "Process reward as progress; major gains for LLM reasoning RL."
+  ],
+  "ceb compositional evaluation benchmark for fairness in large language models": [
+   2,
+   "LLM fairness benchmark, outside interests."
+  ],
+  "x alma plug play modules and adaptive rejection for quality translation at scale": [
+   4,
+   "Multilingual translation LLM; preference optimization, but narrow domain."
+  ],
+  "how new data permeates llm knowledge and how to dilute it": [
+   5,
+   "Interesting LLM knowledge-update analysis with practical mitigation methods."
+  ],
+  "tabred analyzing pitfalls and filling the gaps in tabular deep learning benchmarks": [
+   3,
+   "Tabular benchmark; outside core interests."
+  ],
+  "attention with markov a curious case of single layer transformers": [
+   4,
+   "Transformer theory on Markov chains; limited practical relevance."
+  ],
+  "uniinf best of both worlds algorithm for parameter free heavy tailed mabs": [
+   2,
+   "Heavy-tailed bandit theory; off-topic."
+  ],
+  "vlmaterial procedural material generation with large vision language models": [
+   3,
+   "VLM for procedural material generation; graphics niche."
+  ],
+  "to trust or not to trust enhancing large language models situated faithfulness to external contexts": [
+   5,
+   "LLM RAG faithfulness with DPO; moderately relevant."
+  ],
+  "dare the extreme revisiting delta parameter pruning for fine tuned models": [
+   4,
+   "Delta-parameter pruning for fine-tuned models; efficiency but incremental."
+  ],
+  "visualpredicator learning abstract world models with neuro symbolic predicates for robot planning": [
+   7,
+   "Learned abstract world models for robot planning; relevant but simulated."
+  ],
+  "multi draft speculative sampling canonical decomposition and theoretical limits": [
+   5,
+   "Speculative decoding theory; efficient inference, mostly theoretical."
+  ],
+  "the superposition of diffusion models using the it density estimator": [
+   4,
+   "Combining diffusion models; generative, code available, somewhat peripheral."
+  ],
+  "tell me about yourself llms are aware of their learned behaviors": [
+   5,
+   "Interesting LLM self-awareness finding; safety-oriented."
+  ],
+  "revisiting text to image evaluation with gecko on metrics prompts and human rating": [
+   3,
+   "T2I evaluation benchmark; domain-specific."
+  ],
+  "realistic evaluation of deep partial label learning algorithms": [
+   2,
+   "Partial-label learning benchmark; off-topic."
+  ],
+  "splatformer point transformer for robust 3d gaussian splatting": [
+   6,
+   "3DGS refinement with point transformer; 3D vision relevant."
+  ],
+  "multimodality helps few shot 3d point cloud semantic segmentation": [
+   4,
+   "Few-shot 3D segmentation, incremental multimodal fusion."
+  ],
+  "fine tuning with reserved majority for noise reduction": [
+   4,
+   "LoRA variant with noise reduction; incremental PEFT."
+  ],
+  "impscore a learnable metric for quantifying the implicitness level of sentences": [
+   2,
+   "Implicitness metric for sentences; niche NLP."
+  ],
+  "large scale and fine grained vision language pre training for enhanced ct image understanding": [
+   3,
+   "Medical CT VLM pretraining; narrow application."
+  ],
+  "slowfast vgen slow fast learning for action driven long video generation": [
+   8,
+   "Action-driven long video world model with fast-learning LoRA; dataset."
+  ],
+  "samba synchronized set of sequences modeling for multiple object tracking": [
+   5,
+   "Multi-object tracking with state-space models; solid but narrow."
+  ],
+  "dleft mkc dynamic late fusion multiple kernel clustering with robust tensor learning via min max optimization": [
+   1,
+   "Multiple kernel clustering; off-topic."
+  ],
+  "grabs generative embodied agent for 3d object segmentation without scene supervision": [
+   4,
+   "Unsupervised 3D segmentation with 'agent'; weak embodiment."
+  ],
+  "dynamiccity large scale 4d occupancy generation from dynamic scenes": [
+   5,
+   "4D occupancy generation for driving; code released, world-model adjacent."
+  ],
+  "densematcher learning 3d semantic correspondence for category level manipulation from a single demo": [
+   8,
+   "3D semantic correspondence for one-demo manipulation; robot learning."
+  ],
+  "beyond next token prediction patch level training for large language models": [
+   7,
+   "Patch-level training halves LLM training cost; code available."
+  ],
+  "nonlinear sequence embedding by monotone variational inequality": [
+   2,
+   "Nonlinear sequence embedding; off-topic."
+  ],
+  "bayesian optimization of antibodies informed by a generative model of evolving sequences": [
+   2,
+   "Antibody Bayesian optimization; domain-specific."
+  ],
+  "first person fairness in chatbots": [
+   4,
+   "Chatbot fairness evaluation; outside core interests."
+  ],
+  "dataenvgym data generation agents in teacher environments with student feedback": [
+   6,
+   "Data-generation agents testbed for improving models; agentic post-training."
+  ],
+  "linear spherical sliced optimal transport a fast metric for comparing spherical data": [
+   2,
+   "Spherical optimal transport metric; niche."
+  ],
+  "vision language models are in context value learners": [
+   10,
+   "VLMs as zero-shot value functions for robots; broadly useful, 300 tasks."
+  ],
+  "r2 guard robust reasoning enabled llm guardrail via knowledge enhanced logical reasoning": [
+   4,
+   "LLM guardrail with logical reasoning; safety niche."
+  ],
+  "learning to solve differential equation constrained optimization problems": [
+   2,
+   "DE-constrained optimization; off-topic."
+  ],
+  "air bench 2024 a safety benchmark based on regulation and policies specified risk categories": [
+   3,
+   "Safety benchmark; domain-specific."
+  ],
+  "effective post training embedding compression via temperature control in contrastive training": [
+   4,
+   "Embedding compression via temperature; modest relevance."
+  ],
+  "wildbench benchmarking llms with challenging tasks from real users in the wild": [
+   5,
+   "Popular LLM eval benchmark from real users; useful but benchmark."
+  ],
+  "effective interplay between sparsity and quantization from theory to practice": [
+   5,
+   "Sparsity-quantization interaction for efficient LLMs; useful insights."
+  ],
+  "can llms really learn to translate a low resource language from one grammar book": [
+   3,
+   "Low-resource translation analysis; narrow."
+  ],
+  "layer swapping for zero shot cross lingual transfer in large language models": [
+   4,
+   "Layer swapping model merging for cross-lingual math; incremental."
+  ],
+  "differentiation and specialization of attention heads via the refined local learning coefficient": [
+   4,
+   "Developmental interpretability of small transformers; niche, loosely relevant."
+  ],
+  "can large language models understand symbolic graphics programs": [
+   5,
+   "LLM spatial reasoning benchmark plus instruction tuning that improves general reasoning."
+  ],
+  "eagle exploring the design space for multimodal llms with mixture of encoders": [
+   7,
+   "Systematic MLLM design study with strong open-source results; useful insights."
+  ],
+  "sparse components distinguish visual pathways their alignment to neural networks": [
+   2,
+   "Neuroscience alignment of visual pathways; off-topic."
+  ],
+  "improving unsupervised constituency parsing via maximizing semantic information": [
+   2,
+   "Unsupervised constituency parsing; narrow NLP."
+  ],
+  "omnire omni urban scene reconstruction": [
+   6,
+   "Dynamic urban scene reconstruction with 3DGS; code available, relevant to 3D/simulation."
+  ],
+  "bodygen advancing towards efficient embodiment co design": [
+   5,
+   "Embodiment co-design with RL; relevant but niche."
+  ],
+  "improving the sparse structure learning of spiking neural networks from the view of compression efficiency": [
+   2,
+   "Sparse spiking neural networks; off-interest."
+  ],
+  "not all llm generated data are equal rethinking data weighting in text classification": [
+   3,
+   "Data weighting for synthetic text classification with BERT; incremental."
+  ],
+  "signature kernel conditional independence tests in causal discovery for stochastic processes": [
+   2,
+   "Causal discovery for stochastic processes; off-topic."
+  ],
+  "potec off policy contextual bandits for large action spaces via policy decomposition": [
+   4,
+   "Off-policy bandits for large action spaces; theory-heavy, loosely RL."
+  ],
+  "regmix data mixture as regression for language model pre training": [
+   7,
+   "Practical data mixture method for LLM pretraining, open code, strong results."
+  ],
+  "diffusion on syntax trees for program synthesis": [
+   5,
+   "Diffusion over syntax trees for inverse graphics program synthesis; interesting but niche."
+  ],
+  "judgelm fine tuned large language models are scalable judges": [
+   5,
+   "Fine-tuned LLM judges; useful but common idea."
+  ],
+  "planning in natural language improves llm search for code generation": [
+   7,
+   "Natural-language plan search boosts inference-time scaling for code; strong results."
+  ],
+  "stem ob generalizable visual imitation learning with stem like convergent observation through diffusion inversion": [
+   7,
+   "Robust visual imitation learning via diffusion inversion; real-robot gains."
+  ],
+  "robustness reprogramming for representation learning": [
+   3,
+   "Adversarial robustness reprogramming; generic, off-focus."
+  ],
+  "decentralized sporadic federated learning a unified algorithmic framework with convergence guarantees": [
+   2,
+   "Decentralized federated learning theory; off-topic."
+  ],
+  "provable uncertainty decomposition via higher order calibration": [
+   3,
+   "Uncertainty decomposition theory; tangential."
+  ],
+  "deep learning alternatives of the kolmogorov superposition theorem": [
+   3,
+   "KAN alternative for PINNs; narrow."
+  ],
+  "layerdag a layerwise autoregressive diffusion model for directed acyclic graph generation": [
+   2,
+   "DAG generation for systems benchmarking; off-topic."
+  ],
+  "generalized principal agent problem with a learning agent": [
+   2,
+   "Game-theoretic principal-agent theory; off-topic."
+  ],
+  "bilinear mlps enable weight based mechanistic interpretability": [
+   5,
+   "Weight-based interpretability with bilinear MLPs; interesting but niche."
+  ],
+  "thunderkittens simple fast and adorable kernels": [
+   7,
+   "Simple GPU kernel framework matching FlashAttention-3; broadly useful for efficiency."
+  ],
+  "multi field adaptive retrieval": [
+   3,
+   "Multi-field retrieval for semi-structured data; narrow."
+  ],
+  "mad td model augmented data stabilizes high update ratio rl": [
+   8,
+   "Model-augmented data stabilizes high-UTD RL; relevant for control."
+  ],
+  "joint reward and policy learning with demonstrations and human feedback improves alignment": [
+   7,
+   "Joint reward and policy learning for alignment; LLM and robotics experiments."
+  ],
+  "analoggenie a generative engine for automatic discovery of analog circuit topologies": [
+   2,
+   "Analog circuit topology generation; off-topic application."
+  ],
+  "learning augmented frequent directions": [
+   2,
+   "Learning-augmented streaming algorithms; off-topic."
+  ],
+  "approaching rate distortion limits in neural compression with lattice transform coding": [
+   2,
+   "Neural compression with lattice quantization; off-topic."
+  ],
+  "on the expressiveness of rational relu neural networks with bounded depth": [
+   2,
+   "ReLU network depth theory; off-topic."
+  ],
+  "a second order perspective on model compositionality and incremental learning": [
+   4,
+   "Model compositionality theory and incremental learning; moderately relevant."
+  ],
+  "targeted attack improves protection against unauthorized diffusion customization": [
+   3,
+   "Protection against diffusion customization; narrow."
+  ],
+  "mixture of agents enhances large language model capabilities": [
+   6,
+   "Mixture-of-Agents LLM ensembling; influential and simple, strong results."
+  ],
+  "lumina t2x scalable flow based large diffusion transformer for flexible resolution generation": [
+   6,
+   "Open scalable flow-based DiT for multi-modal generation; code released."
+  ],
+  "bayesian optimization via continual variational last layer training": [
+   3,
+   "Bayesian optimization surrogates; tangential."
+  ],
+  "igl bench establishing the comprehensive benchmark for imbalanced graph learning": [
+   2,
+   "Imbalanced graph learning benchmark; off-topic."
+  ],
+  "toponets high performing vision and language models with brain like topography": [
+   3,
+   "Brain-like topography in models; mostly neuroscience."
+  ],
+  "magnet motif agnostic generation of molecules from scaffolds": [
+   2,
+   "Molecule generation; off-topic."
+  ],
+  "generating freeform endoskeletal robots": [
+   6,
+   "Robot morphology generation with RL and evolution; embodied but niche."
+  ],
+  "simple yet effective incomplete multi view clustering similarity level imputation and intra view hybrid group prototype construction": [
+   1,
+   "Incomplete multi-view clustering; off-topic."
+  ],
+  "learning local equivariant representations for quantum operators": [
+   2,
+   "Quantum operator prediction for DFT; off-topic."
+  ],
+  "decomposition polyhedra of piecewise linear functions": [
+   2,
+   "Piecewise linear function theory; little relevance."
+  ],
+  "union over intersections object detection beyond winner takes all": [
+   5,
+   "Plug-and-play detection improvement; useful vision idea but incremental."
+  ],
+  "don t flatten tokenize unlocking the key to softmoe s efficacy in deep rl": [
+   7,
+   "Insightful analysis of SoftMoE tokenization in deep RL scaling."
+  ],
+  "locodl communication efficient distributed learning with local training and compression": [
+   2,
+   "Federated optimization theory; off-interest."
+  ],
+  "regularization by texts for latent diffusion inverse solvers": [
+   3,
+   "Diffusion inverse solvers with text; peripheral."
+  ],
+  "bundle neural network for message diffusion on graphs": [
+   2,
+   "Graph neural network architecture; off-topic."
+  ],
+  "co3gesture towards coherent concurrent co speech 3d gesture generation with interactive diffusion": [
+   3,
+   "Co-speech gesture generation; niche."
+  ],
+  "closd closing the loop between simulation and diffusion for multi task character control": [
+   7,
+   "Diffusion planner plus RL controller for physics-based character control."
+  ],
+  "test time adaptation for cross modal retrieval with query shift": [
+   3,
+   "Cross-modal retrieval test-time adaptation; narrow."
+  ],
+  "easing training process of rectified flow models via lengthening inter path distance": [
+   5,
+   "Speeds rectified flow training 30-40%; broadly useful efficiency."
+  ],
+  "near optimal online learning for multi agent submodular coordination tight approximation and communication efficiency": [
+   3,
+   "Online submodular multi-agent theory; marginal relevance."
+  ],
+  "netmoe accelerating moe training through dynamic sample placement": [
+   5,
+   "MoE training communication efficiency, 1.67x speedup."
+  ],
+  "streamlining redundant layers to compress large language models": [
+   5,
+   "LLM layer pruning with code; efficient inference."
+  ],
+  "phympgn physics encoded message passing graph network for spatiotemporal pde systems": [
+   2,
+   "PDE graph network; off-topic."
+  ],
+  "internet of agents weaving a web of heterogeneous agents for collaborative intelligence": [
+   4,
+   "LLM multi-agent framework; moderately relevant."
+  ],
+  "transformers learn to implement multi step gradient descent with chain of thought": [
+   5,
+   "Theory of CoT training dynamics in transformers."
+  ],
+  "scalable decision making in stochastic environments through learned temporal abstraction": [
+   7,
+   "Offline RL macro-action planning, including robotic hand manipulation."
+  ],
+  "gets ensemble temperature scaling for calibration in graph neural networks": [
+   2,
+   "GNN calibration; off-topic."
+  ],
+  "understanding factual recall in transformers via associative memories": [
+   4,
+   "Theory of factual recall in transformers."
+  ],
+  "stabilizing reinforcement learning in differentiable multiphysics simulation": [
+   8,
+   "RL with differentiable simulation for manipulation and locomotion; new platform."
+  ],
+  "u p the unit scaled maximal update parametrization": [
+   6,
+   "Hyperparameter transfer and FP8 training; broadly useful efficient training."
+  ],
+  "retri3d 3d neural graphics representation retrieval": [
+   3,
+   "3D scene retrieval; narrow."
+  ],
+  "adjoint matching fine tuning flow and diffusion generative models with memoryless stochastic optimal control": [
+   7,
+   "Principled reward fine-tuning for diffusion/flow; broadly useful post-training."
+  ],
+  "when attention sink emerges in language models an empirical view": [
+   7,
+   "Empirical study of attention sink with code; broadly useful."
+  ],
+  "harnessing diversity for important data selection in pretraining large language models": [
+   6,
+   "Pretraining data selection for 7B LLMs with strong results."
+  ],
+  "uncovering overfitting in large language model editing": [
+   3,
+   "Knowledge editing overfitting; narrow."
+  ],
+  "mixeval x any to any evaluations from real world data mixture": [
+   3,
+   "Multimodal benchmark; domain-specific evaluation."
+  ],
+  "multi modal agent tuning building a vlm driven agent for efficient tool usage": [
+   6,
+   "VLM agent tuning for tool usage with dataset."
+  ],
+  "student informed teacher training": [
+   8,
+   "Privileged teacher-student imitation for vision-based quadrotor and manipulation."
+  ],
+  "cbq cross block quantization for large language models": [
+   5,
+   "LLM PTQ method; efficient inference, incremental."
+  ],
+  "temporal heterogeneous graph generation with privacy utility and efficiency": [
+   1,
+   "Temporal graph privacy generation; off-topic."
+  ],
+  "lora3d low rank self calibration of 3d geometric foundation models": [
+   6,
+   "Self-calibrating DUSt3R with LoRA; 3D vision, efficient."
+  ],
+  "time moe billion scale time series foundation models with mixture of experts": [
+   4,
+   "Time series foundation model; scaling but off-core."
+  ],
+  "taid temporally adaptive interpolated distillation for efficient knowledge transfer in language models": [
+   5,
+   "LLM distillation method with compact models."
+  ],
+  "formation of representations in neural networks": [
+   4,
+   "Representation formation theory; loosely relevant."
+  ],
+  "revisiting zeroth order optimization minimum variance two point estimators and directionally aligned perturbations": [
+   3,
+   "Zeroth-order optimization theory; peripheral."
+  ],
+  "grounding video models to actions through goal conditioned exploration": [
+   8,
+   "Grounding video models to actions via exploration; embodied world-model policy, strong benchmarks."
+  ],
+  "learning vector fields of differential equations on manifolds with geometrically constrained operator valued kernels": [
+   1,
+   "Manifold ODE kernels; off-topic."
+  ],
+  "programming refusal with conditional activation steering": [
+   6,
+   "LLM activation steering, useful control idea, open-source."
+  ],
+  "cubediff repurposing diffusion based image models for panorama generation": [
+   4,
+   "Panorama generation via multi-view diffusion; moderately relevant to 3D vision."
+  ],
+  "in search of forgotten domain generalization": [
+   5,
+   "Useful OOD evaluation insight for CLIP, datasets released."
+  ],
+  "determine then ensemble necessity of top k union for large language model ensembling": [
+   4,
+   "LLM ensembling, incremental efficiency idea."
+  ],
+  "adaptive batch size for privately finding second order stationary points": [
+   1,
+   "Differential privacy theory, off-topic."
+  ],
+  "both ears wide open towards language driven spatial audio generation": [
+   3,
+   "Spatial audio generation, off-interest."
+  ],
+  "no need to talk asynchronous mixture of language models": [
+   5,
+   "Asynchronous mixture of LMs, efficient training, moderately interesting."
+  ],
+  "training free activation sparsity in large language models": [
+   7,
+   "Training-free activation sparsity with real speedups for LLM inference."
+  ],
+  "better instruction following through minimum bayes risk": [
+   6,
+   "MBR decoding and self-training for instruction following, solid."
+  ],
+  "recognize any surgical object unleashing the power of weakly supervised data": [
+   3,
+   "Surgical domain-specific recognition model."
+  ],
+  "uncertainty modeling in graph neural networks via stochastic differential equations": [
+   2,
+   "Graph SDE uncertainty, off-topic."
+  ],
+  "biologically constrained barrel cortex model integrates whisker inputs and replicates key brain network dynamics": [
+   2,
+   "Neuroscience barrel cortex model, off-topic."
+  ],
+  "think thinner key cache by query driven pruning": [
+   6,
+   "KV cache channel pruning for long context inference, code available."
+  ],
+  "following the human thread in social navigation": [
+   7,
+   "RL social navigation embodied agent with privileged-info two-stage training."
+  ],
+  "when do gflownets learn the right distribution": [
+   3,
+   "GFlowNet theory, niche."
+  ],
+  "pianomotion10m dataset and benchmark for hand motion generation in piano performance": [
+   3,
+   "Piano hand motion dataset, niche application."
+  ],
+  "nv embed improved techniques for training llms as generalist embedding models": [
+   6,
+   "Strong LLM embedding model, open-source, widely used."
+  ],
+  "grnade geometric deep learning for 3d rna inverse design": [
+   2,
+   "RNA design, off-topic."
+  ],
+  "reti diff illumination degradation image restoration with retinex based latent diffusion model": [
+   3,
+   "Low-light restoration diffusion, narrow."
+  ],
+  "motionaura generating high quality and motion consistent videos using discrete diffusion": [
+   5,
+   "Video generation with discrete diffusion, incremental."
+  ],
+  "online preference alignment for language models via count based exploration": [
+   7,
+   "Online RLHF exploration with theory, post-training relevant."
+  ],
+  "self play with execution feedback improving instruction following capabilities of large language models": [
+   8,
+   "Verifiable execution-feedback data for instruction following RL, open code."
+  ],
+  "improved approximation algorithms for k submodular maximization via multilinear extension": [
+   1,
+   "Submodular optimization theory, off-topic."
+  ],
+  "can watermarked llms be identified by users via crafted prompts": [
+   3,
+   "LLM watermark identification, tangential."
+  ],
+  "mamko mamba based koopman operator for modeling and predictive control": [
+   4,
+   "Mamba Koopman control, modest relevance to control."
+  ],
+  "continuous exposure learning for low light image enhancement using neural odes": [
+   2,
+   "Low-light enhancement, narrow."
+  ],
+  "towards automated knowledge integration from human interpretable representations": [
+   3,
+   "Informed meta-learning, loosely relevant."
+  ],
+  "surprising effectiveness of pretraining ternary language model at scale": [
+   7,
+   "Open ternary LLM suite with scaling insights, efficient inference."
+  ],
+  "theory on mixture of experts in continual learning": [
+   3,
+   "MoE continual learning theory on linear models."
+  ],
+  "imputation for prediction beware of diminishing returns": [
+   2,
+   "Tabular imputation study, off-topic."
+  ],
+  "redeep detecting hallucination in retrieval augmented generation via mechanistic interpretability": [
+   5,
+   "RAG hallucination detection via interpretability, moderately relevant."
+  ],
+  "towards general purpose model free reinforcement learning": [
+   9,
+   "MR.Q general model-free RL with single hyperparameters, strong results."
+  ],
+  "universal generalization guarantees for wasserstein distributionally robust models": [
+   1,
+   "DRO generalization theory, off-topic."
+  ],
+  "learning from end user data with shuffled differential privacy over kernel densities": [
+   1,
+   "Shuffled DP kernel density, off-topic."
+  ],
+  "on quantizing neural representation for variable rate video coding": [
+   3,
+   "Video coding INR quantization, narrow."
+  ],
+  "cbgbench fill in the blank of protein molecule complex binding graph": [
+   2,
+   "Drug design benchmark, off-topic."
+  ],
+  "preference optimization for reasoning with pseudo feedback": [
+   7,
+   "Pseudo-feedback preference optimization for reasoning, strong math gains."
+  ],
+  "mathcoder2 better math reasoning from continued pretraining on model translated mathematical code": [
+   6,
+   "Open math pretraining corpus with code, solid reasoning gains."
+  ],
+  "robust function calling for on device language model via function masking": [
+   5,
+   "On-device function calling agent models, open-source."
+  ],
+  "scalable and certifiable graph unlearning overcoming the approximation error barrier": [
+   1,
+   "Graph unlearning, off-topic."
+  ],
+  "computational explorations of total variation distance": [
+   1,
+   "Theoretical TV distance complexity; off-interest."
+  ],
+  "learning transformer based world models with contrastive predictive coding": [
+   8,
+   "Transformer world model with contrastive predictive coding; strong Atari results, code."
+  ],
+  "on disentangled training for nonlinear transform in learned image compression": [
+   3,
+   "Learned image compression training; off-topic mostly."
+  ],
+  "linear mode connectivity in differentiable tree ensembles": [
+   3,
+   "Mode connectivity in tree ensembles; niche theory."
+  ],
+  "vision rwkv efficient and scalable visual perception with rwkv like architectures": [
+   6,
+   "Efficient RWKV vision backbone with code; useful efficiency."
+  ],
+  "rare to frequent unlocking compositional generation power of diffusion models on rare concepts with llm guidance": [
+   4,
+   "LLM-guided diffusion for rare compositions; moderate relevance."
+  ],
+  "control oriented clustering of visual latent representation": [
+   7,
+   "Visual representation geometry for behavior cloning; real robot gains."
+  ],
+  "conformal prediction sets can cause disparate impact": [
+   2,
+   "Conformal prediction fairness; off-topic."
+  ],
+  "lift learning to fine tune via bayesian parameter efficient meta fine tuning": [
+   4,
+   "Bayesian meta fine-tuning of LoRA; incremental."
+  ],
+  "presto distilling steps and layers for accelerating music generation": [
+   4,
+   "Diffusion distillation for music; efficiency but domain-specific."
+  ],
+  "physics aligned field reconstruction with diffusion bridge": [
+   2,
+   "Physics field reconstruction; off-topic."
+  ],
+  "accelerating goal conditioned reinforcement learning algorithms and research": [
+   8,
+   "JAX GPU-accelerated goal-conditioned RL codebase; 22x speedup."
+  ],
+  "instance dependent early stopping": [
+   4,
+   "Instance-level early stopping for training efficiency; modest."
+  ],
+  "adversarial perturbations cannot reliably protect artists from generative ai": [
+   3,
+   "Adversarial protection for artists; tangential."
+  ],
+  "approximation algorithms for combinatorial optimization with predictions": [
+   1,
+   "Combinatorial optimization algorithms with predictions; off-topic."
+  ],
+  "estimating the probabilities of rare outputs in language models": [
+   4,
+   "Rare output probability estimation in small LMs; safety-focused."
+  ],
+  "mitigating memorization in language models": [
+   4,
+   "Memorization mitigation in LMs; moderate relevance."
+  ],
+  "implicit bias of mirror flow for shallow neural networks in univariate regression": [
+   2,
+   "Implicit bias theory for shallow networks; off-interest."
+  ],
+  "iterative label refinement matters more than preference optimization under weak supervision": [
+   8,
+   "Post-training under weak supervision; label refinement beats DPO."
+  ],
+  "towards a unified and verified understanding of group operation networks": [
+   2,
+   "Mechanistic interpretability of group networks; niche."
+  ],
+  "controlling language and diffusion models by transporting activations": [
+   5,
+   "Activation steering via optimal transport for LLMs and diffusion."
+  ],
+  "efficient and accurate explanation estimation with distribution compression": [
+   3,
+   "Explanation estimation efficiency; niche."
+  ],
+  "para personalizing text to image diffusion via parameter rank reduction": [
+   4,
+   "T2I personalization via rank reduction; incremental."
+  ],
+  "identifiable exchangeable mechanisms for causal structure and representation learning": [
+   2,
+   "Causal representation identifiability theory; off-interest."
+  ],
+  "learning spatiotemporal dynamical systems from point process observations": [
+   3,
+   "Spatiotemporal dynamics from point processes; niche."
+  ],
+  "let ssms be convnets state space modeling with optimal tensor contractions": [
+   4,
+   "SSM architecture with tensor contractions; audio focus."
+  ],
+  "dense video object captioning from disjoint supervision": [
+   6,
+   "Dense video object captioning task and model; video understanding, code."
+  ],
+  "drop distributionally robust data pruning": [
+   4,
+   "Data pruning robustness; classification focus."
+  ],
+  "sample then identify a general framework for risk control and assessment in multimodal large language models": [
+   4,
+   "Conformal risk control for MLLMs on VideoQA."
+  ],
+  "scaling fp8 training to trillion token llms": [
+   8,
+   "FP8 training to 2T tokens; efficient LLM training with code."
+  ],
+  "rethinking reward model evaluation are we barking up the wrong tree": [
+   6,
+   "Reward model evaluation vs policy performance; relevant to RLHF."
+  ],
+  "min k improved baseline for pre training data detection from large language models": [
+   4,
+   "Pretraining data detection baseline; limited relevance."
+  ],
+  "unimatch universal matching from atom to task for few shot drug discovery": [
+   1,
+   "Few-shot drug discovery; off-topic."
+  ]
+ },
+ "awards": {
+  "checked": "2026-12-09T11:53:27+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "Safety Alignment Should be Made More Than Just a Few Tokens Deep",
+    "award": "Outstanding Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   },
+   {
+    "title": "Learning Dynamics of LLM Finetuning",
+    "award": "Outstanding Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   },
+   {
+    "title": "AlphaEdit: Null-Space Constrained Model Editing for Language Models",
+    "award": "Outstanding Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   },
+   {
+    "title": "Data Shapley in One Training Run",
+    "award": "Outstanding Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   },
+   {
+    "title": "SAM 2: Segment Anything in Images and Videos",
+    "award": "Outstanding Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   },
+   {
+    "title": "Faster Cascades via Speculative Decoding",
+    "award": "Outstanding Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://blog.iclr.cc/2025/04/22/announcing-the-outstanding-paper-awards-at-iclr-2025/"
+    ]
+   }
+  ]
+ },
+ "drops": []
+}

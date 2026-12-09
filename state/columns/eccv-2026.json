@@ -1,0 +1,733 @@
+{
+ "ratings": {
+  "volume transformer revisiting vanilla transformers for 3d scene understanding": [
+   6,
+   "Vanilla transformer for 3D scene understanding; broadly useful 3D vision."
+  ],
+  "tr moe temporal reliability aware mixture of experts for robust tracking": [
+   3,
+   "Tracking MoE, narrow and incremental."
+  ],
+  "training free controllable motion generation under heterogeneous constraints": [
+   4,
+   "Training-free motion generation under constraints; moderately relevant."
+  ],
+  "event based sparse view background oriented schlieren tomography": [
+   1,
+   "Schlieren tomography, off-topic."
+  ],
+  "stokes informed diffusion for robust linear polarization estimation": [
+   2,
+   "Polarization estimation, niche."
+  ],
+  "monocular models are strong learners for multi view human mesh recovery": [
+   4,
+   "Human mesh recovery, incremental 3D vision."
+  ],
+  "r3dp real time 3d aware policy for embodied manipulation": [
+   8,
+   "3D-aware real-time manipulation policy; robot learning."
+  ],
+  "omniscript towards audio visual script generation for long form cinematic video": [
+   4,
+   "Audio-visual script generation for video; loosely relevant."
+  ],
+  "beyond filter pruning top k spatial selection for efficient neural networks": [
+   3,
+   "Pruning method, incremental efficiency."
+  ],
+  "subsplat high resolution pixel aligned 3dgs via sub pixel gaussian reparameterization": [
+   4,
+   "Pixel-aligned 3DGS resolution tweak."
+  ],
+  "humanoid whole body manipulation via active spatial brain and generalizable action cerebellum": [
+   8,
+   "Humanoid whole-body manipulation with foundation-style policy."
+  ],
+  "dress ed instruction guided editing for virtual try on and try off": [
+   2,
+   "Virtual try-on editing, narrow application."
+  ],
+  "event based gaze control systems for real time spin estimation in professional ball games": [
+   2,
+   "Event-based spin estimation in sports, niche."
+  ],
+  "phenoleaf ts a time series benchmark for leaf instance segmentation tracking and growth stage classification": [
+   1,
+   "Plant leaf benchmark, off-topic."
+  ],
+  "selfmotr revisiting motr with self generating detection priors": [
+   3,
+   "MOTR tracking variant, incremental."
+  ],
+  "adaboosting text prompts for vision language models": [
+   4,
+   "Prompt boosting for VLMs, incremental."
+  ],
+  "puzlm solving jigsaw puzzles with sequence to sequence language models": [
+   3,
+   "Jigsaw puzzles with seq2seq LMs, niche."
+  ],
+  "radmesh remesh aware mesh deformation": [
+   3,
+   "Mesh deformation, graphics niche."
+  ],
+  "stream diffvsr low latency streamable video super resolution via auto regressive diffusion": [
+   5,
+   "Streaming autoregressive diffusion VSR, efficient inference."
+  ],
+  "push pull attentional anchoring for diffusion concept erasure": [
+   3,
+   "Diffusion concept erasure, narrow."
+  ],
+  "padformer pose agnostic anomaly detection from sparse view images": [
+   2,
+   "Anomaly detection niche."
+  ],
+  "spear a simulator for photorealistic embodied ai research": [
+   6,
+   "Photorealistic embodied AI simulator; useful infrastructure."
+  ],
+  "humanomni speaker identifying who said what and when": [
+   4,
+   "Audio-visual speaker identification in video."
+  ],
+  "atlas is your perfect context one shot customization for generalizable foundational medical image segmentation": [
+   2,
+   "Medical segmentation, outside interests."
+  ],
+  "what clip knows but cannot say recovering negation from frozen intermediate features": [
+   5,
+   "CLIP negation probing; interesting VLM analysis."
+  ],
+  "zero shot depth from defocus": [
+   4,
+   "Zero-shot depth from defocus; modest relevance."
+  ],
+  "vksr scalable kernel surface reconstruction using vecchia s approximation": [
+   3,
+   "Kernel surface reconstruction, niche."
+  ],
+  "why far looks up probing spatial representation in vision language models": [
+   5,
+   "Probing spatial representation in VLMs; relevant analysis."
+  ],
+  "gaussianlens localized high resolution reconstruction via on demand gaussian densification": [
+   3,
+   "Localized Gaussian densification, incremental."
+  ],
+  "see sniff learning visuo olfactory representations": [
+   5,
+   "Visuo-olfactory representation learning; novel multimodal."
+  ],
+  "cameraanything refilming videos with arbitrary camera control": [
+   5,
+   "Video re-camera control generation; decent."
+  ],
+  "grf recon global ray field optimization for long sequence feed forward reconstruction": [
+   6,
+   "Long-sequence feed-forward 3D reconstruction."
+  ],
+  "inspace structure aware 3d indoor scene generation from a single 360 image": [
+   4,
+   "3D indoor scene generation from panorama."
+  ],
+  "opencvl an open diverse and large scale dataset for fine grained cross view localization": [
+   3,
+   "Cross-view localization dataset, domain-specific."
+  ],
+  "panorec spatially structured sequence modeling for multi granularity panoramic retrieval": [
+   2,
+   "Panoramic retrieval, niche."
+  ],
+  "live avatar streaming real time audio driven avatar generation with infinite length": [
+   5,
+   "Real-time streaming audio-driven avatar generation."
+  ],
+  "egoexomocap distributed human motion capture via ego and exocentric body tracking from head mounted devices": [
+   3,
+   "Motion capture from head-mounted devices, niche."
+  ],
+  "mavin multi shot audio visual generation with customized narrative control": [
+   4,
+   "Multi-shot audio-visual generation."
+  ],
+  "cooperscene multi modal cooperative autonomy benchmark with c v2x communication characterization": [
+   2,
+   "V2X benchmark, domain-specific."
+  ],
+  "nurbs splatting a unified differentiable rendering framework for vector graphics": [
+   3,
+   "Differentiable vector graphics rendering, niche."
+  ],
+  "ovggt o 1 constant cost streaming visual geometry transformer": [
+   6,
+   "Streaming 3D geometry transformer with constant cost; useful for 3D vision."
+  ],
+  "polarapp beyond polarization demosaicking for polarimetric applications": [
+   2,
+   "Polarization imaging niche."
+  ],
+  "mechanistic finetuning of vision language action models via few shot demonstrations": [
+   8,
+   "VLA finetuning from few-shot demos; relevant to robot foundation models."
+  ],
+  "pushing the limits of high resolution weather forecasting through data scaling": [
+   3,
+   "Weather forecasting, off-topic application."
+  ],
+  "syntheticdoc a large synthetic dataset for document unwarping and illumination correction": [
+   2,
+   "Document unwarping dataset, narrow."
+  ],
+  "when higher order hurts pre asymptotic order collapse in generative ode sampling a theory of discretization learning interaction": [
+   4,
+   "Diffusion sampling theory; moderately relevant."
+  ],
+  "when sinks help or hurt unified framework for attention sink in mllms": [
+   5,
+   "Attention sinks in MLLMs; some interpretability/efficiency value."
+  ],
+  "anyflow any step video diffusion model with on policy flow map distillation": [
+   7,
+   "Any-step video diffusion distillation; efficient inference, strong relevance."
+  ],
+  "cfm language aligned concept foundation model for vision": [
+   4,
+   "Concept foundation model for vision; unclear novelty."
+  ],
+  "narrativetrack evaluating entity centric reasoning for narrative understanding": [
+   3,
+   "Narrative understanding benchmark, domain-specific."
+  ],
+  "on test time scaling for vision language models": [
+   6,
+   "Test-time scaling for VLMs; relevant to reasoning."
+  ],
+  "world knowledge in the weights reading concept circuits of vision transformers": [
+   4,
+   "ViT interpretability circuits; moderate."
+  ],
+  "e motion a dataset for event based scene flow estimation with independent moving objects": [
+   3,
+   "Event-based scene flow dataset, niche."
+  ],
+  "progressive pose guided 4d animal reconstruction from monocular video": [
+   4,
+   "4D animal reconstruction, narrow."
+  ],
+  "urope universal relative position embedding across geometric spaces": [
+   6,
+   "Universal relative position embedding across geometric spaces; broadly useful."
+  ],
+  "lorc detecting ai generated images via low rank collapse in the semantic residual space": [
+   2,
+   "AI-image detection, off-topic."
+  ],
+  "proteus model leakage induced adversarial attack in federated learning": [
+   2,
+   "Federated learning attack, off-topic."
+  ],
+  "cmcc reid cross modality clothing change person re identification": [
+   2,
+   "Person ReID niche."
+  ],
+  "soco benchmarking semantic object correspondence in vision foundation models": [
+   4,
+   "Correspondence benchmark for vision foundation models."
+  ],
+  "face anything 4d face reconstruction from any image sequence": [
+   4,
+   "4D face reconstruction, narrow."
+  ],
+  "lsrm high fidelity object centric reconstruction via scaled context windows": [
+   5,
+   "Object-centric reconstruction with scaled context; 3D relevance."
+  ],
+  "edithf 1m a million scale rich human preference feedback for image editing": [
+   3,
+   "Image editing preference dataset, peripheral."
+  ],
+  "predicting consequences and reinforcing navigation policies with latent world models": [
+   8,
+   "Latent world models for navigation policy RL; embodied."
+  ],
+  "docog mask based multi type grounded chain of thought for document qa": [
+   3,
+   "Document QA grounded CoT, narrow."
+  ],
+  "geometric context transformer for streaming 3d reconstruction": [
+   6,
+   "Streaming 3D reconstruction transformer."
+  ],
+  "mind to face neural driven photorealistic avatar synthesis via eeg decoding": [
+   2,
+   "EEG-to-avatar, off-topic."
+  ],
+  "sa resgs self augmented residual 3d gaussian splatting for next best view selection": [
+   4,
+   "Next best view selection with GS, incremental."
+  ],
+  "structured noise masked modeling for video audio and beyond": [
+   5,
+   "Masked modeling for video/audio; general pretraining."
+  ],
+  "neural harmonic textures for high quality primitive based neural reconstruction": [
+   4,
+   "Neural reconstruction primitive textures, incremental."
+  ],
+  "trio tri modal unsupervised occupancy world model for anything perception": [
+   6,
+   "Occupancy world model, driving perception."
+  ],
+  "dreamworld geometry grounded video diffusion for 3d consistent world modeling": [
+   7,
+   "Geometry-grounded video world model, 3D-consistent."
+  ],
+  "embedcopilot evaluating vision language models for hardware aware embedded system development": [
+   2,
+   "Embedded hardware benchmark, off-topic."
+  ],
+  "gravity aware partially calibrated absolute pose estimation from affine or rotation covariant features": [
+   2,
+   "Geometric pose estimation, niche."
+  ],
+  "steerable vision transformers": [
+   5,
+   "Steerable ViTs; architecture idea."
+  ],
+  "resplat learning recurrent gaussian splatting": [
+   5,
+   "Recurrent feed-forward Gaussian splatting."
+  ],
+  "understanding geometric representations in self supervised vision transformers via subspace intervention": [
+   4,
+   "Interpretability of SSL ViT geometry."
+  ],
+  "bridging vision and language concepts through optimal transport semantic flow": [
+   3,
+   "Vision-language concept alignment, incremental."
+  ],
+  "mimicking radiologists a coarse to fine framework with structural sparse tokens for dual llm computed tomography report generation": [
+   2,
+   "Medical report generation, narrow."
+  ],
+  "generative lane topology reasoning via autoregressive model with geometry prior": [
+   3,
+   "Lane topology, driving niche."
+  ],
+  "interaction aware 4d gaussian splatting for dynamic hand object interaction reconstruction": [
+   4,
+   "Hand-object 4D reconstruction, niche."
+  ],
+  "unordered landmark visual navigation": [
+   3,
+   "Visual navigation, little detail; loosely robotics."
+  ],
+  "a second order theory of texture for depth from focus": [
+   2,
+   "Depth from focus theory, niche."
+  ],
+  "delving into latent spectral biasing of video vaes for superior diffusability": [
+   5,
+   "Video VAE latent design for diffusion; useful generative insight."
+  ],
+  "edit3r instant 3d scene editing from sparse unposed images": [
+   5,
+   "Feed-forward 3D scene editing; moderately relevant."
+  ],
+  "deformable triangle splatting flexible primitives for real time radiance field rendering": [
+   4,
+   "Radiance field primitives, incremental."
+  ],
+  "rayrope projective ray positional encoding for multi view attention": [
+   6,
+   "Positional encoding for multi-view attention; broadly useful for 3D transformers."
+  ],
+  "how to teach large multimodal models new skills": [
+   7,
+   "Post-training LMMs with new skills, forgetting; relevant and practical."
+  ],
+  "mv2gf multi view pedestrian detection with a visual geometric foundation model": [
+   3,
+   "Pedestrian detection, narrow application."
+  ],
+  "vesseltok tokenizing vessel like 3d biomedical graph representations for reconstruction and generation": [
+   2,
+   "Biomedical vessel tokenization, off-topic."
+  ],
+  "prism vo scale aware visual odometry using photometric plenoptic bundle adjustment": [
+   3,
+   "Plenoptic visual odometry, niche."
+  ],
+  "heat kernel textures the geodesic gaussians that do not splat": [
+   3,
+   "Texture representation, niche graphics."
+  ],
+  "mimflow integrating masked image modeling with normalizing flows for end to end image generation": [
+   4,
+   "Image generation with flows, incremental."
+  ],
+  "triflow generating artist like 3d mesh topology via nearest vertex vector fields": [
+   3,
+   "Mesh topology generation, narrow."
+  ],
+  "rolling shutter camera self calibration": [
+   2,
+   "Rolling shutter calibration, niche."
+  ],
+  "holotetsphere unified tetsphere mesh reconstruction for physical simulations": [
+   3,
+   "Mesh reconstruction for simulation, niche."
+  ],
+  "genlca 3d diffusion for full body avatars from in the wild videos": [
+   4,
+   "Avatar 3D diffusion, application-specific."
+  ],
+  "goku a million scale universal dataset and benchmark for instruction based video editing": [
+   5,
+   "Large video editing dataset; useful data."
+  ],
+  "event driven video generation": [
+   4,
+   "Event-driven video generation, unclear."
+  ],
+  "chain of visual thought teaching vlms to see and think better with continuous visual tokens": [
+   7,
+   "Continuous visual tokens for VLM reasoning; relevant and promising."
+  ],
+  "prisplat propagating reliable multi view information for distractor free 3dgs": [
+   4,
+   "Distractor-free 3DGS, incremental."
+  ],
+  "learning to deny action denial in multimodal large language models": [
+   4,
+   "MLLM action denial, niche safety."
+  ],
+  "gide unlocking diffusion llms for precise training free image editing": [
+   5,
+   "Diffusion LLMs for training-free editing; interesting."
+  ],
+  "silhouette based gait foundation model": [
+   2,
+   "Gait recognition, off-topic."
+  ],
+  "vips vehicle infrastructure cooperative planning benchmark via pseudo simulation": [
+   3,
+   "Driving planning benchmark, domain-specific."
+  ],
+  "do not leave a gap hallucination free object concealment in vision language models": [
+   3,
+   "VLM object concealment attack, niche."
+  ],
+  "rio detr detr for real time oriented object detection": [
+   3,
+   "Oriented detection, incremental."
+  ],
+  "spectral gating via damped oscillations for adaptive implicit neural representations": [
+   3,
+   "INR activation, niche."
+  ],
+  "weedit a dataset benchmark and glyph guided framework for text centric image editing": [
+   3,
+   "Text image editing dataset, narrow."
+  ],
+  "ice cloud geometry retrieval with calibrated uncertainty from passive satellite imagery": [
+   1,
+   "Satellite ice cloud retrieval, off-topic."
+  ],
+  "rpm distill physiology guided adaptive cross modal distillation for robust remote physiological measurement": [
+   1,
+   "Remote physiological measurement, off-topic."
+  ],
+  "scaling multi reference image generation with dynamic reward optimization": [
+   5,
+   "Reward optimization for multi-reference generation; RL-ish."
+  ],
+  "keep it simple multi key episodic memory retrieval for ultra long video understanding": [
+   6,
+   "Ultra-long video understanding memory retrieval; relevant."
+  ],
+  "wat3r underwater 3d geometry learning without underwater annotations": [
+   4,
+   "Underwater 3D geometry, niche."
+  ],
+  "coverprune coverage driven token pruning for 3d vlms via optimal transport": [
+   6,
+   "Efficient token pruning for 3D VLMs; relevant to embodied."
+  ],
+  "grade benchmarking discipline informed reasoning in image editing": [
+   3,
+   "Image editing benchmark, domain-specific."
+  ],
+  "incentivizing vision language models to search for long video question answering": [
+   7,
+   "RL-trained VLM search for long video QA; relevant."
+  ],
+  "omniface bridging the image to video gap for high fidelity face swapping via diffusion transformer": [
+   3,
+   "Face swapping, narrow."
+  ],
+  "on the reliability of cue conflict and beyond": [
+   3,
+   "Cue conflict reliability analysis, niche."
+  ],
+  "geonvs geometry grounded video diffusion for novel view synthesis": [
+   5,
+   "Geometry-grounded video diffusion for NVS; decent."
+  ],
+  "feel force enhanced egocentric learning a dataset for physical action understanding": [
+   5,
+   "Egocentric force dataset for action understanding; embodied relevant."
+  ],
+  "grounding world simulation models in a real world metropolis": [
+   7,
+   "World simulation model grounded in real city; relevant to world models."
+  ],
+  "omniforcing unleashing real time joint audio visual generation": [
+   5,
+   "Real-time joint audio-visual generation; efficient generation but not core."
+  ],
+  "unitac a unified multimodal model for cross sensor tactile understanding and generation": [
+   5,
+   "Tactile foundation model; loosely robotics-relevant."
+  ],
+  "a physics grounded benchmark for multi agent dynamics in world models": [
+   6,
+   "World model benchmark for multi-agent physics; benchmark."
+  ],
+  "cross view yaw estimation in location uncertainty with line aligning yaw scoring": [
+   2,
+   "Narrow cross-view localization task."
+  ],
+  "cubicsplat differentiable vector graphics via error bounded forward relaxation": [
+   2,
+   "Differentiable vector graphics; off-topic."
+  ],
+  "one scene two depths probing geometric ambiguity in monocular foundation models": [
+   5,
+   "Probes monocular depth foundation models' ambiguity; some 3D relevance."
+  ],
+  "voca visual odometry with codec awareness": [
+   3,
+   "Codec-aware visual odometry; narrow."
+  ],
+  "bayesian self attention with local pixel correlations for lightweight denoising transformers": [
+   2,
+   "Denoising transformer; off-topic."
+  ],
+  "realgen photorealistic text to image generation via detector guided rewards": [
+   5,
+   "RL rewards for T2I realism; moderately relevant."
+  ],
+  "broadband wide field of view imaging with computational mirrors": [
+   1,
+   "Computational optics imaging; off-topic."
+  ],
+  "off the planckian locus using 2d chromaticity to improve in camera color": [
+   1,
+   "Camera color processing; off-topic."
+  ],
+  "repurposing geometric foundation models for multi view diffusion": [
+   6,
+   "Geometry foundation models for multi-view diffusion; 3D vision."
+  ],
+  "cooking beyond frames a stereo event camera dataset in the kitchen": [
+   3,
+   "Event camera dataset in kitchens; niche dataset."
+  ],
+  "divide and align disentangled vision language learning for text based person anomaly search": [
+   2,
+   "Narrow person anomaly search."
+  ],
+  "drift ar single step visual autoregressive generation via anti symmetric drifting": [
+   5,
+   "Single-step autoregressive generation; efficiency, generative."
+  ],
+  "physically grounded 3d generative reconstruction under hand occlusion using proprioception and multi contact touch": [
+   4,
+   "Hand occlusion 3D reconstruction with touch; niche."
+  ],
+  "when rubrics fail error enumeration as reward for reference free rl post training": [
+   8,
+   "RL post-training reward design for LLMs without references."
+  ],
+  "instance segmentation as tracking a new paradigm for multi small object tracking with event cameras": [
+   2,
+   "Event camera small-object tracking; narrow."
+  ],
+  "prioreye geospatial visual priors for end to end autonomous driving": [
+   4,
+   "Geospatial priors for driving; incremental."
+  ],
+  "roma v2 harder better faster denser feature matching": [
+   6,
+   "Improved dense feature matching; useful 3D vision tool."
+  ],
+  "exclusivity guided mask learning for semi supervised crowd instance segmentation and counting": [
+   1,
+   "Crowd counting; off-topic."
+  ],
+  "molmo point better pointing for vlms with grounding tokens": [
+   7,
+   "VLM pointing with grounding tokens; useful for embodied; likely open."
+  ],
+  "align and segment unsupervised learning for building segmentation from misaligned labels": [
+   2,
+   "Building segmentation remote sensing; narrow."
+  ],
+  "evaluating the interpretability of sparse autoencoders with concept annotations": [
+   4,
+   "SAE interpretability evaluation; moderate."
+  ],
+  "qvam query guided view aware adaptive modulation for aerial ground person re identification": [
+   1,
+   "Aerial-ground person re-ID; narrow."
+  ],
+  "register any point scaling 3d point cloud registration by flow matching": [
+   5,
+   "Point cloud registration scaling via flow matching."
+  ],
+  "omnidance multimodal driven dance video generation with large scale internet data": [
+   3,
+   "Dance video generation; application."
+  ],
+  "provable and robust wavefront sensing via self reference interferometry": [
+   1,
+   "Wavefront sensing optics; off-topic."
+  ],
+  "lost in the tail addressing geographic imbalance in urban visual place recognition": [
+   3,
+   "Visual place recognition imbalance; narrow."
+  ],
+  "make geometry matter for spatial reasoning": [
+   6,
+   "Geometry for spatial reasoning in VLMs; relevant."
+  ],
+  "omnicamera a unified framework for multi task video generation with arbitrary camera control": [
+   5,
+   "Camera-controlled video generation; moderate."
+  ],
+  "multi anchor distillation with text guided analytic classifier for continual learning": [
+   3,
+   "Continual learning classifier; incremental."
+  ],
+  "loma local feature matching revisited": [
+   6,
+   "Local feature matching revisited; useful 3D vision."
+  ],
+  "fourier compressor frequency domain visual token compression for vision language models": [
+   6,
+   "Visual token compression for VLM efficiency."
+  ],
+  "seeing through the weights privacy leakage in scene coordinate regression": [
+   3,
+   "Privacy leakage in scene coordinate regression; niche."
+  ],
+  "generating multi view adversarial examples for visual geometry grounded transformer": [
+   3,
+   "Adversarial attacks on VGGT; niche."
+  ],
+  "poppy polarization based plug and play guidance for enhancing surface normal estimation": [
+   3,
+   "Polarization normal estimation; niche."
+  ],
+  "sparc single pass scaling for motion forecasting with conformal bayesian last layers": [
+   4,
+   "Motion forecasting uncertainty; driving niche."
+  ],
+  "rayder scalable self supervised novel view synthesis from real world video": [
+   6,
+   "Scalable self-supervised novel view synthesis from video."
+  ],
+  "gaussiangpt towards autoregressive 3d gaussian scene generation": [
+   6,
+   "Autoregressive 3D Gaussian scene generation; relevant to 3D vision, but no abstract available."
+  ],
+  "tetrasdf analytic isosurface extraction with multi resolution tetrahedral grid": [
+   4,
+   "Isosurface extraction with tetrahedral grids; niche 3D geometry, incremental-looking."
+  ],
+  "uniddt unifying multimodal understanding and generation with decoupled diffusion transformer": [
+   5,
+   "Unified multimodal understanding and generation with diffusion transformer; relevant but crowded area."
+  ]
+ },
+ "awards": {
+  "checked": "2026-12-09T11:43:54+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "Heat Kernel Textures -- the Geodesic Gaussians That Do Not Splat",
+    "award": "Best Paper",
+    "winner": true,
+    "evidence_urls": [
+     "https://eccv.ecva.net/virtual/2026/awards_detail",
+     "https://eccv.eventhosts.cc/virtual/2026/awards_detail"
+    ]
+   },
+   {
+    "title": "LSRM: High-Fidelity Object-Centric Reconstruction via Scaled Context Windows",
+    "award": "Best Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://eccv.ecva.net/virtual/2026/awards_detail",
+     "https://eccv.eventhosts.cc/virtual/2026/awards_detail"
+    ]
+   },
+   {
+    "title": "Poppy: Polarization-Based Plug-and-Play Guidance for Enhancing Surface Normal Estimation",
+    "award": "Best Paper Honorable Mention",
+    "winner": false,
+    "evidence_urls": [
+     "https://eccv.ecva.net/virtual/2026/awards_detail",
+     "https://eccv.eventhosts.cc/virtual/2026/awards_detail"
+    ]
+   },
+   {
+    "title": "Provable and Robust Wavefront Sensing via Self-Reference Interferometry",
+    "award": "Best Paper Award Nominee",
+    "winner": false,
+    "evidence_urls": [
+     "https://engr.ucr.edu/news/2026/09/21/bcoe-computer-vision-research-earns-recognition-eccv-2026"
+    ]
+   },
+   {
+    "title": "LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction",
+    "award": "Best Paper Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://github.com/Robbyant/lingbot-map"
+    ]
+   },
+   {
+    "title": "Register Any Point: Scaling 3D Point Cloud Registration by Flow Matching",
+    "award": "Best Paper Award Candidate",
+    "winner": false,
+    "evidence_urls": [
+     "https://taosun.io/publication/rap2026/"
+    ]
+   }
+  ]
+ },
+ "drops": [
+  {
+   "column": "eccv-2026",
+   "title": "Heat Kernel Textures -- the Geodesic Gaussians That Do Not Splat",
+   "award": "Best Paper",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "eccv-2026",
+   "title": "Poppy: Polarization-Based Plug-and-Play Guidance for Enhancing Surface Normal Estimation",
+   "award": "Best Paper Honorable Mention",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "eccv-2026",
+   "title": "Steerable Vision Transformers",
+   "award": null,
+   "why": "no abstract found, or the summary failed"
+  }
+ ]
+}
