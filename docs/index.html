@@ -211,7 +211,7 @@
      page chrome (masthead, views, day, filters) sits under the card: the bar's menu slides the card down to reveal it,
      leaving the bar at the bottom as the way back. Swipe sideways for the next card; tap the controls at its foot to tag. */
   html:has(> body.cards-mode:not(.sheet)), body.cards-mode:not(.sheet) { overflow: hidden; overscroll-behavior: none; }
-  .cards-mode:not(.sheet) > :is(.nav, footer), .cards-mode:not(.sheet) :is(.page-head, .tools) { display: none; }
+  .cards-mode:not(.sheet) > :is(.nav, footer), .cards-mode:not(.sheet) :is(.page-head, .survey, .tools) { display: none; }
   .cards-mode { min-height: 100dvh; }
   .cards-mode main { padding: 0; }
   .cards-mode.sheet main { padding: 0 var(--side) calc(96px + env(safe-area-inset-bottom)); }
@@ -277,7 +277,7 @@
   @media (max-width: 760px) {
     .search { margin-left: 0; max-width: none; }
   }
-  @media (max-width: 1040px) {
+  @media (max-width: 1100px) {
     /* One row stops fitting here: the masthead, view and language on top, the day and actions under them. */
     .nav { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 6px 8px; padding-block: 10px 8px;
       grid-template-areas: "brand views . . lang" "day day . add settings"; }
@@ -288,7 +288,7 @@
     .settings { grid-area: settings; }
     .daynav { grid-area: day; justify-self: start; margin-left: -8px; }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     /* A phone: the masthead and actions, then the views, then the day. The language is in Settings. */
     .nav { grid-template-areas: "brand brand . add settings" "views views views views views" "day day day day day"; }
     .nav:has(#daynav[hidden]) { grid-template-areas: "brand brand . add settings" "views views views views views"; }
@@ -296,7 +296,7 @@
     #langs { display: none; }
   }
   @media (max-width: 460px) {
-    /* Three view pills and two actions share the second row. */
+    /* Four view pills share the second row. */
     .views button { padding: 7px 7px; letter-spacing: .02em; }
     :is(.settings, .add) { padding: 9px 9px; letter-spacing: .02em; }
     .nav { column-gap: 5px; }
@@ -312,13 +312,44 @@
     .chips { gap: 8px; }
     .chip { padding: 8px 11px; }
   }
+
+  /* Topics: the topics home, a topic's survey, topic chips and related papers. */
+  .tsort { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tcard { display: flex; flex-direction: column; min-width: 0; padding-top: 14px; border-top: 2px solid var(--ink); text-align: left; }
+  .tcard h3 { margin: 10px 0 0; font: 800 24px/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+  .tcard h3:lang(zh) { letter-spacing: 0; }
+  .tcard .alt { margin-top: 4px; color: var(--mute); font-size: 13px; }
+  .tcard p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+  .tcard:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .survey .sec { padding-top: 40px; }
+  .svy-body p { margin: 0 0 14px; max-width: 70ch; color: var(--ink-2); font-size: 16px; line-height: 1.65; }
+  .svy-body p:lang(zh) { line-height: 1.8; }
+  .svy-body.clamp { max-height: 9.5em; overflow: hidden; mask-image: linear-gradient(#000 60%, transparent); }
+  .svy .more { margin-top: 6px; color: var(--tag); padding: 6px 0; }
+  .cite { font: inherit; color: var(--tag); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .cite:hover { text-decoration-thickness: 2px; }
+  .svy-note { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+  .tchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tchips:empty { display: none; }
+  .tchip { font-size: 10px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); letter-spacing: .04em; }
+  .tchip:first-child { border-color: var(--tag); color: var(--tag); }
+  .tchip:hover { border-color: var(--ink-2); color: var(--ink); }
+  .tchip[aria-current="page"] { background: var(--tag); color: var(--ground); }
+  .related:empty { display: none; }
+  .related { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .related h3 { margin: 0 0 6px; color: var(--tag); font-size: 11px; }
+  .related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .related a:last-child { border-bottom: 0; }
+  .related a .rt { display: block; font: 600 15px/1.35 var(--display); letter-spacing: -.01em; }
+  .related a:hover .rt { text-decoration: underline; text-underline-offset: 3px; }
+  .related a .rw { display: block; margin-top: 3px; color: var(--mute); font-size: 10px; }
 </style>
 </head>
 <body>
 <nav class="nav">
   <a class="brand" id="brand" href="./" lang="en">The Embodied Times</a>
   <div class="seg views" id="views" role="group">
-    <button type="button" data-view="daily"></button><button type="button" data-view="library"></button><button type="button" data-view="columns"></button>
+    <button type="button" data-view="daily"></button><button type="button" data-view="library"></button><button type="button" data-view="columns"></button><button type="button" data-view="topics"></button>
   </div>
   <div class="daynav" id="daynav">
     <button class="mono" id="prev" type="button">← <span class="w"></span></button>
@@ -339,6 +370,7 @@
     <p class="sub" id="sub"></p>
     <p class="headline" id="headline" hidden></p>
   </header>
+  <div class="survey" id="survey" hidden></div>
   <div class="tools" id="tools" role="toolbar">
     <div class="chips" id="chips"></div>
     <input class="search" id="q" type="search">
@@ -381,7 +413,22 @@ const UI = {
         text: "To get the digest on this device, add this subscription to the PUSH_SUBSCRIPTIONS secret, or send it to the site owner." },
       error: { title: "Could not turn on notifications", text: "The browser reported:" },
     },
-    views: { daily: "Daily", library: "Library", columns: "Columns" }, viewsLabel: "View",
+    views: { daily: "Daily", library: "Library", columns: "Columns", topics: "Topics" }, viewsLabel: "View",
+    topics: {
+      title: "Topics",
+      sub: (n, p) => `${p} papers from the daily digest, the library and the columns, in ${n} research directions. Claude files each paper under one or two topics and writes a survey of each.`,
+      none: "No topics yet. They appear after the topics job runs.",
+      all: "All topics", papers: (n) => `${n} ${n === 1 ? "paper" : "papers"}`,
+      sort: { size: "Most papers", recent: "Recently updated" },
+      updated: (d) => `Updated ${d}`,
+      blocks: { problems: "Problems", methods: "Methods", progress: "Progress" },
+      surveyNote: (d) => `Survey written by Claude from the summaries of this topic's papers${d ? `, ${d}` : ""}. It can be wrong: check the papers.`,
+      more: "Read more", less: "Show less",
+      cited: "Cited in the survey", citedNote: "The papers the survey above draws on, in the order it cites them.",
+      rest: "More papers", restNote: "Newest first.",
+      related: "Related papers", topicsLabel: "Topics",
+      footer: "Topics, surveys and related papers are generated by Claude and by text similarity from the summaries. They can be wrong: check the papers.",
+    },
     columns: {
       title: "Columns",
       sub: "Award papers, orals and spotlights from the top robotics, ML and vision conferences, and new articles from the top journals. Every award paper is here; the rest are picked for your interests. Each one is summarized by Claude.",
@@ -472,7 +519,22 @@ const UI = {
         text: "要在这台设备上收到日报，请把下面这段订阅信息加入 PUSH_SUBSCRIPTIONS secret，或发给网站维护者。" },
       error: { title: "无法开启通知", text: "浏览器返回：" },
     },
-    views: { daily: "每日", library: "文库", columns: "专栏" }, viewsLabel: "视图",
+    views: { daily: "每日", library: "文库", columns: "专栏", topics: "方向" }, viewsLabel: "视图",
+    topics: {
+      title: "方向",
+      sub: (n, p) => `日报、文库与专栏中的 ${p} 篇论文，分为 ${n} 个研究方向。Claude 为每篇论文归入一到两个方向，并为每个方向写一篇综述。`,
+      none: "还没有方向。方向任务运行后会出现在这里。",
+      all: "全部方向", papers: (n) => `${n} 篇`,
+      sort: { size: "论文最多", recent: "最近更新" },
+      updated: (d) => `更新于 ${d}`,
+      blocks: { problems: "问题", methods: "方法", progress: "进展" },
+      surveyNote: (d) => `综述由 Claude 依据本方向论文的总结撰写${d ? `（${d}）` : ""}，可能有误，请以原文为准。`,
+      more: "展开全文", less: "收起",
+      cited: "综述引用", citedNote: "上面综述引用的论文，按引用顺序排列。",
+      rest: "其他论文", restNote: "按时间倒序。",
+      related: "相关论文", topicsLabel: "方向",
+      footer: "方向、综述与相关论文由 Claude 和文本相似度依据论文总结生成，可能有误，请以原文为准。",
+    },
     columns: {
       title: "专栏",
       sub: "机器人、机器学习与视觉顶会的获奖论文、Oral 与 Spotlight，以及顶刊新文章。获奖论文全部收录，其余按你的兴趣挑选，每篇都由 Claude 总结。",
@@ -553,6 +615,9 @@ const fmtDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString(ui
 
 let index = null, day = null, lib = null, view = "daily", byId = new Map();
 let cols = null, col = null;  // the columns index, and the open column's file (null on the columns home)
+let topics = null, topic = null;  // the topics index, and the open topic's file (null on the topics home)
+let tmap = null;  // data/topics/papers.json: {key: {t: title, h: deep-link query, w: where, tp: [topic ids], r: [related keys]}}
+let tsort = "size";
 const state = { filter: "all", tag: null, q: "" };  // tag: null or a key of TAG_FILTERS, combined with filter
 const KINDS = ["arxiv", "pdf", "doi", "url", "title"];
 const http = (u) => (/^https?:\/\//i.test(u ?? "") ? u : null);  // a link in the data that is not http(s) is dropped
@@ -686,6 +751,58 @@ const VIEWS = {
     links: (p) => [["Link", p.url], ["PDF", p.pdf], ["arXiv", p.arxiv_id && !p.url?.includes("arxiv.org") ? `https://arxiv.org/abs/${p.arxiv_id}` : null],
       ["Code", p.code], [ui.columns.award, p.evidence]],
   },
+  // A topic's papers come from every view; each record carries `src` (daily | library | columns) and its key as `id`.
+  topics: {
+    papers: () => topic?.papers ?? [],
+    head() {
+      const c = ui.topics;
+      $("foot").textContent = c.footer;
+      $("headline").hidden = true;
+      $("tools").hidden = !topic;
+      $("back").hidden = !topic;
+      if (!topic) {
+        document.title = `${c.title} · ${index?.title ?? "The Embodied Times"}`;
+        $("h1").textContent = c.title;
+        $("sub").textContent = topics.topics.length ? c.sub(topics.topics.length, topics.papers) : "";
+        $("list").innerHTML = topics.topics.length ? topicsHome() : `<p class="empty">${esc(c.none)}</p>`;
+        return false;
+      }
+      document.title = `${t(topic, "name")} · ${index?.title ?? "The Embodied Times"}`;
+      $("h1").textContent = t(topic, "name");
+      $("back").innerHTML = `<button type="button" data-topic="">← ${esc(c.all)}</button><span>${esc(c.papers(topic.papers.length))}</span>`;
+      $("sub").textContent = t(topic, "description");
+      $("survey").innerHTML = surveyHTML();
+      $("survey").hidden = !topic.survey;
+      return true;
+    },
+    filters: () => [
+      { key: "all", label: () => ui.all, test: () => true },
+      ...["daily", "library", "columns"].filter((src) => topic.papers.some((p) => p.src === src))
+        .map((src) => ({ key: src, label: () => ui.views[src], test: (p) => p.src === src })),
+    ],
+    // The papers the survey cites, in citation order, then the rest, newest first.
+    sections: () => {
+      const cited = citedKeys().map((k) => byId.get(k)).filter(Boolean);
+      const rest = topic.papers.filter((p) => !cited.includes(p));
+      const c = ui.topics;
+      return cited.length ? [{ name: c.cited, description: c.citedNote, papers: cited }, { name: c.rest, description: c.restNote, papers: rest }]
+        : [{ name: c.rest, description: c.restNote, papers: rest }];
+    },
+    tile: (p) => [p.src === "columns" ? p.short : p.src === "daily" ? p.category || "arXiv" : VIEWS.library.tile({ ...p, source: { kind: "url" } })[0],
+      p.arxiv_id ?? p.date ?? ""],
+    meta(p) {
+      if (p.src === "daily") {
+        const bits = [p.category, p.arxiv_id, fmtDate(p.date, { month: "short", day: "numeric" })].filter(Boolean).join(" · ");
+        return `<div class="meta mono" lang="en">${esc(bits)}${p.score ? `<span class="score"> · ${p.score}/10</span>` : ""}</div>`;
+      }
+      if (p.src === "library") return VIEWS.library.meta({ ...p, source: { kind: "url" } });
+      const tier = p.tier === "article" ? p.date : p.tier_name ?? ui.columns.tiers[p.tier];
+      const bits = [p.venue, tier, p.arxiv_id].filter(Boolean).join(" · ");
+      return `<div class="meta mono" lang="en">${esc(bits)}</div>${p.award ? `<div class="award mono" lang="en">${esc(p.award)}</div>` : ""}`;
+    },
+    links: (p) => [[p.src === "daily" ? "Abs" : "Link", p.url], ["PDF", p.pdf], ["Code", p.code], ["Project", p.project],
+      [ui.columns.award, p.evidence]],
+  },
 };
 const V = () => VIEWS[view];
 const TIERS = ["best", "finalist", "oral", "spotlight", "article"];
@@ -722,10 +839,77 @@ function columnsHome() {
     .map(([name, cards]) => `<section class="sec" aria-label="${esc(name)}"><header class="sec-head"><h2>${esc(name)}</h2></header>
       <div class="cards">${cards.join("")}</div></section>`).join("");
 }
+
+// The topics home: one card per topic, by size or by when it last gained a paper.
+function topicsHome() {
+  const c = ui.topics;
+  const list = [...topics.topics].sort(tsort === "recent"
+    ? (a, b) => b.updated.localeCompare(a.updated) || b.count - a.count : (a, b) => b.count - a.count);
+  const other = lang === "zh" ? "name" : "name_zh";
+  return `<div class="tsort">${Object.entries(c.sort).map(([k, label]) =>
+      `<button class="chip mono" type="button" data-tsort="${k}" aria-pressed="${tsort === k}">${esc(label)}</button>`).join("")}</div>
+    <div class="cards">${list.map((x) => `<button class="tcard" type="button" data-topic="${esc(x.id)}">
+      <span class="meta mono">${esc(c.papers(x.count))} · ${esc(c.updated(fmtDate(x.updated, { month: "short", day: "numeric" })))}</span>
+      <h3>${esc(t(x, "name"))}</h3><span class="alt" lang="${lang === "zh" ? "en" : "zh-CN"}">${esc(x[other])}</span>
+      <p>${esc(t(x, "description"))}</p></button>`).join("")}</div>`;
+}
+
+// Survey text cites papers as Markdown links to their keys: [StateWAM](arxiv:2612.11841).
+const CITE = /\[([^\[\]]+)\]\(([^()\s]+)\)/g;
+const citedKeys = () => [...new Set(Object.keys(ui.topics.blocks).flatMap((k) => [...t(topic.survey, k).matchAll(CITE)].map((m) => m[2])))];
+
+function citeHTML(text) {
+  return esc(text).replace(CITE, (all, name, key) => byId.has(key) ? `<button class="cite" type="button" data-open="${key}">${name}</button>`
+    : tmap?.[key] ? `<a class="cite" href="?${esc(tmap[key].h)}" data-go="${esc(tmap[key].h)}">${name}</a>` : name);
+}
+
+function surveyHTML() {
+  if (!topic.survey) return "";
+  const c = ui.topics, clamp = layout() === "cards";
+  return Object.entries(c.blocks).map(([k, label], i) => `<section class="sec svy" aria-label="${esc(label)}">
+      <header class="sec-head"><h2>${esc(label)}</h2>${i === 0 && topic.survey_updated ? `<p class="svy-note">${esc(c.surveyNote(fmtDate(topic.survey_updated, { year: "numeric", month: "short", day: "numeric" })))}</p>` : ""}</header>
+      <div><div class="svy-body${clamp ? " clamp" : ""}">${t(topic.survey, k).split(/\n\s*\n/).map((para) => `<p>${citeHTML(para.trim())}</p>`).join("")}</div>
+      ${clamp ? `<button class="more mono" type="button" data-more>${esc(c.more)}</button>` : ""}</div>
+    </section>`).join("");
+}
+
+// Topic chips and related papers render from the paper's key once data/topics/papers.json is in, like the tag UI.
+const TOPICUI = {
+  chips(key) {
+    return (tmap?.[key]?.tp ?? []).map((id) => topics?.topics.find((x) => x.id === id)).filter(Boolean)
+      .map((x) => `<button class="tchip mono" type="button" data-topic="${esc(x.id)}"${view === "topics" && topic?.id === x.id ? ' aria-current="page"' : ""}>${esc(t(x, "name"))}</button>`).join("");
+  },
+  rel(key) {
+    const r = (tmap?.[key]?.r ?? []).filter((k) => tmap[k]);
+    return r.length ? `<h3 class="mono">${esc(ui.topics.related)}</h3>` + r.map((k) => {
+      const m = tmap[k];
+      return `<a href="?${esc(m.h)}" data-go="${esc(m.h)}"><span class="rt" lang="en">${esc(m.t)}</span><span class="rw mono">${esc(where(m))}</span></a>`;
+    }).join("") : "";
+  },
+};
+const topicUI = (kind, key, cls) => `<div class="${cls}" data-topicui="${kind}" data-key="${esc(key)}"${kind === "chips" ? ` aria-label="${esc(ui.topics.topicsLabel)}"` : ""}>${TOPICUI[kind](key)}</div>`;
+
+function where(m) {
+  const q = new URLSearchParams(m.h);
+  if (q.get("date")) return `${ui.views.daily} · ${fmtDate(q.get("date"), { year: "numeric", month: "short", day: "numeric" })}`;
+  return q.get("view") === "columns" ? `${ui.views.columns} · ${m.w ?? q.get("col")}` : ui.views.library;
+}
+
+function paintTopicUI() {
+  for (const el of document.querySelectorAll("[data-topicui]")) el.innerHTML = TOPICUI[el.dataset.topicui](el.dataset.key);
+}
+
+// A related or cited paper in another place: go there and open it.
+async function go(h) {
+  if ($("dlg").open) $("dlg").close();
+  await route(new URLSearchParams(h));
+}
+
 const repo = () => (/^[\w.-]+\/[\w.-]+$/.test(index?.repo ?? "") ? index.repo : null);
 
 // The key a paper's tags are stored under, the same in every view: its arXiv id when it has one.
 function paperKey(p) {
+  if (view === "topics") return p.id;
   const arxiv = view === "daily" ? p.id : p.arxiv_id;
   return arxiv ? `arxiv:${arxiv}` : `${view === "columns" ? col.id : view}:${p.id}`;
 }
@@ -908,6 +1092,20 @@ async function init() {
     const b = e.target.closest("[data-view]");
     if (b && b.dataset.view !== view) setView(b.dataset.view);
   };
+  // Topic chips, related papers and survey citations, wherever they are.
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-go]"), tp = e.target.closest("[data-topic]"), more = e.target.closest("[data-more]");
+    if (g) { e.preventDefault(); go(g.dataset.go); }
+    else if (tp) {
+      e.stopPropagation();
+      if ($("dlg").open) $("dlg").close();
+      setView("topics", tp.dataset.topic);
+    } else if (more) {
+      const body = more.previousElementSibling;
+      more.textContent = body.classList.toggle("clamp") ? ui.topics.more : ui.topics.less;
+    } else if (e.target.closest("#survey [data-open]")) openPaper(e.target.closest("[data-open]").dataset.open);
+    else if (e.target.closest("[data-tsort]")) { tsort = e.target.closest("[data-tsort]").dataset.tsort; paint(); }
+  }, true);
   $("add").onclick = showAdd;
   $("dlg").onclick = (e) => {
     if (onTagClick(e)) return;
@@ -963,15 +1161,36 @@ async function init() {
     if (Date.now() - sync.read > 30000) refreshTags();
   });
   refreshTags();
-  const params = new URLSearchParams(location.search);
+  loadTopics();
+  await route(new URLSearchParams(location.search));
+}
+
+// Every paper's topics and related papers, in the background; the chips and lists fill in when it arrives.
+async function loadTopics() {
+  try {
+    [topics, tmap] = await Promise.all([topics ?? getJSON("data/topics/index.json"), getJSON("data/topics/papers.json")]);
+  } catch {
+    topics ??= { topics: [], aliases: {} };
+    tmap = {};
+  }
+  paintTopicUI();
+  if (view === "topics") paint();  // the survey's links to papers in other places
+}
+
+// Opens what a query names: ?date=, ?view=library|columns|topics, &col= or &topic=, &open=.
+async function route(params) {
   const want = params.get("date");
-  if (index?.days?.length) day = await getJSON(`data/${index.days.some((d) => d.date === want) ? want : index.days[0].date}.json`);
-  await setView(Object.hasOwn(VIEWS, params.get("view")) ? params.get("view") : "daily", params.get("col"));
+  if (index?.days?.length && (!day || (want && want !== day.date)))
+    day = await getJSON(`data/${index.days.some((d) => d.date === want) ? want : index.days[0].date}.json`);
+  const v = Object.hasOwn(VIEWS, params.get("view")) ? params.get("view") : "daily";
+  await setView(v, v === "topics" ? params.get("topic") : params.get("col"));
   if (params.get("open")) openPaper(params.get("open"));
 }
 
-async function setView(v, colId) {
-  const moved = view !== v || col?.id !== (colId || undefined);
+// `sub` is the column (columns) or topic (topics) to open; none opens that view's home.
+async function setView(v, sub) {
+  const colId = v === "columns" ? sub : null;
+  const moved = view !== v || (v === "columns" ? col?.id : v === "topics" ? topic?.id : undefined) !== (sub || undefined);
   view = v;
   state.filter = "all";
   state.tag = null;
@@ -985,6 +1204,13 @@ async function setView(v, colId) {
     }
     const meta = cols.columns.find((x) => x.id === colId);
     try { col = meta ? { ...meta, ...(await getJSON(`data/columns/${meta.id}.json`)) } : null; } catch { col = null; }
+  }
+  if (v === "topics") {
+    if (!topics) {
+      try { topics = await getJSON("data/topics/index.json"); } catch { topics = { topics: [], aliases: {} }; }
+    }
+    const id = topics.aliases?.[sub] ?? sub;  // a merged topic's old id still opens
+    try { topic = topics.topics.some((x) => x.id === id) ? await getJSON(`data/topics/${id}.json`) : null; } catch { topic = null; }
   }
   setURL();
   paint();
@@ -1005,7 +1231,8 @@ function step(dir) {
 }
 
 function setURL(open) {
-  const q = new URLSearchParams(view === "columns" && col ? { view, col: col.id } : view !== "daily" ? { view } : day ? { date: day.date } : {});
+  const q = new URLSearchParams(view === "columns" && col ? { view, col: col.id } : view === "topics" && topic ? { view, topic: topic.id }
+    : view !== "daily" ? { view } : day ? { date: day.date } : {});
   q.set("lang", lang);
   if (open) q.set("open", open);
   history.replaceState(null, "", "?" + q);
@@ -1026,6 +1253,7 @@ function paint() {
     b.setAttribute("aria-pressed", b.dataset.view === view);
   }
   $("views").setAttribute("aria-label", ui.viewsLabel);
+  $("survey").hidden = true;
   $("add").innerHTML = `+ <span class="w1">${esc(ui.addButton[0])}</span><span class="w">${esc(ui.addButton[1])}</span>`;
   $("add").setAttribute("aria-label", ui.addLabel);
   $("add").hidden = !repo();
@@ -1122,6 +1350,7 @@ function card(p) {
     <h3 lang="en"><a href="${esc(http(p.url) ?? "#")}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
     <p class="tldr">${esc(t(p.summary, "tldr") || p.score_reason)}</p>
     <p class="auth" lang="en">${esc(authors)}</p>${myNote(p)}
+    ${topicUI("chips", paperKey(p), "tchips")}
     <div class="plinks"><button class="open" type="button" data-open="${esc(p.id)}">${esc(ui.open)}</button>${links(p)}</div>
     ${tagUI("ctl", paperKey(p), "tagctl")}
   </article>`;
@@ -1139,10 +1368,12 @@ function openPaper(id) {
     <h2 lang="en"><a href="${esc(http(p.url) ?? "#")}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
     <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
     ${tagUI("ctl", paperKey(p), "tagctl")}
+    ${topicUI("chips", paperKey(p), "tchips")}
     ${s?.tags?.length ? `<div class="tags" lang="en">${s.tags.map((tag) => `<span class="tag mono">${esc(tag)}</span>`).join("")}</div>` : ""}
     ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     <details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>
-    ${myNote(p)}<div class="plinks">${links(p)}</div>`;
+    ${myNote(p)}<div class="plinks">${links(p)}</div>
+    ${topicUI("rel", paperKey(p), "related")}`;
   modal(ui.dialog);
   $("dlg-body").scrollTop = 0;
   setURL(id);
@@ -1153,7 +1384,7 @@ function openPaper(id) {
 const PHONE = matchMedia("(max-width: 700px), (pointer: coarse)");
 const layout = () => (PHONE.matches && store.get("layout") !== "grid" ? "cards" : "grid");
 const deck = { list: [], at: 0 };
-const deckPlace = () => `${view}:${view === "daily" ? day?.date : view === "columns" ? col?.id : ""}`;
+const deckPlace = () => `${view}:${view === "daily" ? day?.date : view === "columns" ? col?.id : view === "topics" ? topic?.id : ""}`;
 
 function renderDeck(sections) {
   deck.list = sections.flatMap((s) => s.papers.map((p) => ({ p, sec: s.name })));
@@ -1191,9 +1422,11 @@ function paintCard(from) {
       <h3 lang="en">${esc(p.title)}</h3>
       <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
       <p class="tldr">${esc(t(s, "tldr") || p.score_reason)}</p>${myNote(p)}
+      ${topicUI("chips", paperKey(p), "tchips")}
       ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       ${s?.tags?.length ? `<div class="tags" lang="en">${s.tags.map((tag) => `<span class="tag mono">${esc(tag)}</span>`).join("")}</div>` : ""}
       <div class="plinks">${links(p)}</div>
+      ${topicUI("rel", paperKey(p), "related")}
       ${p.abstract ? `<details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>` : ""}
       <p class="hint mono">${esc(ui.deck.hint)}</p></div>
     ${tagUI("ctl", paperKey(p), "tagctl cfoot")}`;
