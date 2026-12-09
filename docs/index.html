@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Embodied Times</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fafafa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Embodied Times">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -50,6 +58,11 @@
   .lang button { padding: 7px 10px; border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
   .lang button:hover { color: var(--ink); }
   .lang button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .notify { flex: none; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; padding: 9px 12px;
+    font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .notify:hover { color: var(--ink); border-color: var(--ink-2); }
+  .notify[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .notify:disabled { opacity: .5; cursor: progress; }
 
   main { padding: 0 var(--side) 96px; }
   .page-head { padding-top: 64px; }
@@ -113,8 +126,8 @@
   .dlg { max-height: calc(100dvh - 50px); overflow-y: auto; padding: 26px 32px 30px; }
   .dlg-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
   .dlg-top .meta { margin-top: 0; }
-  .close { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--ink-2); }
-  .close:hover { color: var(--ink); border-color: var(--ink-2); }
+  :is(.close, .copy) { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--ink-2); }
+  :is(.close, .copy):hover { color: var(--ink); border-color: var(--ink-2); }
   .dlg h2 { margin: 16px 0 0; font: 800 28px/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
   .dlg .authors { margin: 10px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -130,6 +143,10 @@
   .dlg details[open] summary::before { content: "− "; }
   .dlg details p { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
   .dlg .plinks { margin-top: 18px; }
+  .dlg .note { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .dlg textarea { display: block; width: 100%; height: 9.5em; margin-top: 18px; padding: 12px; resize: vertical; word-break: break-all;
+    font: 400 12px/1.5 var(--mono); color: var(--ink-2); background: var(--ground-2); border: 1px solid var(--line); border-radius: 4px; }
+  .dlg .copy { margin-top: 12px; }
   @media (max-width: 560px) {
     .dlg { padding: 22px 20px 24px; }
     .dlg h2 { font-size: 24px; }
@@ -139,12 +156,19 @@
   footer { padding: 28px var(--side) 44px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; line-height: 1.5; }
 
   /* Chinese text: looser lines and no tracking. Always-English parts (titles, authors, codes) carry lang="en". */
-  :is(.sub, .sec-head p, .tldr, .blocks dd, .empty, footer):lang(zh) { line-height: 1.7; letter-spacing: 0; }
+  :is(.sub, .sec-head p, .tldr, .blocks dd, .empty, footer, .dlg .note):lang(zh) { line-height: 1.7; letter-spacing: 0; }
   :is(.headline, .sec-head h2):lang(zh) { letter-spacing: 0; }
   .page-head h1:lang(zh) { letter-spacing: -.02em; text-autospace: no-autospace; }
-  :is(.mono, .plinks .open, .daynav select):lang(zh) { letter-spacing: .02em; }
+  :is(.mono, .plinks .open, .daynav select, .notify):lang(zh) { letter-spacing: .02em; }
   @media (max-width: 760px) {
     .search { margin-left: 0; max-width: none; }
+  }
+  @media (max-width: 700px) {
+    /* One row stops fitting here: the masthead and language on top, the day and notifications under them. */
+    .nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding-block: 10px 8px; }
+    .lang { grid-area: 1 / 2; }
+    .daynav { grid-area: 2 / 1; justify-self: start; margin-left: -8px; }
+    .notify { grid-area: 2 / 2; }
   }
   @media (max-width: 520px) {
     .daynav .w { display: none; }
@@ -161,6 +185,7 @@
     <select id="day"></select>
     <button class="mono" id="next" type="button"><span class="w"></span> →</button>
   </div>
+  <button class="notify" id="notify" type="button" hidden></button>
   <div class="lang" id="langs" role="group" aria-label="Language">
     <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
   </div>
@@ -201,6 +226,17 @@ const UI = {
     all: "All", topPicks: "Top picks", topPick: "Top pick", open: "Summary", close: "Close", dialog: "Paper summary",
     blocks: { problem: "Problem", method: "Method", results: "Results", why_it_matters: "Why it matters" }, abstract: "Abstract",
     footer: "Papers from the arXiv RSS feed, rated and summarized by Claude. Summaries are generated from abstracts and can be wrong: check the paper.",
+    notify: "Notify", notifyOn: "Notify on", notifications: "Notifications",
+    step: (n) => `Step ${n}`, copy: "Copy", copied: "Copied",
+    push: {
+      ios: { title: "Add to Home Screen first",
+        steps: ["In Safari, tap Share.", "Choose Add to Home Screen.", "Open The Embodied Times from the new icon on your Home Screen, then tap Notify."] },
+      denied: { title: "Notifications are blocked",
+        text: "This browser blocks notifications from this site. Allow them in the site settings (on iPhone: Settings → Notifications → Embodied Times), then come back." },
+      on: { title: "Notifications are on",
+        text: "To get the digest on this device, add this subscription to the PUSH_SUBSCRIPTIONS secret, or send it to the site owner." },
+      error: { title: "Could not turn on notifications", text: "The browser reported:" },
+    },
   },
   zh: {
     html: "zh-CN", locale: "zh-CN",
@@ -212,6 +248,17 @@ const UI = {
     all: "全部", topPicks: "精选", topPick: "精选", open: "总结", close: "关闭", dialog: "论文总结",
     blocks: { problem: "问题", method: "方法", results: "结果", why_it_matters: "意义" }, abstract: "摘要",
     footer: "论文来自 arXiv RSS，由 Claude 评分并总结。总结仅依据摘要生成，可能有误，请以原文为准。",
+    notify: "通知", notifyOn: "通知已开", notifications: "通知",
+    step: (n) => `第 ${n} 步`, copy: "复制", copied: "已复制",
+    push: {
+      ios: { title: "请先添加到主屏幕",
+        steps: ["在 Safari 中点「分享」。", "选择「添加到主屏幕」。", "从主屏幕上的新图标打开 The Embodied Times，再点「通知」。"] },
+      denied: { title: "通知已被关闭",
+        text: "浏览器禁止了本站的通知。请在网站设置中允许通知（iPhone：设置 → 通知 → Embodied Times），然后回到这里。" },
+      on: { title: "通知已开启",
+        text: "要在这台设备上收到日报，请把下面这段订阅信息加入 PUSH_SUBSCRIPTIONS secret，或发给网站维护者。" },
+      error: { title: "无法开启通知", text: "浏览器返回：" },
+    },
   },
 };
 
@@ -237,7 +284,12 @@ async function init() {
     const b = e.target.closest("[data-lang]");
     if (b) setLang(b.dataset.lang);
   };
+  $("dlg").onclick = (e) => { if (e.target === $("dlg") || e.target.closest("[data-close]")) $("dlg").close(); };
+  $("dlg").onclose = () => setURL();
+  $("notify").onclick = onNotify;
   try { index = await getJSON("data/index.json"); } catch { index = null; }
+  refreshPush();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshPush(); });
   if (!index?.days?.length) {
     $("daynav").hidden = $("tools").hidden = true;
     setURL();
@@ -261,8 +313,6 @@ async function init() {
     const b = e.target.closest("[data-open]");
     if (b) openPaper(b.dataset.open);
   };
-  $("dlg").onclick = (e) => { if (e.target === $("dlg") || e.target.closest("[data-close]")) $("dlg").close(); };
-  $("dlg").onclose = () => setURL();
   // A figure that fails to load falls back to the typographic tile.
   document.addEventListener("error", (e) => {
     const card = e.target.tagName === "IMG" && e.target.closest(".card");
@@ -309,6 +359,7 @@ async function loadDay(date) {
 function paint() {
   document.documentElement.lang = ui.html;
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.dataset.lang === lang);
+  paintPush();
   $("prev").querySelector(".w").textContent = ui.prev;
   $("next").querySelector(".w").textContent = ui.next;
   $("prev").setAttribute("aria-label", ui.prevLabel);
@@ -317,7 +368,6 @@ function paint() {
   $("tools").setAttribute("aria-label", ui.filters);
   $("q").placeholder = ui.search;
   $("q").setAttribute("aria-label", ui.searchLabel);
-  $("dlg").setAttribute("aria-label", ui.dialog);
   $("foot").textContent = ui.footer;
   if (!day) {
     $("h1").textContent = ui.none;
@@ -393,9 +443,83 @@ function openPaper(id) {
     ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     <details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>
     <div class="plinks">${links(p)}</div>`;
+  $("dlg").setAttribute("aria-label", ui.dialog);
   $("dlg").showModal();
   $("dlg-body").scrollTop = 0;
   setURL(id);
+}
+
+// Notifications. `push` is the one state the NOTIFY button shows and acts on:
+// hidden (no push here) | ios (Safari tab: must be on the Home Screen first) | denied | off | on.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const worker = navigator.serviceWorker?.register("sw.js").then(() => navigator.serviceWorker.ready).catch(() => null);
+let push = "hidden";
+
+async function pushState() {
+  if (!index?.vapid_public_key) return "hidden";
+  if (ios && !navigator.standalone) return "ios";
+  const reg = await worker;
+  if (!reg?.pushManager || !("Notification" in window)) return "hidden";
+  if (Notification.permission === "denied") return "denied";
+  return (await reg.pushManager.getSubscription()) ? "on" : "off";
+}
+
+async function refreshPush() {
+  push = await pushState();
+  paintPush();
+}
+
+function paintPush() {
+  $("notify").hidden = push === "hidden";
+  $("notify").textContent = push === "on" ? ui.notifyOn : ui.notify;
+  $("notify").setAttribute("aria-pressed", push === "on");
+}
+
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+async function onNotify() {
+  if (push !== "off") return showPush(push, push === "on" ? await (await worker).pushManager.getSubscription() : null);
+  $("notify").disabled = true;  // subscribing can take a few seconds
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") return refreshPush().then(() => push === "denied" && showPush("denied"));
+    const sub = await (await worker).pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64url(index.vapid_public_key) });
+    await refreshPush();
+    showPush("on", sub);
+  } catch (err) {
+    showPush("error", err);
+  } finally {
+    $("notify").disabled = false;
+  }
+}
+
+function showPush(kind, detail) {
+  const m = ui.push[kind];
+  const body = kind === "ios"
+    ? `<dl class="blocks">${m.steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${esc(s)}</dd></div>`).join("")}</dl>`
+    : kind === "on"
+    ? `<p class="note">${esc(m.text)}</p><textarea id="sub-json" readonly lang="en" spellcheck="false">${esc(JSON.stringify(detail))}</textarea>
+       <button class="copy mono" id="copy" type="button">${esc(ui.copy)}</button>`
+    : kind === "error"
+    ? `<p class="note">${esc(m.text)}</p><textarea readonly lang="en">${esc(String(detail))}</textarea>`
+    : `<p class="note">${esc(m.text)}</p>`;
+  $("dlg-body").innerHTML = `
+    <div class="dlg-top"><div class="meta mono">${esc(ui.notifications)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
+    <h2>${esc(m.title)}</h2>${body}`;
+  if (kind === "on") $("copy").onclick = copySubscription;
+  $("dlg").setAttribute("aria-label", m.title);
+  $("dlg").showModal();
+}
+
+async function copySubscription() {
+  try {
+    await navigator.clipboard.writeText($("sub-json").value);
+  } catch {
+    $("sub-json").select();
+    document.execCommand("copy");
+  }
+  $("copy").textContent = ui.copied;
+  setTimeout(() => { if ($("copy")) $("copy").textContent = ui.copy; }, 1500);
 }
 
 init();
