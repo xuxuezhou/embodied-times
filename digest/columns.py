@@ -566,6 +566,10 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
             log.info("arXiv search skipped for %r: %s", rec["title"][:80], e)
             checked = False
     abstract = rec["abstract"] or (hit or {}).get("abstract", "")
+    found = None
+    if len(abstract) < 200 and tier in ("best", "finalist"):  # every award paper is kept: look for it on the web
+        found = describe(rec, col, cfg)
+        abstract = (found or {}).get("abstract", "")
     if len(abstract) < 200:
         return None
     venue = col["title"] if col["kind"] == "conference" else col["venue"]
@@ -581,7 +585,7 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         "year": rec.get("year") or col.get("year"),
         "url": rec["url"] or (hit and f"https://arxiv.org/abs/{hit['id']}"),
         "pdf": rec["pdf"] or (hit and f"https://arxiv.org/pdf/{hit['id']}"),
-        "code": rec.get("code"),
+        "code": rec.get("code") or (found or {}).get("code"),
         "project": None,
         "arxiv_id": hit["id"] if hit else None,
         "doi": rec.get("doi"),
@@ -597,6 +601,9 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         "summary": None,
     }
     entry["id"] = entry_id({**rec, "arxiv_id": entry["arxiv_id"]})
+    if found:
+        entry["summary"] = found["summary"]
+        return entry
     paper = {"id": entry["id"], "title": entry["title"], "authors": entry["authors"], "abstract": abstract,
              "categories": entry["categories"] or [venue]}
     llm.summarize_papers([paper], cfg)
@@ -604,6 +611,27 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         return None
     entry["summary"] = paper["summary"]
     return entry
+
+
+def describe(rec: dict, col: dict, cfg: dict) -> dict | None:
+    """An award paper's abstract and summary from the web, through the library's Claude call (web search and fetch
+    only), for a real record with no abstract anywhere we can read (IEEE proceedings). Kept only when Claude found
+    the same paper and its abstract."""
+    material = (f'<submission kind="title">\n{library._fence(rec["title"])}\n</submission>\n\n<material>\n## Record\n'
+                + library._fence(library._record({"Title": rec["title"], "Authors": rec["authors"], "Published in": col["title"],
+                                                  "Link": rec["url"]}))
+                + "\n\nNo abstract could be fetched. Find this exact paper and its abstract with WebSearch and WebFetch."
+                  "\n</material>")
+    out = llm.describe_paper(material, cfg)
+    if not out or not library.same_title(out.get("title") or "", rec["title"]):
+        log.warning("%s: the web search did not find %r", col["id"], rec["title"][:80])
+        return None
+    summary = {k: library._text(out.get(k), 2000) for k in library.TEXT_FIELDS}
+    if not all(summary.values()):
+        return None
+    summary["tags"] = [t for t in (library._text(x, 40).lower() for x in (out.get("tags") or [])[:6]) if t]
+    return {"abstract": library._text(out.get("abstract"), 5000), "code": library._link(out.get("code")),
+            "summary": {k: summary[k] for k in llm.SUMMARY_SCHEMA["required"]}}
 
 
 def fill_arxiv(col: dict) -> None:
