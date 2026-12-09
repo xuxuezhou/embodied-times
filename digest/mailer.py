@@ -22,7 +22,7 @@ def _e(s: str) -> str:
 
 def _paper(p: dict, show_figure: bool) -> str:
     s = p.get("summary") or {}
-    score = f" · ★ {p['score']}/10" if p["score"] >= 8 else f'<span style="color:{MUTE}"> · {p["score"]}/10</span>'
+    score = f" · ★ TOP PICK · {p['score']}/10" if p.get("top_pick") else f'<span style="color:{MUTE}"> · {p["score"]}/10</span>'
     figure = ""
     if show_figure and p.get("figure"):
         figure = (

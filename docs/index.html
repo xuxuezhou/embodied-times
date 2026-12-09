@@ -194,7 +194,7 @@ async function init() {
   filters = [
     { key: "all", label: "All", test: () => true },
     ...index.categories.map((c) => ({ key: c, label: c, test: (p) => p.categories.includes(c) })),
-    { key: "must", label: "★ Must read", test: (p) => p.score >= 8 },
+    { key: "top", label: "★ Top picks", test: (p) => p.top_pick },
   ];
   $("day").innerHTML = index.days.map((d) =>
     `<option value="${esc(d.date)}">${esc(fmtDate(d.date, { month: "short", day: "numeric", year: "numeric" }).toUpperCase())}</option>`).join("");
@@ -279,7 +279,7 @@ const typeTile = (p) => `<div class="media type"><div class="big">${esc(p.catego
 
 function meta(p) {
   const bits = [p.categories[0], p.id, ...(p.announce_type === "cross" ? ["Cross-list"] : [])].join(" · ");
-  if (p.score >= 8) return `<div class="meta mono">${esc(bits)}</div><div class="award mono">Must read · ${p.score}/10</div>`;
+  if (p.top_pick) return `<div class="meta mono">${esc(bits)}</div><div class="award mono">Top pick · ${p.score}/10</div>`;
   return `<div class="meta mono">${esc(bits)}<span class="score"> · ${p.score}/10</span></div>`;
 }
 

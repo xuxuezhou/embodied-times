@@ -28,6 +28,8 @@ DATA = ROOT / "docs" / "data"
 
 log = logging.getLogger("digest")
 
+TOP_PICKS = 3
+
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
@@ -114,6 +116,8 @@ def main() -> int:
         for p, figure in zip(top, pool.map(fetch.find_figure, [p["id"] for p in top])):
             p["figure"] = figure
     log.info("found figures for %d of %d papers", sum(1 for p in top if p["figure"]), len(top))
+    for i, p in enumerate(top):  # top is sorted by score; a fixed few stay meaningful when every score is high
+        p["top_pick"] = i < TOP_PICKS
 
     day = {
         "date": date,

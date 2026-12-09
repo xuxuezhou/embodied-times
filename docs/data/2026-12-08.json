@@ -175,7 +175,8 @@
      "learning from human video"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png"
+   "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png",
+   "top_pick": true
   },
   {
    "id": "2612.08422",
@@ -210,7 +211,8 @@
      "video generation"
     ]
    },
-   "figure": null
+   "figure": null,
+   "top_pick": true
   },
   {
    "id": "2612.08581",
@@ -253,7 +255,8 @@
      "bimanual manipulation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08581v1/methods.png"
+   "figure": "https://arxiv.org/html/2612.08581v1/methods.png",
+   "top_pick": true
   },
   {
    "id": "2612.09185",
@@ -290,7 +293,8 @@
      "post-training"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.09185v1/figure2_method.png"
+   "figure": "https://arxiv.org/html/2612.09185v1/figure2_method.png",
+   "top_pick": false
   },
   {
    "id": "2612.09598",
@@ -326,7 +330,8 @@
      "robot manipulation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.09598v1/motivation.png"
+   "figure": "https://arxiv.org/html/2612.09598v1/motivation.png",
+   "top_pick": false
   },
   {
    "id": "2612.09653",
@@ -371,7 +376,8 @@
      "cross-embodiment"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.09653v1/fig_teaser_reflex.png"
+   "figure": "https://arxiv.org/html/2612.09653v1/fig_teaser_reflex.png",
+   "top_pick": false
   },
   {
    "id": "2612.09718",
@@ -412,7 +418,8 @@
      "robot foundation models"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.09718v1/dataset.png"
+   "figure": "https://arxiv.org/html/2612.09718v1/dataset.png",
+   "top_pick": false
   },
   {
    "id": "2612.09980",
@@ -452,7 +459,8 @@
      "real-to-sim"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.09980v1/pipeline_tog.png"
+   "figure": "https://arxiv.org/html/2612.09980v1/pipeline_tog.png",
+   "top_pick": false
   },
   {
    "id": "2612.10013",
@@ -488,7 +496,8 @@
      "benchmark"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10013v1/roboprogress_architecture_figure.png"
+   "figure": "https://arxiv.org/html/2612.10013v1/roboprogress_architecture_figure.png",
+   "top_pick": false
   },
   {
    "id": "2612.10058",
@@ -522,7 +531,8 @@
      "post-training"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10058v1/influence_timeline.png"
+   "figure": "https://arxiv.org/html/2612.10058v1/influence_timeline.png",
+   "top_pick": false
   },
   {
    "id": "2612.10181",
@@ -563,7 +573,8 @@
      "dexterous manipulation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10181v1/muscleman_pipeline_v3.png"
+   "figure": "https://arxiv.org/html/2612.10181v1/muscleman_pipeline_v3.png",
+   "top_pick": false
   },
   {
    "id": "2612.10550",
@@ -600,7 +611,8 @@
      "vla post-training"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10550v1/teaser.png"
+   "figure": "https://arxiv.org/html/2612.10550v1/teaser.png",
+   "top_pick": false
   },
   {
    "id": "2612.10559",
@@ -636,7 +648,8 @@
      "policy learning"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10559v1/teasor.png"
+   "figure": "https://arxiv.org/html/2612.10559v1/teasor.png",
+   "top_pick": false
   },
   {
    "id": "2612.10702",
@@ -671,7 +684,8 @@
      "sim-to-real"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10702v1/teaser.png"
+   "figure": "https://arxiv.org/html/2612.10702v1/teaser.png",
+   "top_pick": false
   },
   {
    "id": "2612.10781",
@@ -705,7 +719,8 @@
      "viewpoint generalization"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10781v1/motivation_pause_visibility.png"
+   "figure": "https://arxiv.org/html/2612.10781v1/motivation_pause_visibility.png",
+   "top_pick": false
   },
   {
    "id": "2612.10857",
@@ -742,7 +757,8 @@
      "credit assignment"
     ]
    },
-   "figure": null
+   "figure": null,
+   "top_pick": false
   },
   {
    "id": "2612.11084",
@@ -776,7 +792,8 @@
      "interactive perception"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.11084v1/sankey-pop-shuvit.png"
+   "figure": "https://arxiv.org/html/2612.11084v1/sankey-pop-shuvit.png",
+   "top_pick": false
   },
   {
    "id": "2612.08251",
@@ -809,7 +826,8 @@
      "credit assignment"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08251v1/figures/method_comparison.png"
+   "figure": "https://arxiv.org/html/2612.08251v1/figures/method_comparison.png",
+   "top_pick": false
   },
   {
    "id": "2612.10340",
@@ -844,7 +862,8 @@
      "robot manipulation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.10340v1/bridge_wam_framework.png"
+   "figure": "https://arxiv.org/html/2612.10340v1/bridge_wam_framework.png",
+   "top_pick": false
   },
   {
    "id": "2612.08038",
@@ -885,7 +904,8 @@
      "sim-to-real"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08038v1/fig.png"
+   "figure": "https://arxiv.org/html/2612.08038v1/fig.png",
+   "top_pick": false
   },
   {
    "id": "2612.08129",
@@ -925,7 +945,8 @@
      "robot rl"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08129v1/sampling-framework.png"
+   "figure": "https://arxiv.org/html/2612.08129v1/sampling-framework.png",
+   "top_pick": false
   },
   {
    "id": "2612.08135",
@@ -970,7 +991,8 @@
      "interactive generation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08135v1/Figures/wp2_teaser.png"
+   "figure": "https://arxiv.org/html/2612.08135v1/Figures/wp2_teaser.png",
+   "top_pick": false
   },
   {
    "id": "2612.08215",
@@ -1004,7 +1026,8 @@
      "spatial generalization"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08215v1/method_overview.png"
+   "figure": "https://arxiv.org/html/2612.08215v1/method_overview.png",
+   "top_pick": false
   },
   {
    "id": "2612.08389",
@@ -1040,7 +1063,8 @@
      "llm for robotics"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08389v1/pipeline.png"
+   "figure": "https://arxiv.org/html/2612.08389v1/pipeline.png",
+   "top_pick": false
   },
   {
    "id": "2612.08480",
@@ -1071,7 +1095,8 @@
      "post-training"
     ]
    },
-   "figure": null
+   "figure": null,
+   "top_pick": false
   },
   {
    "id": "2612.08489",
@@ -1103,7 +1128,8 @@
      "data curation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08489v1/figure_main_method_new.png"
+   "figure": "https://arxiv.org/html/2612.08489v1/figure_main_method_new.png",
+   "top_pick": false
   },
   {
    "id": "2612.08573",
@@ -1137,7 +1163,8 @@
      "robot manipulation"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08573v1/figures/fig2_architecture.png"
+   "figure": "https://arxiv.org/html/2612.08573v1/figures/fig2_architecture.png",
+   "top_pick": false
   },
   {
    "id": "2612.08595",
@@ -1173,7 +1200,8 @@
      "procedural memory"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08595v1/framework.png"
+   "figure": "https://arxiv.org/html/2612.08595v1/framework.png",
+   "top_pick": false
   },
   {
    "id": "2612.08606",
@@ -1207,7 +1235,8 @@
      "preference optimization"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08606v1/figures/teaser.png"
+   "figure": "https://arxiv.org/html/2612.08606v1/figures/teaser.png",
+   "top_pick": false
   },
   {
    "id": "2612.08607",
@@ -1240,7 +1269,8 @@
      "sim-to-real"
     ]
    },
-   "figure": "https://arxiv.org/html/2612.08607v1/fig1_method.png"
+   "figure": "https://arxiv.org/html/2612.08607v1/fig1_method.png",
+   "top_pick": false
   }
  ]
 }
