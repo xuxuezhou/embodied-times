@@ -2,7 +2,9 @@
 
 Every weekday this pulls the day's arXiv announcements (cs.RO, cs.LG, cs.CV, cs.CL) and has Claude rate every
 paper against your interests. Claude then writes a structured summary for the top ones and a daily overview,
-and each top paper gets the first figure from its arXiv HTML page when it has one.
+in English and Simplified Chinese from the same call, and each top paper gets the first figure from its arXiv
+HTML page when it has one. The page has an EN / 中文 toggle; the email shows the Chinese TL;DR with the English
+under it.
 The result is published as a static page on GitHub Pages and emailed to you.
 
 Claude runs through **your own Claude subscription** via the Claude Code CLI (`claude -p`), not the API, the same
@@ -51,6 +53,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run.py --limit 80 --no-email   # quick test: rate only 80 papers, no email
 sh scripts/run-local.sh                         # full run + email + push
 .venv/bin/python run.py --email-only            # resend the latest digest
+.venv/bin/python run.py --resummarize           # rewrite the latest day's summaries (or --resummarize DATE)
 cd docs && python3 -m http.server               # preview the site at localhost:8000
 ```
 
