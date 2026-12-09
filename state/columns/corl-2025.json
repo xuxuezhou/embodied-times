@@ -1,0 +1,243 @@
+{
+ "ratings": {
+  "pi 0 5 a vision language action model with open world generalization": [
+   10,
+   "π0.5 VLA with open-world generalization; flagship foundation model for robotics."
+  ],
+  "tactile beyond pixels multisensory touch representations for robot manipulation": [
+   6,
+   "Multisensory tactile representations; useful but niche touch modality."
+  ],
+  "clutterdexgrasp a sim to real system for general dexterous grasping in cluttered scenes": [
+   7,
+   "Zero-shot sim-to-real dexterous grasping in clutter; solid system."
+  ],
+  "screwsplat an end to end method for articulated object recognition": [
+   5,
+   "Articulated object recognition with Gaussian splatting; narrower 3D vision."
+  ],
+  "visual imitation enables contextual humanoid control": [
+   9,
+   "VideoMimic: humanoid control from videos, real-to-sim-to-real, strong results."
+  ],
+  "sampling based system identification with active exploration for legged sim2real learning": [
+   7,
+   "Sys-ID with active exploration for legged sim2real; solid."
+  ],
+  "demospeedup accelerating visuomotor policies via entropy guided demonstration acceleration": [
+   7,
+   "Speeding up visuomotor policies via entropy-guided demos; practical."
+  ],
+  "roboarena distributed real world evaluation of generalist robot policies": [
+   7,
+   "Distributed real-world evaluation of generalist policies; broadly useful, open."
+  ],
+  "latent theory of mind a decentralized diffusion architecture for cooperative manipulation": [
+   5,
+   "Decentralized diffusion for bimanual collaboration; niche."
+  ],
+  "non conflicting energy minimization in reinforcement learning based robot control": [
+   7,
+   "Gradient projection for energy minimization in RL locomotion; simple, general."
+  ],
+  "belief conditioned one step diffusion real time trajectory planning with just enough sensing": [
+   3,
+   "Sensor-selection planning for marine vehicles; narrow."
+  ],
+  "cross sensor touch generation": [
+   4,
+   "Cross-sensor tactile generation; niche."
+  ],
+  "x sim cross embodiment learning via real to sim to real": [
+   8,
+   "Real-to-sim-to-real from human videos with RL; no teleop data."
+  ],
+  "data retrieval with importance weights for few shot imitation learning": [
+   5,
+   "Importance-weighted retrieval for few-shot imitation; incremental."
+  ],
+  "versatile loco manipulation through flexible interlimb coordination": [
+   7,
+   "RL loco-manipulation with flexible limb coordination; good real results."
+  ],
+  "reactive in air clothing manipulation with confidence aware dense correspondence and visuotactile affordance": [
+   5,
+   "Clothing manipulation with visuotactile; narrow application."
+  ],
+  "training strategies for efficient embodied reasoning": [
+   9,
+   "Analyzes robot CoT in VLAs with faster inference; broadly useful insights."
+  ],
+  "divide discover deploy factorized skill learning with symmetry and style priors": [
+   5,
+   "Unsupervised skill discovery on quadrupeds; moderate."
+  ],
+  "planning from point clouds over continuous actions for multi object rearrangement": [
+   5,
+   "Point cloud search planning for rearrangement; modest."
+  ],
+  "stack it up 3d stable structure generation from 2d hand drawn sketch": [
+   4,
+   "Sketch to stable block structures; narrow."
+  ],
+  "dexskin high coverage conformable robotic skin for learning contact rich manipulation": [
+   5,
+   "Robotic skin hardware for tactile manipulation; niche."
+  ],
+  "savor skill affordance learning from visuo haptic perception for robot assisted bite acquisition": [
+   4,
+   "Robot feeding bite acquisition; narrow application."
+  ],
+  "sail faster than demonstration execution of imitation learning policies": [
+   7,
+   "Faster-than-demonstration policy execution; practical system."
+  ],
+  "geometric red teaming for robotic manipulation": [
+   6,
+   "Geometric red-teaming of manipulation policies; interesting evaluation."
+  ],
+  "hub learning extreme humanoid balance": [
+   7,
+   "Humanoid extreme balance via RL; impressive but specific."
+  ],
+  "fabrica dual arm assembly of general multi part objects via integrated planning and learning": [
+   7,
+   "Dual-arm assembly with planning and RL sim-to-real; strong system."
+  ],
+  "streaming flow policy simplifying diffusion flow matching policies by treating action trajectories as flow trajectories": [
+   7,
+   "Streaming flow policy simplifies diffusion policies; broadly useful efficiency idea."
+  ],
+  "steering your diffusion policy with latent space reinforcement learning": [
+   9,
+   "DSRL: latent-noise RL steering diffusion policies; sample-efficient, general."
+  ],
+  "airexo 2 scaling up generalizable robotic imitation learning with low cost exoskeletons": [
+   7,
+   "Low-cost exoskeleton data collection plus policy; scalable imitation."
+  ],
+  "fetchbot learning generalizable object fetching in cluttered scenes via zero shot sim2real": [
+   7,
+   "Zero-shot sim2real fetching in clutter with large synthetic data."
+  ],
+  "one view many worlds single image to 3d object meets generative domain randomization for one shot 6d pose estimation": [
+   4,
+   "One-shot 6D pose via image-to-3D; moderate."
+  ],
+  "kinesoft learning proprioceptive manipulation policies with soft robot hands": [
+   4,
+   "Soft robot hand kinesthetic teaching; niche."
+  ],
+  "real2render2real scaling robot data without dynamics simulation or robot hardware": [
+   8,
+   "Scaling robot data from smartphone scans and a human video; strong."
+  ],
+  "facet force adaptive control via impedance reference tracking for legged robots": [
+   6,
+   "Impedance-tracking RL for legged robots; solid but specific."
+  ],
+  "dexumi using human hand as the universal manipulation interface for dexterous manipulation": [
+   7,
+   "Human-hand interface for dexterous data; good real results."
+  ],
+  "the sound of simulation learning multimodal sim to real robot policies with generative audio": [
+   6,
+   "Generative audio for multimodal sim-to-real; novel but narrow."
+  ],
+  "rewind language guided rewards teach robot policies without new demonstrations": [
+   8,
+   "Language-conditioned learned rewards for RL policy adaptation; relevant."
+  ],
+  "learning a unified policy for position and force control in legged loco manipulation": [
+   7,
+   "Unified force-position policy for legged loco-manipulation via RL."
+  ],
+  "omni perception omnidirectional collision avoidance of legged robots in dynamic environments": [
+   6,
+   "LiDAR end-to-end legged collision avoidance with open-source sim toolkit."
+  ],
+  "real time out of distribution failure prevention via multi modal reasoning": [
+   5,
+   "Foundation-model reasoning for OOD safety fallbacks; moderate."
+  ],
+  "locoformer generalist locomotion via long context adaptation": [
+   9,
+   "Generalist RL locomotion policy with long-context adaptation across embodiments; strong sim-to-real, CoRL oral."
+  ],
+  "immimic cross domain imitation from human videos via mapping and interpolation": [
+   7,
+   "Useful human-video co-training for cross-embodiment manipulation; solid but incremental method."
+  ]
+ },
+ "awards": {
+  "checked": "2026-12-09T08:30:52+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "Learning a Unified Policy for Position and Force Control in Legged Loco-Manipulation",
+    "award": "Best Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "Fabrica: Dual-Arm Assembly of General Multi-Part Objects via Integrated Planning and Learning",
+    "award": "Best Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "Visual Imitation Enables Contextual Humanoid Control",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "LocoFormer: Generalist Locomotion via Long-context Adaptation",
+    "award": "Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "DexUMI: Using Human Hand as the Universal Manipulation Interface for Dexterous Manipulation",
+    "award": "Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "The Sound of Simulation: Learning Multimodal Sim-to-Real Robot Policies with Generative Audio",
+    "award": "Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "Pi 0.5: a Vision-Language-Action Model with Open-World Generalization",
+    "award": "Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   },
+   {
+    "title": "Steering Your Diffusion Policy with Latent Space Reinforcement Learning",
+    "award": "Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.corl.org/program/awards"
+    ]
+   }
+  ]
+ },
+ "drops": []
+}

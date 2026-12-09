@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-09T08:34:27+00:00",
+ "columns": [
+  {
+   "id": "corl-2025",
+   "kind": "conference",
+   "venue": "CoRL",
+   "title": "CoRL 2025",
+   "field": "robotics",
+   "year": 2025,
+   "counts": {
+    "best": 3,
+    "finalist": 5,
+    "oral": 25
+   },
+   "total": 33,
+   "updated": "2026-12-09T08:34:27+00:00"
+  }
+ ]
+}
