@@ -944,6 +944,7 @@ def run(cfg: dict, backfill: bool = False, only: list[str] | None = None) -> lis
             except Exception as e:
                 log.exception("%s %s failed: %s", key, year or "", e)
                 results.append({"column": f"{key}-{year}" if kind == "conf" else key, "error": str(e)[:200]})
+            write_index()  # each finished column shows on the site even if a later one stops the run
     finally:
         write_index()
     return results
