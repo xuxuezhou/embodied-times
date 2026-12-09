@@ -1,7 +1,8 @@
 # Daily Paper Digest
 
 Every weekday this pulls the day's arXiv announcements (cs.RO, cs.LG, cs.CV, cs.CL) and has Claude rate every
-paper against your interests. Claude then writes a structured summary for the top ones and a daily overview.
+paper against your interests. Claude then writes a structured summary for the top ones and a daily overview,
+and each top paper gets the first figure from its arXiv HTML page when it has one.
 The result is published as a static page on GitHub Pages and emailed to you.
 
 Claude runs through **your own Claude subscription** via the Claude Code CLI (`claude -p`), not the API, the same
