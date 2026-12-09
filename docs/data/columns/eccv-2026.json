@@ -1,6 +1,55 @@
 {
  "papers": [
   {
+   "id": "29f942bd59",
+   "column": "eccv-2026",
+   "tier": "best",
+   "award": "Best Paper",
+   "evidence": "https://eccv.ecva.net/virtual/2026/awards_detail",
+   "title": "Heat Kernel Textures -- the Geodesic Gaussians That Do Not Splat",
+   "authors": [
+    "Simone Foti",
+    "Caner Korkmaz",
+    "Stefanos Zafeiriou",
+    "Tolga Birdal"
+   ],
+   "venue": "ECCV 2026",
+   "year": 2026,
+   "url": "https://eccv.ecva.net/virtual/2026/oral/6124",
+   "pdf": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/2392.pdf",
+   "code": "https://github.com/circle-group/hktex",
+   "project": null,
+   "arxiv_id": null,
+   "doi": null,
+   "published": null,
+   "abstract": "3D Gaussian Splatting has recently revolutionised novel view synthesis as well as many other 3D vision methods. Taking inspiration from it, we rethink textures. Heat Kernel Textures (HKTex) eliminate UV unwrapping as well as their persistent issues of wasted UV space, seams, distortions, vertex-duplication, and varying resolution, while considerably reducing the memory footprint of standard textures. Grounded in discrete Riemannian geometry and applicable to any triangular-mesh surface, HKTex uses anisotropic heat kernels as geodesic equivalents to Gaussians. Kernel position optimisation and adaptive densification are redefined to operate on the surface of the object. HKTex is fully integrated with a physically based renderer and can be optimised either from existing textures or multi-view images.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://eccv.ecva.net/virtual/2026/oral/6124",
+   "added": "2026-12-09T12:41:07+00:00",
+   "summary": {
+    "tldr": "HKTex replaces UV textures with anisotropic geodesic heat kernels on meshes, giving seam-free, compact, high-fidelity textures.",
+    "problem": "UV-mapped textures suffer from wasted UV space, seams, distortion, vertex duplication and non-uniform resolution. Gaussian-splatting-style primitives are not defined intrinsically on mesh surfaces.",
+    "method": "HKTex represents a texture as a set of anisotropic heat kernels living on a triangle mesh. Built on discrete Riemannian geometry, these kernels act as geodesic counterparts of Gaussians and follow the surface. Kernel positions are updated with Riemannian geodesic steps, and adaptive densification splits kernels via the exponential map. The representation plugs into a Mitsuba-based physically based ray tracer and can be fit to existing UV textures or to multi-view images.",
+    "results": "On fitting UV textures for 313 Objaverse meshes, HKTex reaches 44.8 PSNR, the best SSIM (98.9), MS-SSIM (99.5) and MSE (0.08e-3), and uses 96.6 KB of storage against 473–928 KB for neural baselines. On multi-view fitting of 162 meshes, it beats HR vertex colours, adapted NVDiffRec and an MLP on all quality metrics (37.61 PSNR, 78.73 KB), though rendering is slower (1.2 s vs 0.58 s).",
+    "why_it_matters": "This ECCV 2026 Best Paper takes a Gaussian-like, UV-free surface representation and provides open code, which is useful for 3D vision and asset pipelines; the main caveat is slower rendering.",
+    "tags": [
+     "3d vision",
+     "texture representation",
+     "geometry processing",
+     "inverse rendering"
+    ],
+    "tldr_zh": "HKTex 用网格上的各向异性测地热核取代 UV 纹理，无接缝、更省存储且保真度高。",
+    "problem_zh": "UV 纹理有几个老问题：UV 空间浪费、接缝、畸变、顶点重复，以及分辨率不均匀。而 3D Gaussian Splatting 这类基元并不是在网格表面上内在定义的。",
+    "method_zh": "HKTex 基于离散黎曼几何，把纹理表示为网格表面上的一组各向异性热核。这些热核相当于 Gaussian 的测地版本，天然贴合表面。热核位置用黎曼测地步更新，自适应加密时借助指数映射来分裂热核。整个表示接入基于 Mitsuba 的物理渲染器，既可以从已有 UV 纹理拟合，也可以从多视角图像优化。",
+    "results_zh": "在 313 个 Objaverse 网格的 UV 纹理拟合中，HKTex 的 PSNR 为 44.8，SSIM（98.9）、MS-SSIM（99.5）和 MSE（0.08e-3）均为最优，存储仅 96.6 KB，而神经基线需要 473–928 KB。在 162 个网格的多视角拟合中，HKTex 在全部质量指标上超过高分辨率顶点色、改造版 NVDiffRec 和 MLP（PSNR 37.61，存储 78.73 KB），但渲染较慢（1.2 s，对比 0.58 s）。",
+    "why_it_matters_zh": "这是 ECCV 2026 Best Paper，提出了一种类 Gaussian、无需 UV 的表面纹理表示并开源了代码，对 3D 视觉和资产管线有参考价值；主要短板是渲染速度较慢。"
+   }
+  },
+  {
    "id": "2604.14141",
    "column": "eccv-2026",
    "tier": "finalist",
@@ -109,6 +158,56 @@
     "method_zh": "作者把native sparse attention适配到3D重建任务上，主要有三点改进：一是coarse-to-fine流程，只预测稀疏的高分辨率残差，把算力集中在信息量大的区域；二是3D感知的空间路由，用显式几何距离而非attention分数来建立2D-3D对应；三是block-aware的sequence parallel策略，配合All-gather-KV协议，在多GPU间平衡动态稀疏负载。最终可处理的object token数是此前SOTA的20倍，image token数超过2倍。",
     "results_zh": "在标准新视角合成基准上，PSNR比当前SOTA高2.4dB以上，LPIPS降低40%以上。扩展到inverse rendering后，纹理和几何细节均有一致提升，LPIPS达到甚至超过SOTA稠密视角优化方法。",
     "why_it_matters_zh": "这篇论文为前馈3D视觉给出了类似scaling的证据，其稀疏注意力的系统设计（几何路由、序列并行）对其他工作也有借鉴价值，并已开源代码和权重。"
+   }
+  },
+  {
+   "id": "33ddd239d3",
+   "column": "eccv-2026",
+   "tier": "finalist",
+   "award": "Best Paper Honorable Mention",
+   "evidence": "https://eccv.ecva.net/virtual/2026/awards_detail",
+   "title": "Poppy: Polarization-Based Plug-and-Play Guidance for Enhancing Surface Normal Estimation",
+   "authors": [
+    "Irene Kim",
+    "Sai Tanmay Reddy Chakkera",
+    "Alexandros Graikos",
+    "Dimitris Samaras",
+    "Akshat Dave"
+   ],
+   "venue": "ECCV 2026",
+   "year": 2026,
+   "url": "https://eccv.ecva.net/virtual/2026/oral/6004",
+   "pdf": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/11190.pdf",
+   "code": "https://github.com/irnkim/poppy",
+   "project": null,
+   "arxiv_id": null,
+   "doi": null,
+   "published": null,
+   "abstract": "Monocular surface normal estimators trained on large-scale RGB-normal data often perform poorly in the edge cases of reflective, textureless, and dark surfaces. Polarization encodes surface orientation independently of texture and albedo, offering a physics-based complement for these cases. Existing polarization methods, however, require multi-view capture or specialized training data, limiting generalization. We introduce Poppy, a training-free framework that refines normals from any frozen RGB backbone using single-shot polarization measurements at test time. Keeping backbone weights frozen, Poppy optimizes per-pixel offsets to the input RGB and output normal along with a learned reflectance decomposition. A differentiable rendering layer converts the refined normals into polarization predictions and penalizes mismatches with the observed signal. Across seven benchmarks and three backbone architectures (diffusion, flow, and feed-forward), Poppy reduces mean angular error by 23-26% on synthetic data and 6-16% on real data.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://eccv.ecva.net/virtual/2026/oral/6004",
+   "added": "2026-12-09T12:41:05+00:00",
+   "summary": {
+    "tldr": "Poppy refines normals from frozen RGB estimators at test time using single-shot polarization, cutting angular error 6–26%.",
+    "problem": "Monocular normal estimators trained on RGB-normal data fail on reflective, textureless and dark surfaces. Polarization helps in exactly these cases, but existing polarization methods need multi-view capture or specialized training data, which limits how well they generalize.",
+    "method": "Poppy needs no training. It keeps any pretrained RGB normal backbone frozen and optimizes per-pixel offsets on both the input RGB and the output normals, along with a learned reflectance decomposition. A differentiable polarization rendering layer (Stokes vectors via Fresnel equations) turns the refined normals into predictions for the four polarizer-angle images (0/45/90/135°) and penalizes mismatches with the observed signal. The backbone's RGB prior resolves polarization's azimuthal ambiguity.",
+    "results": "The method was tested on seven benchmarks with three backbone types (diffusion, flow and feed-forward). Poppy cuts mean angular error by 23–26% on synthetic data and 6–16% on real data. It was an ECCV 2026 oral and received a Best Paper Honorable Mention.",
+    "why_it_matters": "This is a broadly applicable plug-and-play way to fuse physics with foundation-model priors in 3D perception, but it needs a polarization camera at test time.",
+    "tags": [
+     "surface normal estimation",
+     "polarization",
+     "test-time optimization",
+     "3d vision"
+    ],
+    "tldr_zh": "Poppy在测试时用单次偏振测量优化冻结的RGB法向估计器，误差降低6–26%",
+    "problem_zh": "基于大规模RGB-法向数据训练的单目法向估计器，在反光、无纹理和暗区域表面上表现较差。偏振信息恰好能弥补这些情况，但现有偏振方法依赖多视角采集或专门的训练数据，泛化能力有限。",
+    "method_zh": "Poppy无需训练：任意预训练RGB法向 backbone 保持冻结，只优化输入RGB和输出法向上的逐像素 offset，同时学习一个反射分解。可微的偏振渲染层（基于Fresnel方程计算Stokes向量）将优化后的法向渲染为0/45/90/135°四个偏振角下的预测，并惩罚与实测信号的差异。偏振固有的方位角歧义则由 backbone 的RGB先验来消解。",
+    "results_zh": "实验覆盖7个 benchmark 和3类 backbone（diffusion、flow、feed-forward）。Poppy在合成数据上将平均角度误差降低23–26%，在真实数据上降低6–16%。该论文为ECCV 2026 oral，并获得 Best Paper Honorable Mention。",
+    "why_it_matters_zh": "这是一种通用的即插即用思路，把物理约束与基础模型先验结合起来用于3D感知；不足是测试时需要偏振相机。"
    }
   },
   {
@@ -1042,5 +1141,5 @@
  "year": 2026,
  "title": "ECCV 2026",
  "field": "cv",
- "updated": "2026-12-09T11:45:57+00:00"
+ "updated": "2026-12-09T12:41:07+00:00"
 }

@@ -276,12 +276,6 @@
  "drops": [
   {
    "column": "iros-2026",
-   "title": "Design, Modeling, and Performance of a Robotic Zipper for Self-Donning Clothing *",
-   "award": "IROS Best Paper Award on Robot Mechanisms and Design, Sponsored by Cornerstone Robotics",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "iros-2026",
    "title": "SSL-Semantic-NBV: A Self-Supervised Learning-Based NBV for Target-Aware 3D Reconstruction in Agricultural Robotics",
    "award": "IROS Best Paper Award on Agri-Robotics, Sponsored by YANMAR",
    "why": "no abstract found, or the summary failed"

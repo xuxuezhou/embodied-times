@@ -2588,18 +2588,5 @@
    }
   ]
  },
- "drops": [
-  {
-   "column": "icml-2026",
-   "title": "DreamDojo: A Real-Time Robot World Model from Large-Scale Human Videos",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "icml-2026",
-   "title": "Scaling Real-World Robot Policy Evaluation via Discrete Diffusion World Model",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  }
- ]
+ "drops": []
 }

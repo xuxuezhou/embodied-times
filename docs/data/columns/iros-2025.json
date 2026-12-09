@@ -52,6 +52,58 @@
    }
   },
   {
+   "id": "doi-10-1109-iros60139-2025-11247414",
+   "column": "iros-2025",
+   "tier": "best",
+   "award": "Outstanding WiRA Student Paper Award",
+   "evidence": "https://www.ieee-ras.org/women-in-engineering/wira-paper-awards/",
+   "title": "Designing a Magnetic Endoscope for In Vivo Contact-Based Tissue Scanning Using Developable Roller",
+   "authors": [
+    "Nikita J. Greenidge",
+    "Christian Marzi",
+    "Benjamin Calmé",
+    "James W. Martin",
+    "Bruno Scaglioni",
+    "Franziska Mathis-Ullrich",
+    "Pietro Valdastri"
+   ],
+   "venue": "IROS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1109/iros60139.2025.11247414",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros60139.2025.11247414",
+   "published": null,
+   "abstract": "Magnetic manipulation has been used to drive both wireless capsule endoscopes and soft-tethered endoscopes, with the aim of improving gastrointestinal procedures. Because of the nature of magnetic manipulation, these endoscopes are typically limited to at most five degrees of freedom (DoF). With the addition of contact-based sensing for subsurface investigation and improved dexterity, it becomes practically and clinically beneficial to recover the lost DoF, the roll about the main axis. This paper presents a method of magnetically manipulating an underactuated device by leveraging developable surfaces, specifically the oloid shape. We propose a clinically relevant magnetic endoscope design, including all its ancillary elements and contact sensors, and demonstrate it in vivo, with the contact data integrated into the feedback control loop. In the in vivo experiments, during sweeping motions over 100° of roll, the sensor region of the endoscope stayed in contact with the colon wall for 74% of the motion.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros60139.2025.11247414",
+   "added": "2026-12-09T12:33:36+00:00",
+   "summary": {
+    "tldr": "An oloid-shaped magnetic endoscope recovers roll motion, keeping its sensor in contact with the colon wall for 74% of in vivo sweeps.",
+    "problem": "Magnetically driven capsule and soft-tethered endoscopes are usually limited to 5 DoF and cannot control roll about their main axis. Contact-based subsurface tissue sensing needs that roll motion.",
+    "method": "The endoscope tip has a developable oloid surface, so when the external magnet drives it, the underactuated device rolls along the tissue. This indirectly gives roll control. The authors build a clinically relevant endoscope with ancillary components and contact sensors, and feed the contact data into the magnetic feedback control loop.",
+    "results": "In in vivo colon experiments with sweeping motions over 100° of roll, the sensor region (about 4 mm x 10 mm) stayed in contact with the colon wall for 74% of the motion.",
+    "why_it_matters": "This is a niche medical-robotics hardware design with no learning component. It is mainly relevant as an example of manipulating underactuated systems through contact geometry.",
+    "tags": [
+     "medical robotics",
+     "magnetic actuation",
+     "endoscopy",
+     "contact sensing"
+    ],
+    "tldr_zh": "用oloid可展曲面设计磁控内窥镜，恢复滚转自由度，在体扫描时74%的时间保持接触。",
+    "problem_zh": "磁驱胶囊内窥镜和软系留内窥镜通常最多只有5 DoF，无法控制绕主轴的滚转。基于接触的组织表层下传感需要这一自由度。",
+    "method_zh": "内窥镜头部采用可展的oloid曲面。外部磁体驱动时，这个欠驱动装置会贴着组织滚动，从而间接实现滚转控制。作者设计了一款符合临床需求的磁控内窥镜，集成了配套部件和接触传感器，并把接触数据接入反馈控制回路。",
+    "results_zh": "在体结肠实验中，内窥镜在100°滚转范围内做扫掠运动，传感区域（约4mm x 10mm）在74%的运动过程中保持与结肠壁接触。",
+    "why_it_matters_zh": "这是一项偏窄的医疗机器人硬件设计，不涉及学习方法。主要参考价值在于借助接触几何来操控欠驱动系统的思路。"
+   }
+  },
+  {
    "id": "2503.01474",
    "column": "iros-2025",
    "tier": "best",
@@ -161,6 +213,55 @@
    }
   },
   {
+   "id": "doi-10-1109-iros60139-2025-11246207",
+   "column": "iros-2025",
+   "tier": "best",
+   "award": "Best Paper Award on Robot Mechanisms and Design · Best Paper Award Finalist",
+   "evidence": "https://www.dhwanglab.com/publications_1",
+   "title": "On the Design of Fast-Response Variable-Stiffness Continuum Robot with Electro-permanent Magnet-based Ball Joints",
+   "authors": [
+    "Taerim Lee",
+    "Han-Sol Lee",
+    "Changseob Song",
+    "Donghyun Hwang"
+   ],
+   "venue": "IROS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1109/iros60139.2025.11246207",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros60139.2025.11246207",
+   "published": null,
+   "abstract": "Continuum robots offer adaptability in confined and complex spaces, but their flexible structures inherently limit payload capacity and structural robustness. Previous variable-stiffness designs suffer from slow response times that hinder rapid tasks. This paper presents a continuum robot with electro-permanent magnet (EPM)-based ball joints, consisting of two key components: an EPM actuator and a variable stiffness ball joint (VSBJ). The EPM-embedded VSBJ constitutes discrete segments of the robot and dynamically transitions between low- and high-stiffness states by controlling the EPM's magnetic field. In experiments, the VSBJ achieved a 205-fold stiffness variation ratio with a response time of 0.019 s, surpassing the performance of many previously studied robots. The proposed robot demonstrated single or multiple bending motions by controlling the stiffness of discrete segments, showing its potential for real-world applications.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros60139.2025.11246207",
+   "added": "2026-12-09T12:32:38+00:00",
+   "summary": {
+    "tldr": "Continuum robot with electro-permanent-magnet ball joints switches stiffness 205-fold in 19 ms, enabling segment-selective bending.",
+    "problem": "Continuum robots are flexible enough for confined spaces, but that flexibility limits payload and robustness. Existing variable-stiffness mechanisms (e.g., jamming, thermal or pneumatic locking) respond too slowly for rapid tasks.",
+    "method": "Each discrete segment of the robot is a variable stiffness ball joint (VSBJ) with an embedded electro-permanent magnet (EPM) actuator. Pulsing the EPM switches its magnetic field, which locks or releases the ball joint (via a radial contraction mechanism) and moves it between low- and high-stiffness states. An EPM only needs power while switching, so each state holds without continuous power. Setting the stiffness of each segment selectively shapes how the robot bends.",
+    "results": "The VSBJ reached a 205-fold stiffness variation ratio with a 0.019 s response time, which the authors say beats many earlier variable-stiffness robots. The robot performed single and multiple bending motions by controlling the stiffness of individual segments.",
+    "why_it_matters": "It is a solid hardware contribution (reportedly an IROS 2025 best-paper winner), but it is a narrow continuum-robot mechanism design with no learning component and no released code.",
+    "tags": [
+     "continuum robots",
+     "variable stiffness",
+     "robot hardware",
+     "soft robotics"
+    ],
+    "tldr_zh": "用电永磁球关节构建连续体机器人，刚度可切换205倍，响应仅19 ms。",
+    "problem_zh": "连续体机器人柔顺性好、适合狭窄空间，但这种柔性也限制了负载能力和结构鲁棒性。现有变刚度方案（如 jamming、热或气动锁定）响应太慢，难以胜任快速任务。",
+    "method_zh": "机器人由多个离散节段组成，每节是一个内嵌电永磁体（EPM）执行器的变刚度球关节（VSBJ）。通过电脉冲切换 EPM 的磁场，借助径向收缩机构锁定或释放球关节，使其在低、高刚度之间切换。EPM 只在切换时耗电，各状态无需持续供电即可保持。逐节设定刚度，即可选择性地控制整体弯曲形态。",
+    "results_zh": "实验中 VSBJ 的刚度变化比达到 205 倍，响应时间为 0.019 s，作者称优于许多已有的变刚度机器人。通过控制各离散节段的刚度，机器人实现了单段和多段弯曲运动。",
+    "why_it_matters_zh": "这是扎实的硬件机构工作（据称获 IROS 2025 最佳论文奖），但属于连续体机器人的机构设计，方向较窄，不涉及学习方法，也未开源代码。"
+   }
+  },
+  {
    "id": "2409.11635",
    "column": "iros-2025",
    "tier": "best",
@@ -210,6 +311,111 @@
     "method_zh": "模型在连续潜空间中用扩散生成面部动作，并借助 diffusion forcing 实现任意长度的序列生成。生成过程以疼痛表现力、情绪等个体内在特征为条件，因此可以个性化并加以控制。模型在 BioVid HeatPain Database 上训练，并接入机器人系统用于实时康复训练场景。",
     "results_zh": "在临床医生参与的定性评估中，PainDiffusion 与真实录像对比时的偏好率为 31.2%（标准差 4.8%）。作者据此认为它可以在培训中替代真实病人。",
     "why_it_matters_zh": "这是一个较窄的医疗 HRI 应用。最值得借鉴的是用 diffusion forcing 做无限长度面部动作生成，代码已开源。"
+   }
+  },
+  {
+   "id": "doi-10-1109-iros60139-2025-11245848",
+   "column": "iros-2025",
+   "tier": "best",
+   "award": "Outstanding WiRA Early Career Contribution Award",
+   "evidence": "https://www.ieee-ras.org/women-in-engineering/wira-paper-awards/",
+   "title": "The KIT Robotic Hands – A Scalable Humanoid Hand Platform With Multi-Modal Sensing and In-Hand Embedded Processing",
+   "authors": [
+    "Julia Starke",
+    "Felix Hundhausen",
+    "Pascal Weiner",
+    "Samuel Rader",
+    "Engjell Hyseni",
+    "Tamim Asfour"
+   ],
+   "venue": "IROS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1109/iros60139.2025.11245848",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros60139.2025.11245848",
+   "published": null,
+   "abstract": "The hands have been designed to meet diverse application requirements through their scalability in size, actuation, sensorization and computing resources. The hands integrate a multi-modal sensor system, in-hand embedded processing capabilities, an adaptive underactuated mechanism and a continuously controllable thumb rotation to enhance dexterity. There are two versions of the hand: one is the ARMAR-7 hand, which has human hand dimensions for grasping daily objects in household tasks, the other is the ARMAR-DE hand, a larger hand designed for grasping bigger objects in decontamination tasks. We describe the design and mechatronics of the hands as well as an evaluation of the grasp success and image segmentation based on an in-hand integrated camera and onboard processing of visual data.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros60139.2025.11245848",
+   "added": "2026-12-09T12:33:02+00:00",
+   "summary": {
+    "tldr": "Presents a scalable underactuated humanoid hand platform with multi-modal sensing and embedded processing, built in two versions (ARMAR-7, ARMAR-DE).",
+    "problem": "Humanoid robots in different applications, such as household assistance and decontamination, need hands of different sizes, strengths and sensing capabilities. A single hand design rarely fits all of these needs while also offering on-board perception and dexterity.",
+    "method": "The KIT Robotic Hands are a modular platform that scales in size, actuation, sensorization and computing. Four motors drive 11 DoF through an adaptive underactuated mechanism, with continuously controllable thumb rotation. The hands carry multi-modal sensors, including a palm camera on the ARMAR-7 hand, and an in-hand embedded system for sensor processing and control. Two instances are presented: a human-sized ARMAR-7 hand for household objects and a larger, stronger ARMAR-DE hand for decontamination tasks.",
+    "results": "The hands close in 0.87 s (ARMAR-7) and 1.14 s (ARMAR-DE). Grasp success is evaluated per object category, with the stronger ARMAR-DE hand handling very large objects better. On ARMAR-7, image segmentation runs onboard using the in-hand camera.",
+    "why_it_matters": "This is a hardware paper on humanoid hands with in-hand vision and compute, relevant for dexterous manipulation platforms. It has no learning component and no open-source release.",
+    "tags": [
+     "robot hands",
+     "humanoid robots",
+     "manipulation hardware",
+     "tactile and visual sensing"
+    ],
+    "tldr_zh": "提出可扩展的欠驱动仿人机械手平台，集成多模态传感与手内嵌入式计算。",
+    "problem_zh": "家庭服务、去污等不同应用场景对仿人机器人的手在尺寸、力量和感知能力上的要求各不相同。单一设计很难同时满足这些需求，又兼顾手内感知和灵巧性。",
+    "method_zh": "KIT Robotic Hands 是一个在尺寸、驱动、传感和计算资源上均可扩展的模块化平台：4 个电机通过自适应欠驱动机构驱动 11 个 DoF，拇指旋转可连续控制。手上集成多模态传感器（ARMAR-7 手的掌心带相机）和用于传感处理与控制的手内嵌入式系统。论文给出两个版本：人手尺寸、面向家庭物体的 ARMAR-7 手，以及更大更有力、面向去污任务的 ARMAR-DE 手。",
+    "results_zh": "闭合时间分别为 0.87 s（ARMAR-7）和 1.14 s（ARMAR-DE）。论文按物体类别评估抓取成功率，力量更大的 ARMAR-DE 手对超大物体表现更好；ARMAR-7 手利用手内相机在板上完成图像分割。",
+    "why_it_matters_zh": "这是一篇带手内视觉与嵌入式计算的仿人手硬件论文，对灵巧操作平台有参考价值，但不涉及学习方法，也没有开源。"
+   }
+  },
+  {
+   "id": "doi-10-1109-iros60139-2025-11247393",
+   "column": "iros-2025",
+   "tier": "finalist",
+   "award": "Outstanding WiRA Student Paper Award Finalist",
+   "evidence": "https://www.ieee-ras.org/women-in-engineering/wira-paper-awards/",
+   "title": "Advancing Robot Interaction Safety: A Teleoperated Shared-Control Approach Using a Lightweight Force-Feedback Exoskeleton",
+   "authors": [
+    "Ruohan Wang",
+    "Guangwei Zhang",
+    "Zhengjie Zhu",
+    "Honghao Lyu",
+    "Xiaoyan Huang",
+    "Na Dong",
+    "Lipeng Chen",
+    "M. Jamal Deen",
+    "Geng Yang"
+   ],
+   "venue": "IROS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1109/iros60139.2025.11247393",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros60139.2025.11247393",
+   "published": null,
+   "abstract": "Tele-homecare has emerged as a promising approach to meet the growing demand for elderly and disability care, and ensuring human safety during teleoperation remains a major challenge. Existing teleoperation control approaches focus solely on the robot's end-effector trajectory, failing to handle inevitable or even desirable contacts on other robot links. In this paper, a lightweight exoskeleton is developed to teleoperate the robot and provide force feedback to the operator. An exoskeleton-based shared-control strategy is proposed to integrate operator commands with real-time proximity sensing information, allowing the robot to avoid collisions while executing tasks. For unavoidable contact, the force feedback function is incorporated into the proposed strategy to enable the operator to experience intuitive contact. Comparison experiments and a demonstration in a tele-homecare scenario were conducted. Compared to the traditional teleoperation strategy, the proposed method can greatly reduce the contact forces on the robot's links.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros60139.2025.11247393",
+   "added": "2026-12-09T12:33:42+00:00",
+   "summary": {
+    "tldr": "Exoskeleton-based shared control fuses operator commands with proximity sensing and force feedback, greatly reducing robot-link contact forces in teleoperation.",
+    "problem": "Teleoperation controllers usually track only the end-effector trajectory, so they cannot handle unavoidable or even desirable contacts on the robot's other links. This is a safety problem in tele-homecare settings for elderly and disabled people.",
+    "method": "The authors built a lightweight exoskeleton that teleoperates the robot arm and gives force feedback to the operator. A shared-control strategy blends the operator's commands with real-time proximity sensing on the robot, so the robot can avoid collisions with its whole body while still doing the task. When contact can't be avoided, the operator feels it through force feedback.",
+    "results": "In comparison experiments and a tele-homecare demonstration, the method greatly reduced contact forces on the robot's links compared with traditional teleoperation. The abstract gives no specific numbers.",
+    "why_it_matters": "This is a hardware-and-control paper on safe whole-arm teleoperation, relevant to collecting teleop data for manipulation, but it is a narrow application with no learning component and no released code.",
+    "tags": [
+     "teleoperation",
+     "shared control",
+     "haptic feedback",
+     "human-robot interaction"
+    ],
+    "tldr_zh": "用轻量力反馈外骨骼结合接近觉做共享控制，显著降低遥操作中机器人连杆的接触力。",
+    "problem_zh": "现有遥操作控制只关注末端执行器轨迹，无法处理机器人其他连杆上不可避免、甚至有意为之的接触。在面向老人和残障人士的远程居家护理（tele-homecare）场景中，这会带来安全隐患。",
+    "method_zh": "作者研制了一款轻量外骨骼，既用来遥操作机械臂，也向操作者提供力反馈。他们提出的共享控制策略把操作者指令与机器人上的实时接近觉信息融合起来，让机器人在执行任务的同时进行全身避碰。遇到无法避免的接触时，操作者可以通过力反馈直观地感受到。",
+    "results_zh": "在对比实验和 tele-homecare 场景演示中，与传统遥操作策略相比，该方法大幅降低了机器人连杆上的接触力。摘要中没有给出具体数值。",
+    "why_it_matters_zh": "这是一篇关于安全全臂遥操作的硬件与控制工作，对采集操作任务的遥操作数据有一定参考价值；但应用面较窄，不涉及学习方法，也没有开源代码。"
    }
   },
   {
@@ -470,6 +676,57 @@
     "results_zh": "摘要没有给出具体数字。作者称该流程能稳健地识别重访区域并估计对齐变换，并称SQUIDLE+是首个大规模水下VPR基准。代码已开源。",
     "why_it_matters_zh": "它提供了一个附带代码、跨平台、长时间跨度的VPR新基准，但应用场景较窄（水下监测），且摘要没有给出定量结果。"
    }
+  },
+  {
+   "id": "doi-10-1109-iros60139-2025-11246227",
+   "column": "iros-2025",
+   "tier": "finalist",
+   "award": "Best Agri-Robotics Paper Award Finalist",
+   "evidence": "https://www.ipb.uni-bonn.de/people/cyrill-stachniss/index.html",
+   "title": "Zero-Shot Semantic Segmentation for Robots in Agriculture",
+   "authors": [
+    "Yue Linn Chong",
+    "Lucas Nunes",
+    "Federico Magistri",
+    "Xingguang Zhong",
+    "Jens Behley",
+    "Cyrill Stachniss"
+   ],
+   "venue": "IROS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.1109/iros60139.2025.11246227",
+   "pdf": null,
+   "code": "https://github.com/PRBonn/WeedsAreWeird",
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros60139.2025.11246227",
+   "published": null,
+   "abstract": "Robots need to perform crop-weed semantic segmentation, which locates and distinguishes between the crop and the weed plants with pixel-level resolution. Most existing crop-weed semantic segmentation methods are fully supervised and require expensive and labor-intensive pixel-wise labeling of the training data. In this paper, we address the problem of unsupervised crop-weed segmentation. We curate a bag-of-features representation of crop features and model the manifold of crop plants as hyperspheres. Our experiments show that our zero-shot anomaly segmentation method can perform crop-weed segmentation on several datasets from real crop fields.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros60139.2025.11246227",
+   "added": "2026-12-09T12:33:38+00:00",
+   "summary": {
+    "tldr": "Treats weeds as anomalies relative to a crop feature bag from SAM+BioCLIP, enabling label-free crop-weed segmentation.",
+    "problem": "Crop-weed semantic segmentation for agricultural robots usually relies on fully supervised models that need costly pixel-wise labels for every new field or crop.",
+    "method": "Weeds are treated as \"weird\" plants: they are less frequent and more varied in appearance than crops, so they can be found by zero-shot anomaly segmentation. SAM extracts vegetation segments, and BioCLIP's ViT gives features for each one. Frequently occurring (\"popular\") features are curated into a bag of crop features, and the crop manifold is modeled as hyperspheres. At inference, segments with low similarity to the crop bag are labeled as weeds.",
+    "results": "The paper reports zero-shot crop-weed segmentation, with no extra labels, on several real-field datasets (PhenoBench, SB20, CropAndWeed sugar beet and maize). It was a finalist for the IROS 2025 Best Agri-Robotics Paper Award. No numerical scores were available in the material reviewed.",
+    "why_it_matters": "A simple, open-source recipe for turning foundation-model features into label-free segmentation for field robots, though it targets a narrow agricultural application.",
+    "tags": [
+     "zero-shot segmentation",
+     "agricultural robotics",
+     "anomaly detection",
+     "foundation models"
+    ],
+    "tldr_zh": "把杂草视为异常，基于SAM与BioCLIP构建作物特征库，实现无标注作物-杂草分割。",
+    "problem_zh": "农业机器人做作物-杂草语义分割，通常依赖全监督模型，每换一块新田地或新作物都要付出昂贵的像素级标注成本。",
+    "method_zh": "核心观察是“杂草很怪”：杂草出现频率低、外观差异大，因此可以当作 zero-shot 异常分割问题来处理。方法先用 SAM 分割出植被区域，再用 BioCLIP 的 ViT 为每个区域提取特征；从中筛选高频出现的特征组成作物 bag-of-features，并用超球体刻画作物流形。推理时，与作物特征库相似度低的植株被判为杂草。",
+    "results_zh": "论文称，该方法无需额外标注，即可在多个真实农田数据集（PhenoBench、SB20、CropAndWeed 的甜菜与玉米）上完成作物-杂草分割，并入围 IROS 2025 Best Agri-Robotics Paper Award 决选。所查阅材料中没有具体数值指标。",
+    "why_it_matters_zh": "它给出了一个简单且开源的思路，把基础模型特征直接用于田间机器人的免标注分割；不足之处是应用场景局限于农业，比较窄。"
+   }
   }
  ],
  "id": "iros-2025",
@@ -478,5 +735,5 @@
  "year": 2025,
  "title": "IROS 2025",
  "field": "robotics",
- "updated": "2026-12-09T11:11:49+00:00"
+ "updated": "2026-12-09T12:33:42+00:00"
 }

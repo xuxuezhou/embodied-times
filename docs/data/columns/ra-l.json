@@ -663,6 +663,59 @@
     "results_zh": "在4个真实世界移动操作任务上，PanoVLA的平均阶段完成率为91.3%，端到端成功率为73.4%。摘要称其显著优于局部视角基线。",
     "why_it_matters_zh": "论文表明全景空间上下文能提升移动场景下VLA的表现，对全身机器人学习有参考价值。不足之处是只评测了4个任务、数据集仅5.5小时，摘要也没有说明是否开源代码或数据。"
    }
+  },
+  {
+   "id": "2602.10013",
+   "column": "ra-l",
+   "tier": "article",
+   "award": null,
+   "evidence": null,
+   "title": "Learning Force-Regulated Robotic Manipulation With a Low-Cost Tactile-Force-Controlled Gripper",
+   "authors": [
+    "Xuhui Kang",
+    "Tongxuan Tian",
+    "Sung-Wook Lee",
+    "Binghao Huang",
+    "Yunzhu Li",
+    "Yen-Ling Kuo"
+   ],
+   "venue": "IEEE RA-L",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/lra.2026.3760749",
+   "pdf": "https://arxiv.org/pdf/2602.10013",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2602.10013",
+   "doi": "10.1109/lra.2026.3760749",
+   "published": "2026-01-01",
+   "abstract": "Successfully manipulating many everyday objects, such as potato chips, requires precise force regulation. Failure to modulate force can lead to task failure or irreversible damage to the objects. Humans can precisely achieve this by adapting force from tactile feedback, even within a short period of physical contact. We aim to give robots this capability. However, commercial grippers exhibit high cost or high minimum force, making them unsuitable for studying force-controlled policy learning with everyday force-sensitive objects. We introduce TF-Gripper, a low-cost (~$150) force-controlled parallel-jaw gripper that integrates tactile sensing as feedback. It has an effective force range of 0.45-45 N and is compatible with different robot arms. Additionally, we designed a teleoperation device paired with TF-Gripper to record human-applied grasping forces. While we can train standard low-frequency policies with the collected force data, achieving reliable performance remains challenging due to the reactive and contact-dependent nature of force-regulated manipulation. To overcome this, we propose RETAF (REactive Tactile Adaptation of Force), a framework that decouples grasping force control from arm pose prediction. RETAF regulates force at high frequency using wrist images and tactile feedback, while a base policy predicts end-effector pose and gripper open/close action. Our experiments show that, compared to position control, direct force control with TF-Gripper improves grasp stability and overall task performance across six real-world tasks. We further show that tactile feedback is essential for force regulation, and that RETAF consistently outperforms baselines and can be integrated with various base policies. We hope this work opens a path for scaling the learning of force-controlled policies in robotic manipulation. Project page: https://force-gripper.github.io .",
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2602.10013v2/teaser.png",
+   "arxiv_checked": true,
+   "score": 7,
+   "score_reason": "Learning force-regulated manipulation with low-cost tactile gripper.",
+   "source": "https://doi.org/10.1109/lra.2026.3760749",
+   "added": "2026-12-09T12:34:12+00:00",
+   "summary": {
+    "tldr": "A ~$150 tactile force-controlled gripper plus RETAF, a high-frequency force policy, improve handling of fragile objects.",
+    "problem": "Many everyday objects, such as potato chips, need precise grasp-force regulation. Commercial grippers are either expensive or have too high a minimum force for studying force-controlled policy learning. Standard low-frequency policies also struggle because force regulation is reactive and depends on contact.",
+    "method": "TF-Gripper is a low-cost parallel-jaw gripper with tactile feedback. It has an effective force range of 0.45-45 N and works with different robot arms. A paired teleoperation device records the grasping force the human applies. RETAF separates force control from arm control: a base policy predicts end-effector pose and gripper open/close, while a separate high-frequency module regulates grasp force from wrist images and tactile feedback.",
+    "results": "Across six real-world tasks, direct force control with TF-Gripper gave better grasp stability and task performance than position control. Tactile feedback proved essential for force regulation. RETAF consistently beat the baselines and worked with several base policies. The abstract gives no numeric success rates.",
+    "why_it_matters": "Cheap open hardware plus a modular force-adaptation layer that sits on top of existing policies (e.g., diffusion policies or VLAs) could make learning contact-rich manipulation easier to scale. The evidence is limited to six real-world tasks.",
+    "tags": [
+     "robot manipulation",
+     "tactile sensing",
+     "force control",
+     "low-cost hardware"
+    ],
+    "tldr_zh": "约150美元的触觉力控夹爪加高频力调节框架RETAF，提升易碎物体操作表现。",
+    "problem_zh": "很多日常物体（比如薯片）需要精确调节抓取力。商用夹爪要么太贵，要么最小力太大，不适合研究力控策略学习。力调节具有反应性且依赖接触，常规低频策略很难稳定完成。",
+    "method_zh": "作者提出 TF-Gripper：一款集成触觉反馈的低成本平行夹爪，有效力范围0.45-45 N，可适配不同机械臂，并配套能记录人手施加抓取力的遥操作设备。RETAF 把抓取力控制和机械臂位姿预测解耦：base policy 负责输出末端位姿和夹爪开合，另一个高频模块根据腕部图像和触觉反馈实时调节抓取力。",
+    "results_zh": "在6个真实世界任务中，TF-Gripper 的直接力控在抓取稳定性和整体任务表现上都优于位置控制。触觉反馈对力调节必不可少。RETAF 始终优于各 baseline，并能接入不同的 base policy。摘要没有给出具体成功率数字。",
+    "why_it_matters_zh": "廉价硬件加上可叠加在现有策略（如 diffusion policy 或 VLA）之上的力调节模块，有望让接触丰富的操作学习更容易规模化；不过目前只在6个真实任务上做了验证。"
+   }
   }
  ],
  "id": "ra-l",
@@ -672,5 +725,5 @@
  "short": "RA-L",
  "field": "journal",
  "all": false,
- "updated": "2026-12-09T11:20:25+00:00"
+ "updated": "2026-12-09T12:34:22+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:25:11+00:00",
+ "updated": "2026-12-09T12:41:07+00:00",
  "columns": [
   {
    "id": "corl-2026",
@@ -96,11 +96,11 @@
    "field": "robotics",
    "year": 2026,
    "counts": {
-    "best": 7,
+    "best": 8,
     "finalist": 16
    },
-   "total": 23,
-   "updated": "2026-12-09T11:05:45+00:00"
+   "total": 24,
+   "updated": "2026-12-09T12:28:40+00:00"
   },
   {
    "id": "iros-2025",
@@ -110,11 +110,11 @@
    "field": "robotics",
    "year": 2025,
    "counts": {
-    "best": 4,
-    "finalist": 4
+    "best": 7,
+    "finalist": 6
    },
-   "total": 8,
-   "updated": "2026-12-09T11:11:40+00:00"
+   "total": 13,
+   "updated": "2026-12-09T12:33:42+00:00"
   },
   {
    "id": "neurips-2026",
@@ -222,12 +222,12 @@
    },
    "counts": {
     "best": 2,
-    "finalist": 63,
+    "finalist": 71,
     "oral": 10,
     "spotlight": 6
    },
-   "total": 81,
-   "updated": "2026-12-09T11:41:48+00:00"
+   "total": 89,
+   "updated": "2026-12-09T12:40:02+00:00"
   },
   {
    "id": "cvpr-2025",
@@ -275,12 +275,13 @@
    "field": "cv",
    "year": 2026,
    "counts": {
-    "finalist": 4,
+    "best": 1,
+    "finalist": 5,
     "oral": 9,
     "spotlight": 6
    },
-   "total": 19,
-   "updated": "2026-12-09T11:45:47+00:00"
+   "total": 21,
+   "updated": "2026-12-09T12:41:07+00:00"
   },
   {
    "id": "science-robotics",
@@ -333,10 +334,10 @@
    "field": "journal",
    "all": false,
    "counts": {
-    "article": 12
+    "article": 13
    },
-   "total": 12,
-   "updated": "2026-12-09T11:20:15+00:00"
+   "total": 13,
+   "updated": "2026-12-09T12:34:12+00:00"
   },
   {
    "id": "nature",
@@ -366,5 +367,6 @@
    "total": 1,
    "updated": "2026-12-09T11:22:14+00:00"
   }
- ]
+ ],
+ "delivered": "2026-12-09T12:43:55+00:00"
 }

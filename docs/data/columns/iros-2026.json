@@ -54,6 +54,60 @@
    }
   },
   {
+   "id": "doi-10-1109-iros61738-2026-11777524",
+   "column": "iros-2026",
+   "tier": "best",
+   "award": "IROS Best Paper Award on Robot Mechanisms and Design, Sponsored by Cornerstone Robotics",
+   "evidence": "https://2026.ieee-iros.org/program/awards/",
+   "title": "Design, Modeling, and Performance of a Robotic Zipper for Self-Donning Clothing *",
+   "authors": [
+    "Amanda Weckerly",
+    "Wooseok Kim",
+    "Megan C. Coram",
+    "Ellen Li",
+    "Sophie Lin",
+    "Gabriel Unger",
+    "Isabella Szabo",
+    "Allison M. Okamura",
+    "Cynthia Sung"
+   ],
+   "venue": "IROS 2026",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/iros61738.2026.11777524",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/iros61738.2026.11777524",
+   "published": null,
+   "abstract": "Dressing is a basic activity of daily living that can be difficult for individuals with mobility or dexterity limitations, creating a need for adaptive garments. We propose self-donning apparel enabled by robotic zippers and integrated seam design. The robot features a motor-driven spur gear that interlocks with zipper teeth, along with a snap-on mechanism for attachment and removal from the garment. We present a quasistatic analysis of the forces applied by the robotic zipper to the garment, quantifying how garment weight, orientation, and local curvature influence the required motor torque. Required torque scales linearly with garment mass, from 0.045 N·m/kg (horizontal) to 0.11 N·m/kg (vertical), and for untensioned garments varies by at most 3.7% across fabric entry angles. The zipper robot continuously traverses fabric curvatures with radii as small as 10 mm for untensioned fabric and 20 mm for fabric tensioned to 2.9 N. We integrate the robotic zipper into garments of varying zipper path, curvature, material, and donning strategy complexity, and demonstrate both single- and multi-robot configurations for self-donning clothing.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/iros61738.2026.11777524",
+   "added": "2026-12-09T12:28:40+00:00",
+   "summary": {
+    "tldr": "A snap-on, gear-driven robotic zipper enables self-donning garments, traversing fabric curves down to 10 mm radius.",
+    "problem": "Dressing is hard for people with limited mobility or dexterity, and existing adaptive garments still require manual fastening; there is no compact actuator that can autonomously close garment seams.",
+    "method": "A small robot uses a motor-driven spur gear that meshes directly with zipper teeth and a snap-on mechanism to attach/detach from the garment, with seams designed around zipper paths. A quasistatic force model relates garment weight, orientation, and local curvature to required motor torque. The zipper is integrated into multiple garments with single- and multi-robot configurations.",
+    "results": "Required torque scales linearly with garment mass (0.045 N·m/kg horizontal to 0.11 N·m/kg vertical) and varies at most 3.7% with entry angle for untensioned fabric; the robot traverses curvature radii down to 10 mm untensioned and 20 mm at 2.9 N tension. Won IROS 2026 Best Paper in Robot Mechanisms and Design.",
+    "why_it_matters": "An award-winning assistive wearable-robotics mechanism, but hardware-focused with no learning component, so peripheral to robot learning interests.",
+    "tags": [
+     "assistive robotics",
+     "wearable robotics",
+     "mechanism design",
+     "soft robotics"
+    ],
+    "tldr_zh": "提出可卡扣安装、齿轮驱动的机器人拉链，实现自助穿衣，可通过10 mm半径曲线。",
+    "problem_zh": "行动或手部灵活性受限的人穿衣困难，现有适应性服装仍需手动扣合，缺少能自主闭合服装接缝的紧凑执行器。",
+    "method_zh": "机器人用电机驱动的直齿轮直接啮合拉链齿，并通过卡扣机构在服装上装卸，同时围绕拉链路径设计接缝。作者建立准静态力学模型，分析服装重量、朝向和局部曲率对所需电机扭矩的影响，并在多种服装中演示单机器人与多机器人配置。",
+    "results_zh": "所需扭矩随服装质量线性增长（水平0.045 N·m/kg，竖直0.11 N·m/kg），无张力时随进入角度变化不超过3.7%；可连续通过无张力10 mm、2.9 N张力下20 mm的曲率半径。获IROS 2026机构与设计最佳论文奖。",
+    "why_it_matters_zh": "获奖的辅助可穿戴机器人机构工作，但偏硬件设计、无学习成分，与robot learning方向关联较弱。"
+   }
+  },
+  {
    "id": "2607.12275",
    "column": "iros-2026",
    "tier": "best",
@@ -1231,5 +1285,5 @@
  "year": 2026,
  "title": "IROS 2026",
  "field": "robotics",
- "updated": "2026-12-09T11:05:55+00:00"
+ "updated": "2026-12-09T12:30:21+00:00"
 }

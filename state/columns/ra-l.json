@@ -4362,32 +4362,7 @@
   ]
  },
  "awards": null,
- "drops": [
-  {
-   "column": "ra-l",
-   "title": "YMSkater: Learning Skating Locomotion via Model-Guided Reinforcement Learning",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "ra-l",
-   "title": "DT-TacVLA: A Dual-Timescale Tactile-Enhanced Vision-Language-Action Model for Contact-Rich Manipulation",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "ra-l",
-   "title": "Pick Your Moments: Motion-Aware Speed Adaptation for Fast VLA Execution",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "ra-l",
-   "title": "PGDP: Physics-Guided Diffusion Policy for Multi-Rate Control in Contact-Rich Manipulation",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  }
- ],
- "checked": "2026-12-09T11:17:27+00:00",
+ "drops": [],
+ "checked": "2026-12-09T12:33:59+00:00",
  "since": "2026-06-01"
 }

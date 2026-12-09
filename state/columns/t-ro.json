@@ -590,14 +590,7 @@
   ]
  },
  "awards": null,
- "drops": [
-  {
-   "column": "t-ro",
-   "title": "Multicopter Reinforcement Learning Control With Safety Guarantees",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  }
- ],
- "checked": "2026-12-09T11:15:21+00:00",
+ "drops": [],
+ "checked": "2026-12-09T12:33:45+00:00",
  "since": "2026-06-01"
 }

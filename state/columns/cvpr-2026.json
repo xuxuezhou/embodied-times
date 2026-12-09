@@ -3467,55 +3467,7 @@
  "drops": [
   {
    "column": "cvpr-2026",
-   "title": "CineBrain: A Large-Scale Multi-Modal Audiovisual Brain Dataset for Brain-Conditioned Video Generation",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
    "title": "Dual-level Adapter Boosting Prompt-free Curvilinear Structure Segmentation",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "FedAdamom: Adaptive Momentum for Improved Generalization in Federated Optimization",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "Learning Diffeomorphism for Medical Image Registration with Time-Embedded Architectures Using Semigroup Regularization",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "Learning Latent Concepts for Detecting Out-of-Distribution Objects",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "Linear Fundamental Matrix Estimation from 7 or 5 Points",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "MAMMA: Markerless Accurate Multi-person Motion Acquisition",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "Texvent: Asynchronous Event Data Simulation via Text Prompt",
-   "award": "Award Candidate",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "cvpr-2026",
-   "title": "U^2Flow: Uncertainty-Aware Unsupervised Optical Flow Estimation",
    "award": "Award Candidate",
    "why": "no abstract found, or the summary failed"
   }

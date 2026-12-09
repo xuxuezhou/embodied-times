@@ -710,24 +710,5 @@
    }
   ]
  },
- "drops": [
-  {
-   "column": "eccv-2026",
-   "title": "Heat Kernel Textures -- the Geodesic Gaussians That Do Not Splat",
-   "award": "Best Paper",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "eccv-2026",
-   "title": "Poppy: Polarization-Based Plug-and-Play Guidance for Enhancing Surface Normal Estimation",
-   "award": "Best Paper Honorable Mention",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "eccv-2026",
-   "title": "Steerable Vision Transformers",
-   "award": null,
-   "why": "no abstract found, or the summary failed"
-  }
- ]
+ "drops": []
 }
