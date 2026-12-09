@@ -50,9 +50,9 @@ That text drives the ranking.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python run.py --limit 80 --no-email   # quick test: rate only 80 papers, no email
-sh scripts/run-local.sh                         # full run + email + push
-.venv/bin/python run.py --email-only            # resend the latest digest
+.venv/bin/python run.py --limit 80 --no-deliver # quick test: rate only 80 papers, send nothing
+sh scripts/run-local.sh                         # full run, git push, then deliver
+.venv/bin/python run.py --deliver               # resend the latest digest (push, and email if enabled)
 .venv/bin/python run.py --resummarize           # rewrite the latest day's summaries (or --resummarize DATE)
 cd docs && python3 -m http.server               # preview the site at localhost:8000
 ```

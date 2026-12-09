@@ -1,11 +1,11 @@
-"""Daily pipeline: fetch arXiv -> rate -> summarize top papers -> write docs/data -> email.
+"""Daily pipeline: fetch arXiv -> rate -> summarize top papers -> write docs/data -> deliver (push, email).
 
 Usage:
   python run.py                    # full run
-  python run.py --no-email         # build the site data only
+  python run.py --no-deliver       # build the site data only
   python run.py --limit 80         # rate only the first 80 papers (cheap test)
   python run.py --feed feed.xml    # use a saved RSS file instead of downloading
-  python run.py --email-only       # resend the email for the latest saved day
+  python run.py --deliver          # deliver the latest saved day through every enabled channel, once the site lists it
   python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
 """
 
@@ -16,13 +16,15 @@ import json
 import logging
 import os
 import sys
+import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
-from digest import fetch, llm, mailer
+from digest import fetch, llm, mailer, notify
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data"
@@ -75,17 +77,47 @@ def write_day(day: dict, cfg: dict) -> None:
         "title": cfg["site"]["title"],
         "subtitle": cfg["site"]["subtitle"],
         "categories": cfg["arxiv"]["categories"],
+        **({"vapid_public_key": cfg["push"]["vapid_public_key"]} if cfg["push"]["enabled"] else {}),
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "days": sorted(days, key=lambda d: d["date"], reverse=True),
     }
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1))
 
 
+def latest_day() -> dict:
+    index = json.loads((DATA / "index.json").read_text())
+    return json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
+
+
+def wait_for_site(date: str, cfg: dict, timeout: int = 600) -> None:
+    """Wait until the published site lists the day, so a tap on the notification opens it and not the day before."""
+    url = cfg["site"]["url"].rstrip("/") + "/data/index.json"
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            with urllib.request.urlopen(f"{url}?t={time.time():.0f}", timeout=20) as r:  # the query skips the CDN cache
+                if any(d["date"] == date for d in json.load(r)["days"]):
+                    return
+        except Exception as e:
+            log.info("waiting for %s: %s", url, e)
+        if time.monotonic() > deadline:
+            log.warning("%s still does not list %s after %d s; delivering anyway", url, date, timeout)
+            return
+        time.sleep(15)
+
+
+def deliver(day: dict, cfg: dict) -> None:
+    """Send the day through every channel config.yaml enables."""
+    if cfg["push"]["enabled"]:
+        notify.send_push(notify.render_push(day, cfg), cfg["push"]["subject"])
+    if cfg["email"]["enabled"]:
+        mailer.send_email(*mailer.render_email(day, cfg))
+        log.info("email sent")
+
+
 def resummarize(date: str, cfg: dict) -> None:
     """Rewrite a saved day's summaries, overview and sections; ratings, figures, top picks and order stay."""
-    if date == "latest":
-        date = json.loads((DATA / "index.json").read_text())["days"][0]["date"]
-    day = json.loads((DATA / f"{date}.json").read_text())
+    day = latest_day() if date == "latest" else json.loads((DATA / f"{date}.json").read_text())
     papers = day["papers"]
     old = {p["id"]: p.get("summary") for p in papers}
     llm.summarize_papers(papers, cfg)
@@ -98,27 +130,27 @@ def resummarize(date: str, cfg: dict) -> None:
     day["overview"] = overview or day.get("overview")
     day["sections"] = build_sections(papers, day["overview"])
     write_day(day, cfg)
-    log.info("rewrote docs/data/%s.json: %d of %d summaries new", date, len(papers) - failed, len(papers))
+    log.info("rewrote docs/data/%s.json: %d of %d summaries new", day["date"], len(papers) - failed, len(papers))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-email", action="store_true")
-    ap.add_argument("--email-only", action="store_true")
+    ap.add_argument("--no-deliver", action="store_true", help="build only; send no push or email")
+    ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day through every enabled channel, once the published site lists it")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--feed", type=Path)
     ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
     ap.add_argument("--resummarize", nargs="?", const="latest", metavar="DATE",
-                    help="rewrite the summaries and overview of a saved day (default: latest); sends no email")
+                    help="rewrite the summaries and overview of a saved day (default: latest); delivers nothing")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
 
-    if args.email_only:
-        index = json.loads((DATA / "index.json").read_text())
-        day = json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
-        mailer.send_email(*mailer.render_email(day, cfg))
-        log.info("email sent for %s", day["date"])
+    if args.deliver:
+        day = latest_day()
+        wait_for_site(day["date"], cfg)
+        deliver(day, cfg)
+        log.info("delivered %s", day["date"])
         return 0
 
     if args.resummarize:
@@ -168,9 +200,8 @@ def main() -> int:
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write("built=true\n")
 
-    if cfg["email"]["enabled"] and not args.no_email:
-        mailer.send_email(*mailer.render_email(day, cfg))
-        log.info("email sent")
+    if not args.no_deliver:
+        deliver(day, cfg)
     return 0
 
 

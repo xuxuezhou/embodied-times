@@ -36,8 +36,17 @@ summary:
   effort: medium
 
 email:
-  enabled: true
+  enabled: false                  # turned off in favor of push; set true to email again (needs the SMTP secrets)
   top_n: 15                       # papers listed in the email (the page shows all top_n)
   subject_prefix: "[The Embodied Times]"
+
+# Web Push to the installed app: the headline and top picks, opening that day's page.
+# Devices subscribe with the page's NOTIFY button; their subscriptions go in the PUSH_SUBSCRIPTIONS secret.
+push:
+  enabled: true
+  vapid_public_key: "BPArl5PZ2R9-sGbUH_imO2qktZW0I5gByNPpmjTxXZ-WwWzhAyXh3bL7EQQTn5NXp-jvUidfqxK1DFc4m-wzF6A"
+  # VAPID contact claim: the site's origin, so no email address is needed. pywebpush rejects an https URL with a path.
+  # The matching private key is the VAPID_PRIVATE_KEY secret.
+  subject: "https://xuxuezhou.github.io"
 
 concurrency: 3                    # parallel claude processes; keep low to stay under subscription rate limits
