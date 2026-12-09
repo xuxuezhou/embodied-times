@@ -146,6 +146,12 @@ def rate_papers(papers: list[dict], cfg: dict) -> None:
 
 # ---------------------------------------------------------------- summaries
 
+ZH_RULE = (
+    "the same content written naturally in Simplified Chinese for a Chinese-speaking ML researcher, not a "
+    "word-for-word translation. Keep model, dataset and benchmark names and standard technical terms "
+    "(e.g. VLA, sim-to-real, RL) in English, and keep numbers exact."
+)
+
 SUMMARY_SCHEMA = {
     "type": "object",
     "properties": {
@@ -155,8 +161,14 @@ SUMMARY_SCHEMA = {
         "results": {"type": "string"},
         "why_it_matters": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
+        "tldr_zh": {"type": "string"},
+        "problem_zh": {"type": "string"},
+        "method_zh": {"type": "string"},
+        "results_zh": {"type": "string"},
+        "why_it_matters_zh": {"type": "string"},
     },
-    "required": ["tldr", "problem", "method", "results", "why_it_matters", "tags"],
+    "required": ["tldr", "problem", "method", "results", "why_it_matters", "tags",
+                 "tldr_zh", "problem_zh", "method_zh", "results_zh", "why_it_matters_zh"],
     "additionalProperties": False,
 }
 
@@ -171,7 +183,9 @@ the abstract does not state; if the abstract gives no quantitative result, say w
 - method: 2-3 sentences on the key idea, specific enough to tell it apart from prior work.
 - results: 1-2 sentences, with the concrete numbers the abstract reports.
 - why_it_matters: 1 sentence on why this researcher might care, or the main caveat.
-- tags: 2-4 short lowercase topic tags (e.g. "sim-to-real", "llm agents", "3d reconstruction")."""
+- tags: 2-4 short lowercase topic tags (e.g. "sim-to-real", "llm agents", "3d reconstruction").
+- tldr_zh, problem_zh, method_zh, results_zh, why_it_matters_zh: """ + ZH_RULE + """
+  tldr_zh is one sentence of at most 40 Chinese characters."""
 
 
 def _summarize(p: dict, cfg: dict) -> None:
@@ -203,6 +217,8 @@ OVERVIEW_SCHEMA = {
     "properties": {
         "headline": {"type": "string"},
         "overview": {"type": "string"},
+        "headline_zh": {"type": "string"},
+        "overview_zh": {"type": "string"},
         "themes": {
             "type": "array",
             "items": {
@@ -211,13 +227,15 @@ OVERVIEW_SCHEMA = {
                     "name": {"type": "string"},
                     "description": {"type": "string"},
                     "paper_ids": {"type": "array", "items": {"type": "string"}},
+                    "name_zh": {"type": "string"},
+                    "description_zh": {"type": "string"},
                 },
-                "required": ["name", "description", "paper_ids"],
+                "required": ["name", "description", "paper_ids", "name_zh", "description_zh"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["headline", "overview", "themes"],
+    "required": ["headline", "overview", "headline_zh", "overview_zh", "themes"],
     "additionalProperties": False,
 }
 
@@ -229,6 +247,7 @@ You get today's top papers, already ranked. Write:
 - headline: at most 12 words naming the most notable thing today.
 - overview: one paragraph of 3-5 sentences on what stands out today and why, naming specific papers by short title.
 - themes: 2-5 themes that group today's papers; each has a short name, a one-sentence description, and the ids of its papers.
+- headline_zh, overview_zh, and each theme's name_zh and description_zh: """ + ZH_RULE + """
 Be specific and plain; no hype words."""
 
 
