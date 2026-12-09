@@ -1,0 +1,19 @@
+{
+ "title": "Daily Paper Digest",
+ "subtitle": "New arXiv papers in robotics, ML, vision and language, ranked and summarized by Claude every weekday.",
+ "categories": [
+  "cs.RO",
+  "cs.LG",
+  "cs.CV",
+  "cs.CL"
+ ],
+ "updated": "2026-12-09T03:48:36+00:00",
+ "days": [
+  {
+   "date": "2026-12-08",
+   "headline": "World action models scale up: WE-Dream, TouchWAM and DexWAM pretrain on human video",
+   "selected": 30,
+   "total": 1332
+  }
+ ]
+}
