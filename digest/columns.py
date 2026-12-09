@@ -86,7 +86,7 @@ FIRST_YEAR = 2025  # the backfill starts here
 # match before rating, for the general journals that publish thousands of items a year. per_month: how many rated
 # articles a month at most.
 JOURNALS: dict[str, dict] = {
-    "science-robotics": dict(name="Science Robotics", short="Sci Robotics", issn="2470-9476", all=True),
+    "science-robotics": dict(name="Science Robotics", short="SciRob", issn="2470-9476", all=True),
     "t-ro": dict(name="IEEE T-RO", short="T-RO", issn="1552-3098", per_month=3),
     "ijrr": dict(name="IJRR", short="IJRR", issn="0278-3649", per_month=2),
     "ra-l": dict(name="IEEE RA-L", short="RA-L", issn="2377-3766", per_month=2, min_score=7),
