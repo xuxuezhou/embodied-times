@@ -1,212 +1,6 @@
 {
  "papers": [
   {
-   "id": "2010.11251",
-   "added": "2026-12-09",
-   "issue": 106,
-   "source": {
-    "kind": "title",
-    "input": "Learning quadrupedal locomotion over challenging terrain"
-   },
-   "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
-   "authors": [
-    "Joonho Lee",
-    "Jemin Hwangbo",
-    "Lorenz Wellhausen",
-    "Vladlen Koltun",
-    "Marco Hutter"
-   ],
-   "venue": "Science Robotics 2020",
-   "year": 2020,
-   "url": "https://doi.org/10.1126/scirobotics.abc5986",
-   "pdf": "https://arxiv.org/pdf/2010.11251",
-   "code": "https://github.com/leggedrobotics/learning_quadrupedal_locomotion_over_challenging_terrain_supplementary",
-   "project": "https://leggedrobotics.github.io/rl-blindloco/",
-   "arxiv_id": "2010.11251",
-   "abstract": "Some of the most challenging environments on our planet are accessible to quadrupedal animals but remain out of reach for autonomous machines. Legged locomotion can dramatically expand the operational domains of robotics. However, conventional controllers for legged locomotion are based on elaborate state machines that explicitly trigger the execution of motion primitives and reflexes. These designs have escalated in complexity while falling short of the generality and robustness of animal locomotion. Here we present a radically robust controller for legged locomotion in challenging natural environments. We present a novel solution to incorporating proprioceptive feedback in locomotion control and demonstrate remarkable zero-shot generalization from simulation to natural environments. The controller is trained by reinforcement learning in simulation. It is based on a neural network that acts on a stream of proprioceptive signals. The trained controller has taken two generations of quadrupedal ANYmal robots to a variety of natural environments that are beyond the reach of prior published work in legged locomotion. The controller retains its capability under conditions that have never been encountered during training: deformable terrain such as mud and snow, dynamic footholds such as rubble, and overground impediments such as thick vegetation and gushing water. The proposed work opens new frontiers for robotics and indicates that radical robustness in natural environments can be achieved by training in much simpler domains.",
-   "categories": [
-    "cs.RO",
-    "cs.LG",
-    "eess.SY"
-   ],
-   "figure": "https://arxiv.org/html/2010.11251v1/figure1.png",
-   "note": null,
-   "summary": {
-    "tldr": "An RL-trained proprioceptive controller moves ANYmal robots across mud, snow, rubble and vegetation after zero-shot sim-to-real transfer.",
-    "problem": "Conventional legged controllers rely on complex hand-designed state machines and reflexes. They lack the generality and robustness of animal locomotion on deformable, slippery or unstable natural terrain.",
-    "method": "A teacher policy that sees privileged information (terrain profile, contact states, friction, disturbances) is first trained with RL in simulation. It is then distilled into a student policy whose temporal convolutional network reads only a history of proprioceptive signals, so it implicitly infers the terrain. Training uses an adaptive terrain curriculum over procedurally generated terrains, and the policy outputs residual adjustments to periodic foot-trajectory generators.",
-    "results": "The controller transfers zero-shot to two generations of ANYmal robots. It traverses mud, snow, rubble, thick vegetation, gushing water and steep hiking trails, none of which appeared in training. According to the paper, it outperforms the robot's prior model-based controller in robustness and speed on these terrains.",
-    "why_it_matters": "This is a foundational sim-to-real locomotion paper. It popularized teacher-student privileged distillation and terrain curricula, which later blind and perceptive legged-RL work widely adopted.",
-    "tags": [
-     "sim-to-real",
-     "legged locomotion",
-     "reinforcement learning",
-     "privileged learning"
-    ],
-    "tldr_zh": "仅靠本体感知的RL控制器，zero-shot迁移后让ANYmal穿越泥地、雪地和碎石等野外地形。",
-    "problem_zh": "传统足式机器人控制依赖复杂的手工状态机和反射规则，设计繁琐。在泥地、雪地、松动碎石等自然地形上，它们远不如动物稳健，也难以泛化。",
-    "method_zh": "先在仿真中用RL训练teacher策略，它能获取地形高度、接触状态、摩擦系数等特权信息。再把它蒸馏成只依赖本体感知历史的student策略：student用TCN处理历史信号，隐式推断地形特性。训练采用基于程序化地形的自适应课程，策略在周期性足端轨迹生成器上输出残差调整。",
-    "results_zh": "控制器zero-shot部署到两代ANYmal机器人上，能穿越训练中从未见过的泥地、雪地、碎石、茂密植被、湍急水流和陡峭山路。论文称，它在这些地形上的鲁棒性和速度都优于机器人原有的基于模型的控制器。",
-    "why_it_matters_zh": "这是足式机器人sim-to-real的奠基性工作，推广了teacher-student特权蒸馏和地形课程学习，后续大量盲走与感知型足式RL工作都沿用了这一范式。"
-   }
-  },
-  {
-   "id": "2612.10741",
-   "added": "2026-12-09",
-   "issue": 105,
-   "source": {
-    "kind": "arxiv",
-    "input": "https://arxiv.org/abs/2612.10741"
-   },
-   "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
-   "authors": [
-    "Liang Heng",
-    "Boqian Li",
-    "Weiduo Yuan",
-    "Hongyi Jing",
-    "Songlin Wei",
-    "Jionghao Wang",
-    "Xiawei Liu",
-    "Muchen Xu",
-    "Haoyi Lin",
-    "Henghui Bao",
-    "Haonan Chang",
-    "Di Huang",
-    "Yue Wang"
-   ],
-   "venue": null,
-   "year": 2026,
-   "url": "https://arxiv.org/abs/2612.10741",
-   "pdf": "https://arxiv.org/pdf/2612.10741",
-   "code": "https://github.com/YueWangWE/WE-Dream",
-   "project": "https://yuewangwe.github.io/WE-Dream/",
-   "arxiv_id": "2612.10741",
-   "abstract": "We introduce WE-Dream, a 16B-parameter humanoid world-action foundation model that transfers experience from up to 10k hours of human egocentric video to whole-body control through latent-action pretraining. We equip WE-Dream with routed attention to enable efficient action-only inference without generating future video. To evaluate both task acquisition and generalization, we introduce a room-scale real-robot benchmark built around nine long-horizon household tasks. We jointly post-train WE-Dream on these tasks to obtain a single generalist policy for Unitree G1, and evaluate its in-distribution performance (ID), generalization to new positions, objects, and backgrounds (L1), and ability to execute unseen compositions of learned skills (L2). On this benchmark, WE-Dream outperforms the strongest external baseline in each setting by 42.2, 51.7, and 65.0 percentage points on ID, L1, and L2, respectively. Scaling latent-action pretraining from 2k to 10k hours improves downstream performance. On the same 2k-hour dataset, latent-action pretraining yields stronger humanoid transfer than hand-pose supervision and action-free video pretraining, improving success over hand-pose supervision by 20.0, 33.3, and 40.0 percentage points on ID, L1, and L2, respectively. In a separate ID ablation, efficient action-only inference achieves similar aggregate success to joint video-action inference within the same mixed-routing checkpoint, while mixed training improves both modes over their fixed-route counterparts. With FP8 quantization and real-time chunking, action-only inference enables the 16B-parameter policy to run on a single RTX 5090 with ~260 ms latency (2.9x speedup over joint mode) with otherwise identical settings, while maintaining a continuous 30 Hz whole-body action stream. Code, model weights, pretraining data, and real-robot data are available for research purposes on the project page.",
-   "categories": [
-    "cs.RO"
-   ],
-   "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png",
-   "note": null,
-   "summary": {
-    "tldr": "A 16B humanoid world-action model pretrained on 10k hours of egocentric video via latent actions beats WAM/VLA baselines by large margins.",
-    "problem": "Two questions about scaling humanoid world-action models on human egocentric video: which action representation transfers best to whole-body robot control, and whether the model must generate future video at test time, which is expensive.",
-    "method": "WE-Dream starts from Wan2.1-I2V-14B. It is pretrained on human video to predict 32-D latent actions taken from a frozen DreamDojo latent action model, not hand poses, then post-trained on a Unitree G1 using SONIC latent body commands plus hand and neck targets. Routed attention randomly lets action queries either see or skip the noisy future-video tokens during training (p=0.5). At deployment the policy runs action-only, updating 25 tokens per DiT pass instead of 465, and combines this with FP8 quantization, KV caching and real-time chunking.",
-    "results": "On 9 household loco-manipulation tasks, WE-Dream-10k reaches 90.0% ID, 86.7% L1 and 72.5% L2 success. That beats the best external baselines (Cosmos3, Ψ0, DreamZero, GR00T N1.7, π0.5, among others) by 42.2, 51.7 and 65.0 points. At the 2k-hour scale, latent-action pretraining beats hand-pose pretraining by 20.0/33.3/40.0 points, and scaling from 2k to 10k hours lifts ID success from 81.1% to 90.0%. Action-only inference matches joint inference (40.0% vs 38.9% in the ablation) and runs at about 260 ms on one RTX 5090, a 2.9× speedup.",
-    "why_it_matters": "It offers an openly released recipe (code, weights, data) for scaling humanoid world-action models with human video and deploying them efficiently. The caveats: it is tested on one robot, and evaluation is small (10 trials per task or condition).",
-    "tags": [
-     "world-action models",
-     "humanoid loco-manipulation",
-     "latent actions",
-     "egocentric video pretraining"
-    ],
-    "tldr_zh": "16B人形world-action模型用latent action在1万小时第一视角视频上预训练，大幅超越WAM/VLA基线",
-    "problem_zh": "用人类第一视角视频扩展人形world-action model（WAM）时，有两个问题没有答案：哪种动作表征最能迁移到全身控制？推理时是否必须生成昂贵的未来视频？",
-    "method_zh": "以Wan2.1-I2V-14B初始化。在人类视频上预训练时，不用手部位姿作监督，而是预测冻结的DreamDojo LAM提取的32维latent action；之后在Unitree G1上后训练，输出SONIC潜在身体指令以及手部、颈部目标。提出routed attention：训练时以p=0.5随机决定action query能否看到带噪的未来视频token。部署时只做action-only推理，每次DiT前向只处理25个token（joint模式为465个），再配合FP8量化、KV cache和real-time chunking。",
-    "results_zh": "在9个家务loco-manipulation任务上，WE-Dream-10k的ID、L1、L2成功率分别为90.0%、86.7%、72.5%，比最强外部基线高42.2、51.7、65.0个百分点，对比基线包括Cosmos3、Ψ0、DreamZero、GR00T N1.7、π0.5等。在2k小时规模下，latent action预训练比手部位姿预训练分别高20.0/33.3/40.0个百分点；预训练数据从2k扩到10k小时，ID成功率从81.1%升到90.0%。action-only推理与joint推理成功率相当（消融中为40.0% vs 38.9%），单张RTX 5090上延迟约260 ms，提速2.9×。",
-    "why_it_matters_zh": "代码、权重和数据全部开源，提供了一套用人类视频扩展人形WAM并高效部署的方案；不足之处是只在单一机器人上验证，每个任务或条件仅10次试验，评测规模偏小。"
-   }
-  },
-  {
-   "id": "1703.06907",
-   "added": "2026-12-09",
-   "issue": 103,
-   "source": {
-    "kind": "doi",
-    "input": "10.1109/IROS.2017.8202133"
-   },
-   "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
-   "authors": [
-    "Josh Tobin",
-    "Rachel Fong",
-    "Alex Ray",
-    "Jonas Schneider",
-    "Wojciech Zaremba",
-    "Pieter Abbeel"
-   ],
-   "venue": "IROS 2017",
-   "year": 2017,
-   "url": "https://doi.org/10.1109/IROS.2017.8202133",
-   "pdf": "https://arxiv.org/pdf/1703.06907",
-   "code": null,
-   "project": null,
-   "arxiv_id": "1703.06907",
-   "abstract": "Bridging the 'reality gap' that separates simulated robotics from experiments on hardware could accelerate robotic research through improved data availability. This paper explores domain randomization, a simple technique for training models on simulated images that transfer to real images by randomizing rendering in the simulator. With enough variability in the simulator, the real world may appear to the model as just another variation. We focus on the task of object localization, which is a stepping stone to general robotic manipulation skills. We find that it is possible to train a real-world object detector that is accurate to 1.5 cm and robust to distractors and partial occlusions using only data from a simulator with non-realistic random textures. To demonstrate the capabilities of our detectors, we show they can be used to perform grasping in a cluttered environment. To our knowledge, this is the first successful transfer of a deep neural network trained only on simulated RGB images (without pre-training on real images) to the real world for the purpose of robotic control.",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "figure": "https://arxiv.org/html/1703.06907v1/main_figure_v5.png",
-   "note": null,
-   "summary": {
-    "tldr": "Randomizing simulator rendering lets object detectors trained only on synthetic images localize real objects to 1.5 cm.",
-    "problem": "The reality gap means models trained on simulated images usually fail on real hardware, which limits how much cheap simulated data robotics can use.",
-    "method": "Rather than making the simulator photorealistic, the authors randomize its rendering: textures (non-realistic and random), lighting, camera pose and distractor objects. A CNN is trained only on these varied synthetic RGB images, with no pre-training on real images, to predict object positions. The bet is that with enough variation, the real world looks to the model like just another variation.",
-    "results": "The real-world object detector is accurate to 1.5 cm and stays robust to distractors and partial occlusions. Its predictions are good enough to drive grasping in a cluttered scene. The authors claim this is the first deep network trained only on simulated RGB images to transfer to real-world robot control.",
-    "why_it_matters": "This is the foundational domain randomization paper behind much later sim-to-real robot learning, such as OpenAI's dexterous manipulation work, though its own experiments cover only object localization.",
-    "tags": [
-     "sim-to-real",
-     "domain randomization",
-     "robot manipulation",
-     "object localization"
-    ],
-    "tldr_zh": "随机化仿真渲染后，仅用合成图像训练的检测器在真实场景中定位精度可达1.5 cm。",
-    "problem_zh": "仿真与现实之间存在 reality gap，仿真图像上训练的模型通常无法直接用于真实硬件，机器人因此难以充分利用廉价的仿真数据。",
-    "method_zh": "作者不去追求照片级逼真的仿真，而是对渲染做大量随机化，包括非真实的随机纹理、光照、相机位姿和干扰物体。CNN 完全在这些多样化的合成 RGB 图像上训练，不用真实图像预训练，直接预测物体位置。思路是：只要仿真的变化足够丰富，真实世界在模型看来就只是其中又一种变化。",
-    "results_zh": "真实世界中的物体检测精度达到1.5 cm，对干扰物和部分遮挡都很鲁棒，可以支撑杂乱场景下的抓取。作者称这是首次将仅用仿真 RGB 图像训练的深度网络迁移到真实机器人控制。",
-    "why_it_matters_zh": "这是 domain randomization 的奠基性工作，深刻影响了后续 sim-to-real 机器人学习（如 OpenAI 的灵巧手操作），不过论文本身的实验只涉及物体定位。"
-   }
-  },
-  {
-   "id": "2303.04137",
-   "added": "2026-12-09",
-   "issue": 102,
-   "source": {
-    "kind": "pdf",
-    "input": "https://www.roboticsproceedings.org/rss19/p026.pdf"
-   },
-   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
-   "authors": [
-    "Cheng Chi",
-    "Siyuan Feng",
-    "Yilun Du",
-    "Zhenjia Xu",
-    "Eric Cousineau",
-    "Benjamin Burchfiel",
-    "Shuran Song"
-   ],
-   "venue": "RSS 2023",
-   "year": 2023,
-   "url": "https://www.roboticsproceedings.org/rss19/p026.html",
-   "pdf": "https://www.roboticsproceedings.org/rss19/p026.pdf",
-   "code": "https://github.com/real-stanford/diffusion_policy",
-   "project": "https://diffusion-policy.cs.columbia.edu",
-   "arxiv_id": "2303.04137",
-   "abstract": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot's visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 12 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details will be publicly available.",
-   "categories": [
-    "cs.RO"
-   ],
-   "figure": "https://arxiv.org/html/2303.04137v5/policy_input_output.png",
-   "note": null,
-   "summary": {
-    "tldr": "Represents visuomotor policies as conditional action diffusion, beating prior behavior cloning methods by 46.9% on average across 12 tasks.",
-    "problem": "Behavior cloning must handle multimodal demonstrations, sequential correlations and high-precision requirements. Explicit policies such as GMM or discretized actions struggle with this, and implicit energy-based policies like IBC are unstable to train.",
-    "method": "The policy is a DDPM over action sequences, conditioned on visual observations. Images are encoded once by an end-to-end ResNet-18 with spatial softmax and GroupNorm, then fed into either a 1D temporal CNN via FiLM or a new time-series diffusion transformer via cross-attention. The policy predicts a multi-step position-control action sequence and executes it with receding-horizon control. DDIM makes real-time inference possible, using 10 inference steps for about 0.1 s latency.",
-    "results": "Across 12 tasks from Robomimic, Push-T, Block Push and Franka Kitchen, Diffusion Policy outperforms LSTM-GMM, IBC and BET with an average improvement of 46.9%. On Kitchen p4 the gain is 213% and on Block Push p2 it is 32%. On the real-world Push-T task it reaches a 95% success rate (IoU 0.80 vs 0.84 for humans), while the best IBC and LSTM-GMM variants reach 0% and 20%. It also reaches 90% on 6DoF mug flipping and near-human performance on sauce pouring and spreading.",
-    "why_it_matters": "This is the foundational action-diffusion policy that many later VLA and manipulation policies build on, and it comes with open code and data. The main caveats are its dependence on demonstrations and slower inference than simple explicit policies.",
-    "tags": [
-     "imitation learning",
-     "diffusion policy",
-     "robot manipulation",
-     "visuomotor control"
-    ],
-    "tldr_zh": "把视觉运动策略建模为条件动作扩散过程，在12个任务上比此前的 BC 方法平均提升46.9%。",
-    "problem_zh": "行为克隆要应对示教中的多模态、动作的时序相关性和高精度要求。显式策略（GMM、离散化动作）难以表达这些特性，而 IBC 这类基于能量的隐式策略训练又不稳定。",
-    "method_zh": "用以视觉观测为条件的 DDPM 生成动作序列。图像只经端到端训练的 ResNet-18（spatial softmax + GroupNorm）编码一次，再通过 FiLM 送入一维时序 CNN，或通过 cross-attention 送入新提出的时序扩散 Transformer。策略预测多步位置控制动作，并以 receding-horizon 方式闭环执行。推理用 DDIM 加速，10 步去噪即可达到约 0.1 s 延迟。",
-    "results_zh": "在 Robomimic、Push-T、Block Push 和 Franka Kitchen 共12个任务上全面超过 LSTM-GMM、IBC 和 BET，平均提升46.9%，其中 Kitchen p4 提升213%，Block Push p2 提升32%。真实 Push-T 任务成功率95%（IoU 0.80，人类为0.84），最好的 IBC 和 LSTM-GMM 变体分别只有0%和20%。6DoF 翻杯成功率90%，倒酱和抹酱接近人类水平。",
-    "why_it_matters_zh": "这是动作扩散策略的奠基之作，后续大量 VLA 和操作策略都以它为基础，并且代码和数据开源。局限在于依赖示教数据，推理也比简单的显式策略慢。"
-   }
-  },
-  {
    "id": "2401.02117",
    "added": "2026-12-09",
    "issue": 3,
@@ -350,6 +144,212 @@
     "method_zh": "先在仿真中用 RL 训练一个能获取特权地形信息的 teacher policy，再蒸馏成 student policy。student 用基于注意力的循环 belief encoder，结合本体感知历史对带噪的高程图采样做门控，端到端训练，并用 decoder 重建真实地形。训练时对高程图施加大量结构化噪声，让策略自己学会何时信任、何时忽略外感知，不依赖人工启发式规则。",
     "results_zh": "ANYmal 完成了全长 2.2 km、爬升 120 m 的阿尔卑斯徒步路线，用时 78 分钟，与徒步规划工具给人类估算的 76 分钟相近；登顶用时 31 分钟，快于路标标注的 35 分钟。在 DARPA SubT 挑战赛中，4 台搭载该控制器的机器人在隧道、城市和洞穴赛道上累计行进超过 1,700 m，没有一次摔倒。",
     "why_it_matters_zh": "这是感知型 RL 足式运动和 sim-to-real 的里程碑工作，其 teacher-student 加 belief encoder 的设计被广泛沿用，但官方没有公开训练代码。"
+   }
+  },
+  {
+   "id": "2010.11251",
+   "added": "2026-12-09",
+   "issue": 0,
+   "source": {
+    "kind": "title",
+    "input": "Learning quadrupedal locomotion over challenging terrain"
+   },
+   "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+   "authors": [
+    "Joonho Lee",
+    "Jemin Hwangbo",
+    "Lorenz Wellhausen",
+    "Vladlen Koltun",
+    "Marco Hutter"
+   ],
+   "venue": "Science Robotics 2020",
+   "year": 2020,
+   "url": "https://doi.org/10.1126/scirobotics.abc5986",
+   "pdf": "https://arxiv.org/pdf/2010.11251",
+   "code": "https://github.com/leggedrobotics/learning_quadrupedal_locomotion_over_challenging_terrain_supplementary",
+   "project": "https://leggedrobotics.github.io/rl-blindloco/",
+   "arxiv_id": "2010.11251",
+   "abstract": "Some of the most challenging environments on our planet are accessible to quadrupedal animals but remain out of reach for autonomous machines. Legged locomotion can dramatically expand the operational domains of robotics. However, conventional controllers for legged locomotion are based on elaborate state machines that explicitly trigger the execution of motion primitives and reflexes. These designs have escalated in complexity while falling short of the generality and robustness of animal locomotion. Here we present a radically robust controller for legged locomotion in challenging natural environments. We present a novel solution to incorporating proprioceptive feedback in locomotion control and demonstrate remarkable zero-shot generalization from simulation to natural environments. The controller is trained by reinforcement learning in simulation. It is based on a neural network that acts on a stream of proprioceptive signals. The trained controller has taken two generations of quadrupedal ANYmal robots to a variety of natural environments that are beyond the reach of prior published work in legged locomotion. The controller retains its capability under conditions that have never been encountered during training: deformable terrain such as mud and snow, dynamic footholds such as rubble, and overground impediments such as thick vegetation and gushing water. The proposed work opens new frontiers for robotics and indicates that radical robustness in natural environments can be achieved by training in much simpler domains.",
+   "categories": [
+    "cs.RO",
+    "cs.LG",
+    "eess.SY"
+   ],
+   "figure": "https://arxiv.org/html/2010.11251v1/figure1.png",
+   "note": null,
+   "summary": {
+    "tldr": "An RL-trained proprioceptive controller moves ANYmal robots across mud, snow, rubble and vegetation after zero-shot sim-to-real transfer.",
+    "problem": "Conventional legged controllers rely on complex hand-designed state machines and reflexes. They lack the generality and robustness of animal locomotion on deformable, slippery or unstable natural terrain.",
+    "method": "A teacher policy that sees privileged information (terrain profile, contact states, friction, disturbances) is first trained with RL in simulation. It is then distilled into a student policy whose temporal convolutional network reads only a history of proprioceptive signals, so it implicitly infers the terrain. Training uses an adaptive terrain curriculum over procedurally generated terrains, and the policy outputs residual adjustments to periodic foot-trajectory generators.",
+    "results": "The controller transfers zero-shot to two generations of ANYmal robots. It traverses mud, snow, rubble, thick vegetation, gushing water and steep hiking trails, none of which appeared in training. According to the paper, it outperforms the robot's prior model-based controller in robustness and speed on these terrains.",
+    "why_it_matters": "This is a foundational sim-to-real locomotion paper. It popularized teacher-student privileged distillation and terrain curricula, which later blind and perceptive legged-RL work widely adopted.",
+    "tags": [
+     "sim-to-real",
+     "legged locomotion",
+     "reinforcement learning",
+     "privileged learning"
+    ],
+    "tldr_zh": "仅靠本体感知的RL控制器，zero-shot迁移后让ANYmal穿越泥地、雪地和碎石等野外地形。",
+    "problem_zh": "传统足式机器人控制依赖复杂的手工状态机和反射规则，设计繁琐。在泥地、雪地、松动碎石等自然地形上，它们远不如动物稳健，也难以泛化。",
+    "method_zh": "先在仿真中用RL训练teacher策略，它能获取地形高度、接触状态、摩擦系数等特权信息。再把它蒸馏成只依赖本体感知历史的student策略：student用TCN处理历史信号，隐式推断地形特性。训练采用基于程序化地形的自适应课程，策略在周期性足端轨迹生成器上输出残差调整。",
+    "results_zh": "控制器zero-shot部署到两代ANYmal机器人上，能穿越训练中从未见过的泥地、雪地、碎石、茂密植被、湍急水流和陡峭山路。论文称，它在这些地形上的鲁棒性和速度都优于机器人原有的基于模型的控制器。",
+    "why_it_matters_zh": "这是足式机器人sim-to-real的奠基性工作，推广了teacher-student特权蒸馏和地形课程学习，后续大量盲走与感知型足式RL工作都沿用了这一范式。"
+   }
+  },
+  {
+   "id": "2612.10741",
+   "added": "2026-12-09",
+   "issue": 0,
+   "source": {
+    "kind": "arxiv",
+    "input": "https://arxiv.org/abs/2612.10741"
+   },
+   "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
+   "authors": [
+    "Liang Heng",
+    "Boqian Li",
+    "Weiduo Yuan",
+    "Hongyi Jing",
+    "Songlin Wei",
+    "Jionghao Wang",
+    "Xiawei Liu",
+    "Muchen Xu",
+    "Haoyi Lin",
+    "Henghui Bao",
+    "Haonan Chang",
+    "Di Huang",
+    "Yue Wang"
+   ],
+   "venue": null,
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2612.10741",
+   "pdf": "https://arxiv.org/pdf/2612.10741",
+   "code": "https://github.com/YueWangWE/WE-Dream",
+   "project": "https://yuewangwe.github.io/WE-Dream/",
+   "arxiv_id": "2612.10741",
+   "abstract": "We introduce WE-Dream, a 16B-parameter humanoid world-action foundation model that transfers experience from up to 10k hours of human egocentric video to whole-body control through latent-action pretraining. We equip WE-Dream with routed attention to enable efficient action-only inference without generating future video. To evaluate both task acquisition and generalization, we introduce a room-scale real-robot benchmark built around nine long-horizon household tasks. We jointly post-train WE-Dream on these tasks to obtain a single generalist policy for Unitree G1, and evaluate its in-distribution performance (ID), generalization to new positions, objects, and backgrounds (L1), and ability to execute unseen compositions of learned skills (L2). On this benchmark, WE-Dream outperforms the strongest external baseline in each setting by 42.2, 51.7, and 65.0 percentage points on ID, L1, and L2, respectively. Scaling latent-action pretraining from 2k to 10k hours improves downstream performance. On the same 2k-hour dataset, latent-action pretraining yields stronger humanoid transfer than hand-pose supervision and action-free video pretraining, improving success over hand-pose supervision by 20.0, 33.3, and 40.0 percentage points on ID, L1, and L2, respectively. In a separate ID ablation, efficient action-only inference achieves similar aggregate success to joint video-action inference within the same mixed-routing checkpoint, while mixed training improves both modes over their fixed-route counterparts. With FP8 quantization and real-time chunking, action-only inference enables the 16B-parameter policy to run on a single RTX 5090 with ~260 ms latency (2.9x speedup over joint mode) with otherwise identical settings, while maintaining a continuous 30 Hz whole-body action stream. Code, model weights, pretraining data, and real-robot data are available for research purposes on the project page.",
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png",
+   "note": null,
+   "summary": {
+    "tldr": "A 16B humanoid world-action model pretrained on 10k hours of egocentric video via latent actions beats WAM/VLA baselines by large margins.",
+    "problem": "Two questions about scaling humanoid world-action models on human egocentric video: which action representation transfers best to whole-body robot control, and whether the model must generate future video at test time, which is expensive.",
+    "method": "WE-Dream starts from Wan2.1-I2V-14B. It is pretrained on human video to predict 32-D latent actions taken from a frozen DreamDojo latent action model, not hand poses, then post-trained on a Unitree G1 using SONIC latent body commands plus hand and neck targets. Routed attention randomly lets action queries either see or skip the noisy future-video tokens during training (p=0.5). At deployment the policy runs action-only, updating 25 tokens per DiT pass instead of 465, and combines this with FP8 quantization, KV caching and real-time chunking.",
+    "results": "On 9 household loco-manipulation tasks, WE-Dream-10k reaches 90.0% ID, 86.7% L1 and 72.5% L2 success. That beats the best external baselines (Cosmos3, Ψ0, DreamZero, GR00T N1.7, π0.5, among others) by 42.2, 51.7 and 65.0 points. At the 2k-hour scale, latent-action pretraining beats hand-pose pretraining by 20.0/33.3/40.0 points, and scaling from 2k to 10k hours lifts ID success from 81.1% to 90.0%. Action-only inference matches joint inference (40.0% vs 38.9% in the ablation) and runs at about 260 ms on one RTX 5090, a 2.9× speedup.",
+    "why_it_matters": "It offers an openly released recipe (code, weights, data) for scaling humanoid world-action models with human video and deploying them efficiently. The caveats: it is tested on one robot, and evaluation is small (10 trials per task or condition).",
+    "tags": [
+     "world-action models",
+     "humanoid loco-manipulation",
+     "latent actions",
+     "egocentric video pretraining"
+    ],
+    "tldr_zh": "16B人形world-action模型用latent action在1万小时第一视角视频上预训练，大幅超越WAM/VLA基线",
+    "problem_zh": "用人类第一视角视频扩展人形world-action model（WAM）时，有两个问题没有答案：哪种动作表征最能迁移到全身控制？推理时是否必须生成昂贵的未来视频？",
+    "method_zh": "以Wan2.1-I2V-14B初始化。在人类视频上预训练时，不用手部位姿作监督，而是预测冻结的DreamDojo LAM提取的32维latent action；之后在Unitree G1上后训练，输出SONIC潜在身体指令以及手部、颈部目标。提出routed attention：训练时以p=0.5随机决定action query能否看到带噪的未来视频token。部署时只做action-only推理，每次DiT前向只处理25个token（joint模式为465个），再配合FP8量化、KV cache和real-time chunking。",
+    "results_zh": "在9个家务loco-manipulation任务上，WE-Dream-10k的ID、L1、L2成功率分别为90.0%、86.7%、72.5%，比最强外部基线高42.2、51.7、65.0个百分点，对比基线包括Cosmos3、Ψ0、DreamZero、GR00T N1.7、π0.5等。在2k小时规模下，latent action预训练比手部位姿预训练分别高20.0/33.3/40.0个百分点；预训练数据从2k扩到10k小时，ID成功率从81.1%升到90.0%。action-only推理与joint推理成功率相当（消融中为40.0% vs 38.9%），单张RTX 5090上延迟约260 ms，提速2.9×。",
+    "why_it_matters_zh": "代码、权重和数据全部开源，提供了一套用人类视频扩展人形WAM并高效部署的方案；不足之处是只在单一机器人上验证，每个任务或条件仅10次试验，评测规模偏小。"
+   }
+  },
+  {
+   "id": "1703.06907",
+   "added": "2026-12-09",
+   "issue": 0,
+   "source": {
+    "kind": "doi",
+    "input": "10.1109/IROS.2017.8202133"
+   },
+   "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+   "authors": [
+    "Josh Tobin",
+    "Rachel Fong",
+    "Alex Ray",
+    "Jonas Schneider",
+    "Wojciech Zaremba",
+    "Pieter Abbeel"
+   ],
+   "venue": "IROS 2017",
+   "year": 2017,
+   "url": "https://doi.org/10.1109/IROS.2017.8202133",
+   "pdf": "https://arxiv.org/pdf/1703.06907",
+   "code": null,
+   "project": null,
+   "arxiv_id": "1703.06907",
+   "abstract": "Bridging the 'reality gap' that separates simulated robotics from experiments on hardware could accelerate robotic research through improved data availability. This paper explores domain randomization, a simple technique for training models on simulated images that transfer to real images by randomizing rendering in the simulator. With enough variability in the simulator, the real world may appear to the model as just another variation. We focus on the task of object localization, which is a stepping stone to general robotic manipulation skills. We find that it is possible to train a real-world object detector that is accurate to 1.5 cm and robust to distractors and partial occlusions using only data from a simulator with non-realistic random textures. To demonstrate the capabilities of our detectors, we show they can be used to perform grasping in a cluttered environment. To our knowledge, this is the first successful transfer of a deep neural network trained only on simulated RGB images (without pre-training on real images) to the real world for the purpose of robotic control.",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "figure": "https://arxiv.org/html/1703.06907v1/main_figure_v5.png",
+   "note": null,
+   "summary": {
+    "tldr": "Randomizing simulator rendering lets object detectors trained only on synthetic images localize real objects to 1.5 cm.",
+    "problem": "The reality gap means models trained on simulated images usually fail on real hardware, which limits how much cheap simulated data robotics can use.",
+    "method": "Rather than making the simulator photorealistic, the authors randomize its rendering: textures (non-realistic and random), lighting, camera pose and distractor objects. A CNN is trained only on these varied synthetic RGB images, with no pre-training on real images, to predict object positions. The bet is that with enough variation, the real world looks to the model like just another variation.",
+    "results": "The real-world object detector is accurate to 1.5 cm and stays robust to distractors and partial occlusions. Its predictions are good enough to drive grasping in a cluttered scene. The authors claim this is the first deep network trained only on simulated RGB images to transfer to real-world robot control.",
+    "why_it_matters": "This is the foundational domain randomization paper behind much later sim-to-real robot learning, such as OpenAI's dexterous manipulation work, though its own experiments cover only object localization.",
+    "tags": [
+     "sim-to-real",
+     "domain randomization",
+     "robot manipulation",
+     "object localization"
+    ],
+    "tldr_zh": "随机化仿真渲染后，仅用合成图像训练的检测器在真实场景中定位精度可达1.5 cm。",
+    "problem_zh": "仿真与现实之间存在 reality gap，仿真图像上训练的模型通常无法直接用于真实硬件，机器人因此难以充分利用廉价的仿真数据。",
+    "method_zh": "作者不去追求照片级逼真的仿真，而是对渲染做大量随机化，包括非真实的随机纹理、光照、相机位姿和干扰物体。CNN 完全在这些多样化的合成 RGB 图像上训练，不用真实图像预训练，直接预测物体位置。思路是：只要仿真的变化足够丰富，真实世界在模型看来就只是其中又一种变化。",
+    "results_zh": "真实世界中的物体检测精度达到1.5 cm，对干扰物和部分遮挡都很鲁棒，可以支撑杂乱场景下的抓取。作者称这是首次将仅用仿真 RGB 图像训练的深度网络迁移到真实机器人控制。",
+    "why_it_matters_zh": "这是 domain randomization 的奠基性工作，深刻影响了后续 sim-to-real 机器人学习（如 OpenAI 的灵巧手操作），不过论文本身的实验只涉及物体定位。"
+   }
+  },
+  {
+   "id": "2303.04137",
+   "added": "2026-12-09",
+   "issue": 0,
+   "source": {
+    "kind": "pdf",
+    "input": "https://www.roboticsproceedings.org/rss19/p026.pdf"
+   },
+   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "authors": [
+    "Cheng Chi",
+    "Siyuan Feng",
+    "Yilun Du",
+    "Zhenjia Xu",
+    "Eric Cousineau",
+    "Benjamin Burchfiel",
+    "Shuran Song"
+   ],
+   "venue": "RSS 2023",
+   "year": 2023,
+   "url": "https://www.roboticsproceedings.org/rss19/p026.html",
+   "pdf": "https://www.roboticsproceedings.org/rss19/p026.pdf",
+   "code": "https://github.com/real-stanford/diffusion_policy",
+   "project": "https://diffusion-policy.cs.columbia.edu",
+   "arxiv_id": "2303.04137",
+   "abstract": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot's visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 12 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details will be publicly available.",
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2303.04137v5/policy_input_output.png",
+   "note": null,
+   "summary": {
+    "tldr": "Represents visuomotor policies as conditional action diffusion, beating prior behavior cloning methods by 46.9% on average across 12 tasks.",
+    "problem": "Behavior cloning must handle multimodal demonstrations, sequential correlations and high-precision requirements. Explicit policies such as GMM or discretized actions struggle with this, and implicit energy-based policies like IBC are unstable to train.",
+    "method": "The policy is a DDPM over action sequences, conditioned on visual observations. Images are encoded once by an end-to-end ResNet-18 with spatial softmax and GroupNorm, then fed into either a 1D temporal CNN via FiLM or a new time-series diffusion transformer via cross-attention. The policy predicts a multi-step position-control action sequence and executes it with receding-horizon control. DDIM makes real-time inference possible, using 10 inference steps for about 0.1 s latency.",
+    "results": "Across 12 tasks from Robomimic, Push-T, Block Push and Franka Kitchen, Diffusion Policy outperforms LSTM-GMM, IBC and BET with an average improvement of 46.9%. On Kitchen p4 the gain is 213% and on Block Push p2 it is 32%. On the real-world Push-T task it reaches a 95% success rate (IoU 0.80 vs 0.84 for humans), while the best IBC and LSTM-GMM variants reach 0% and 20%. It also reaches 90% on 6DoF mug flipping and near-human performance on sauce pouring and spreading.",
+    "why_it_matters": "This is the foundational action-diffusion policy that many later VLA and manipulation policies build on, and it comes with open code and data. The main caveats are its dependence on demonstrations and slower inference than simple explicit policies.",
+    "tags": [
+     "imitation learning",
+     "diffusion policy",
+     "robot manipulation",
+     "visuomotor control"
+    ],
+    "tldr_zh": "把视觉运动策略建模为条件动作扩散过程，在12个任务上比此前的 BC 方法平均提升46.9%。",
+    "problem_zh": "行为克隆要应对示教中的多模态、动作的时序相关性和高精度要求。显式策略（GMM、离散化动作）难以表达这些特性，而 IBC 这类基于能量的隐式策略训练又不稳定。",
+    "method_zh": "用以视觉观测为条件的 DDPM 生成动作序列。图像只经端到端训练的 ResNet-18（spatial softmax + GroupNorm）编码一次，再通过 FiLM 送入一维时序 CNN，或通过 cross-attention 送入新提出的时序扩散 Transformer。策略预测多步位置控制动作，并以 receding-horizon 方式闭环执行。推理用 DDIM 加速，10 步去噪即可达到约 0.1 s 延迟。",
+    "results_zh": "在 Robomimic、Push-T、Block Push 和 Franka Kitchen 共12个任务上全面超过 LSTM-GMM、IBC 和 BET，平均提升46.9%，其中 Kitchen p4 提升213%，Block Push p2 提升32%。真实 Push-T 任务成功率95%（IoU 0.80，人类为0.84），最好的 IBC 和 LSTM-GMM 变体分别只有0%和20%。6DoF 翻杯成功率90%，倒酱和抹酱接近人类水平。",
+    "why_it_matters_zh": "这是动作扩散策略的奠基之作，后续大量 VLA 和操作策略都以它为基础，并且代码和数据开源。局限在于依赖示教数据，推理也比简单的显式策略慢。"
    }
   }
  ]
