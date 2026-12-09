@@ -181,6 +181,32 @@ resumable: rerun it after a usage limit and it continues, skipping papers it alr
 .venv/bin/python run.py --columns-mark-delivered               # after a backfill: count everything as delivered
 ```
 
+## Topics
+
+The **Topics** view (方向) files every summarized paper (daily picks, library, columns) under research directions
+such as dexterous manipulation, robot world models or LLM agents. A paper shown in several places is one paper, under
+the same key as its tags. Each topic page has a survey in three parts (problems, methods, progress) that cites the
+collection's papers as links, then the topic's papers as cards. Every card and summary shows its topics as chips,
+and every summary lists up to five related papers, each opening where that paper lives.
+
+- Claude (`topics.assign_model`, sonnet) gives each new paper one or two topics from the current list, 40 papers a
+  call, and may propose a new topic. A proposal becomes a topic once `topics.min_size` papers point to it; a topic
+  with fewer primary papers folds into its nearest one, and its id keeps redirecting.
+- Related papers need no Claude: TF-IDF cosine over title, abstract, tags and TL;DR, boosted for a shared topic.
+- A survey (`topics.survey_model`, opus) is rewritten only once its topic has gained `topics.survey_every` papers.
+  Every citation is checked against the papers the survey was given; a key it does not know loses its link.
+- Sundays the job also consolidates: Claude may merge a topic that is too small or overlaps another, or split one
+  larger than `topics.max_size`, by fixed rules. Merged and split ids redirect, so links keep working.
+
+The *Topics* workflow runs at 05:00 Singapore time and sends nothing. `state/topics.json` holds every paper's
+topics and the surveys; `docs/data/topics/` is rebuilt from it on each run. The first run filed 641 papers under 34
+topics with about 18 sonnet calls, one opus call for the topic list, and 34 opus surveys.
+
+```bash
+.venv/bin/python run.py --topics                # what the nightly workflow runs; resumable
+.venv/bin/python run.py --topics --consolidate  # the Sunday pass
+```
+
 ## Run by hand
 
 ```bash
