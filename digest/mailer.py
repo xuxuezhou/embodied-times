@@ -6,68 +6,80 @@ import html
 import os
 import smtplib
 import ssl
+from datetime import date
 from email.message import EmailMessage
 
-ACCENT = "#c2410c"
+SANS = "Geist,'Helvetica Neue',Helvetica,Arial,sans-serif"
+MONO = "'Geist Mono',SFMono-Regular,Menlo,Consolas,monospace"
+INK, INK_2, MUTE, TAG = "#111111", "#474747", "#8a8a8a", "#1d4ed8"
+LABEL = f"font-family:{MONO};font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase"
+FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400;500&display=swap"
 
 
 def _e(s: str) -> str:
     return html.escape(s or "")
 
 
+def _paper(p: dict, show_figure: bool) -> str:
+    s = p.get("summary") or {}
+    score = f" · ★ {p['score']}/10" if p["score"] >= 8 else f'<span style="color:{MUTE}"> · {p["score"]}/10</span>'
+    figure = ""
+    if show_figure and p.get("figure"):
+        figure = (
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td style="border:1px solid #dddddd;background:#ffffff;padding:12px">'
+            f'<a href="{_e(p["url"])}"><img src="{_e(p["figure"])}" width="600" alt="" '
+            f'style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></td></tr></table>'
+            f'<div style="height:14px;line-height:14px;font-size:0">&nbsp;</div>'
+        )
+    link = f"color:{INK_2};text-decoration:underline"
+    return f"""<tr><td style="padding:26px 0 0">{figure}
+<div style="{LABEL};color:{TAG}">{_e(p["categories"][0])}{score}</div>
+<div style="padding-top:4px"><a href="{_e(p["url"])}" style="font-family:{SANS};font-size:17px;line-height:1.3;font-weight:700;color:{INK};text-decoration:none">{_e(p["title"])}</a></div>
+<div style="padding-top:6px;font-family:{SANS};font-size:15px;line-height:1.5;color:{INK_2}">{_e(s.get("tldr") or p.get("score_reason"))}</div>
+<div style="padding-top:10px;{LABEL};font-size:11px"><a href="{_e(p["url"])}" style="{link}">Abs ↗</a>&nbsp;&nbsp;&nbsp;<a href="{_e(p["pdf"])}" style="{link}">PDF ↗</a></div>
+</td></tr>"""
+
+
 def render_email(day: dict, cfg: dict) -> tuple[str, str, str]:
-    """Return (subject, plain text, html)."""
-    n = cfg["email"]["top_n"]
-    papers = day["papers"][:n]
+    """Return (subject, plain text, html): the top email.top_n papers by score, grouped by the day's sections."""
+    ranked = sorted(day["papers"], key=lambda p: p["score"], reverse=True)
+    papers = ranked[: cfg["email"]["top_n"]]
+    picked = {p["id"]: p for p in papers}
+    with_figure = {p["id"] for p in ranked[:3]}
+    sections = [(s["name"], [picked[i] for i in s["paper_ids"] if i in picked]) for s in day["sections"]]
+    sections = [(name, ps) for name, ps in sections if ps]
+
     ov = day.get("overview") or {}
-    site = cfg["site"]["url"].rstrip("/") + "/"
+    headline = ov.get("headline") or "Today's papers"
+    d = date.fromisoformat(day["date"])
+    when = f"{d:%b} {d.day}, {d.year}"
+    count = f"{len(papers)} of {day['stats']['total']:,} papers"
+    web = f"{cfg['site']['url'].rstrip('/')}/?date={day['date']}"
     subject = f"{cfg['email']['subject_prefix']} {day['date']} · {ov.get('headline') or f'{len(papers)} papers'}"
 
-    text_lines = [f"{cfg['site']['title']} — {day['date']}", "", ov.get("overview", ""), ""]
-    cards = []
-    for i, p in enumerate(papers, 1):
-        s = p.get("summary") or {}
-        authors = ", ".join(p["authors"][:4]) + (" et al." if len(p["authors"]) > 4 else "")
-        text_lines += [f"{i}. {p['title']} ({p['score']}/10)", f"   {authors}", f"   {s.get('tldr', '')}", f"   {p['url']}", ""]
-        tags = " ".join(
-            f'<span style="display:inline-block;background:#f4f1ec;color:#57534e;border-radius:10px;padding:1px 8px;margin:0 4px 4px 0;font-size:12px">{_e(t)}</span>'
-            for t in s.get("tags", [])
+    text = [f"Paper Digest · {when}", headline, f"{count} · {web}"]
+    rows = []
+    for name, ps in sections:
+        text += ["", name.upper()]
+        rows.append(
+            f'<tr><td style="padding:44px 0 0"><div style="{LABEL};color:{TAG};padding-bottom:10px;'
+            f'border-bottom:1px solid #d4d4d4">{_e(name)}</div></td></tr>'
         )
-        detail = ""
-        if s:
-            detail = (
-                f'<p style="margin:6px 0;font-size:14px;line-height:1.5"><b>Method.</b> {_e(s["method"])}</p>'
-                f'<p style="margin:6px 0;font-size:14px;line-height:1.5"><b>Results.</b> {_e(s["results"])}</p>'
-                f'<p style="margin:6px 0;font-size:14px;line-height:1.5;color:#57534e"><b>Why it matters.</b> {_e(s["why_it_matters"])}</p>'
-            )
-        cards.append(
-            f"""<tr><td style="padding:18px 0;border-top:1px solid #e7e5e4">
-<div style="font-size:12px;color:#78716c;margin-bottom:4px">#{i} · {_e(" · ".join(p["categories"][:3]))} · <b style="color:{ACCENT}">{p["score"]}/10</b></div>
-<a href="{_e(p["url"])}" style="font-size:17px;font-weight:600;color:#1c1917;text-decoration:none;line-height:1.35">{_e(p["title"])}</a>
-<div style="font-size:13px;color:#78716c;margin:4px 0 8px">{_e(authors)}</div>
-<p style="margin:6px 0;font-size:15px;line-height:1.5"><b>TL;DR</b> {_e(s.get("tldr") or p["abstract"][:300])}</p>
-{detail}
-<div style="margin-top:8px">{tags}</div>
-<div style="font-size:13px;margin-top:6px"><a href="{_e(p["url"])}" style="color:{ACCENT}">arXiv</a> · <a href="{_e(p["pdf"])}" style="color:{ACCENT}">PDF</a></div>
-</td></tr>"""
-        )
+        for p in ps:
+            text += ["", p["title"], (p.get("summary") or {}).get("tldr") or p.get("score_reason", ""), p["url"]]
+            rows.append(_paper(p, p["id"] in with_figure))
 
-    themes = "".join(
-        f'<li style="margin:4px 0"><b>{_e(t["name"])}</b> — {_e(t["description"])}</li>' for t in ov.get("themes", [])
-    )
-    body = f"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#faf9f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1c1917">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background:#fff;border-radius:12px;padding:28px">
-<tr><td>
-<div style="font-size:13px;color:#78716c;letter-spacing:.04em;text-transform:uppercase">{_e(cfg["site"]["title"])} · {_e(day["date"])}</div>
-<h1 style="font-size:24px;line-height:1.3;margin:8px 0 12px">{_e(ov.get("headline", "Today's papers"))}</h1>
-<p style="font-size:15px;line-height:1.6;margin:0 0 12px">{_e(ov.get("overview", ""))}</p>
-{f'<ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0 0 8px">{themes}</ul>' if themes else ""}
-<div style="font-size:13px;color:#78716c;margin:8px 0 4px">{day["stats"]["total"]} papers announced · {day["stats"]["selected"]} selected · <a href="{_e(site)}" style="color:{ACCENT}">open on the web</a></div>
-</td></tr>
-{"".join(cards)}
+    body = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="{FONTS}" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:#fafafa">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fafafa"><tr><td align="center" style="padding:36px 16px 56px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px">
+<tr><td style="{LABEL};color:{MUTE}">Paper Digest · {_e(when)}</td></tr>
+<tr><td style="padding-top:12px;font-family:{SANS};font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:{INK}">{_e(headline)}</td></tr>
+<tr><td style="padding-top:16px;{LABEL}"><a href="{_e(web)}" style="color:{INK};text-decoration:underline">{_e(count)} · Open on the web ↗</a></td></tr>
+{"".join(rows)}
 </table></td></tr></table></body></html>"""
-    return subject, "\n".join(text_lines), body
+    return subject, "\n".join(text), body
 
 
 def _clean(v: str) -> str:
