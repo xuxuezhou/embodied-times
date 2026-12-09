@@ -128,9 +128,22 @@ def _clean(s) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "lambda": "λ", "mu": "μ", "pi": "π",
+         "sigma": "σ", "tau": "τ", "phi": "φ", "omega": "ω"}
+
+
+def _title(s) -> str:
+    """A title as text: simple TeX such as "$\\pi_{0.5}$" becomes "π0.5"."""
+    s = _clean(s)
+    if "$" not in s:
+        return s
+    s = re.sub(r"\\([a-zA-Z]+)\s*", lambda m: GREEK.get(m.group(1), ""), s)  # \mathcal{C} -> C
+    return re.sub(r"\s+", " ", re.sub(r"[${}_^]", "", s)).strip()
+
+
 def record(title, authors=(), abstract="", url=None, pdf=None, code=None, source="", **extra) -> dict:
     """One paper as a source reports it. `source` is the record's address, the proof it exists."""
-    return {"title": _clean(title), "authors": [_clean(a) for a in authors if _clean(a)], "abstract": _clean(abstract),
+    return {"title": _title(title), "authors": [_clean(a) for a in authors if _clean(a)], "abstract": _clean(abstract),
             "url": url, "pdf": pdf, "code": code, "source": source, **extra}
 
 
@@ -503,6 +516,8 @@ def _read(path: Path, default: dict) -> dict:
 
 def load_column(cid: str, meta: dict) -> dict:
     col = _read(OUT / f"{cid}.json", {"papers": []})
+    for p in col["papers"]:  # entries saved before titles were cleaned of TeX
+        p["title"] = _title(p["title"])
     return {**col, **meta, "papers": col["papers"]}
 
 

@@ -550,7 +550,7 @@ function columnsHome() {
   const venueCard = (venue) => {
     const eds = cols.columns.filter((x) => x.venue === venue);
     return `<article class="card venue"><div class="media type" lang="en"><div class="big">${esc(venue)}</div>
-        <div class="mono id">${esc(c.fields[eds[0].field] ?? "")}</div></div>
+        <div class="mono id">${esc(eds.map((x) => x.year).join(" · "))}</div></div>
       <div class="meta mono">${esc(c.fields[eds[0].field] ?? "")}</div>
       <h3 lang="en"><button type="button" data-col="${esc(eds[0].id)}">${esc(venue)}</button></h3>
       <div class="years">${eds.map((x) => `<button class="chip mono" type="button" data-col="${esc(x.id)}" lang="en">${esc(String(x.year))} · ${x.total}</button>`).join("")}</div>
