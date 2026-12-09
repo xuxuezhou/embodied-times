@@ -6,7 +6,8 @@ Usage:
   python run.py --limit 80         # rate only the first 80 papers (cheap test)
   python run.py --feed feed.xml    # use a saved RSS file instead of downloading
   python run.py --check [FILE]     # only say whether a new day is ready to build (new=true|false); save the feed to FILE
-  python run.py --deliver          # deliver the latest saved day through every enabled channel, once the site lists it
+  python run.py --deliver          # deliver the latest saved day now through every enabled channel, once the site lists it
+  python run.py --deliver-pending  # deliver the latest day if it has not been delivered yet (the 08:00 run), else nothing
   python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
   python run.py --add-paper        # add the paper a GitHub issue submits (ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY) to the library
   python run.py --upsert FILE      # write a saved library entry (from --add-paper's ENTRY_FILE) into docs/data/library.json
@@ -92,12 +93,14 @@ def write_day(day: dict, cfg: dict) -> None:
     index_path = DATA / "index.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {"days": []}
     overview = day.get("overview") or {}
+    delivered = next((d["delivered"] for d in index["days"] if d["date"] == day["date"] and d.get("delivered")), None)
     entry = {
         "date": day["date"],
         "headline": overview.get("headline", ""),
         "headline_zh": overview.get("headline_zh", ""),
         "selected": day["stats"]["selected"],
         "total": day["stats"]["total"],
+        **({"delivered": delivered} if delivered else {}),  # a rebuilt day is not sent again
     }
     days = [d for d in index["days"] if d["date"] != day["date"]] + [entry]
     index = {
@@ -174,6 +177,34 @@ def deliver_paper(pid: str, cfg: dict) -> None:
         notify.send_push(notify.render_library_push(entry, cfg), cfg["push"]["subject"])
 
 
+def mark_delivered(date: str) -> None:
+    """Record in index.json when the day's notification went out."""
+    index_path = DATA / "index.json"
+    index = json.loads(index_path.read_text())
+    for d in index["days"]:
+        if d["date"] == date:
+            d["delivered"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1))
+
+
+def send(day: dict, cfg: dict) -> None:
+    """Mark the day delivered, then deliver it once the published site lists it. Marking first means a day goes out
+    at most once, even when a channel fails partway; --deliver sends it again by hand."""
+    mark_delivered(day["date"])
+    wait_for_site(cfg, "data/index.json", lambda index: any(d["date"] == day["date"] for d in index["days"]), day["date"])
+    deliver(day, cfg)
+    log.info("delivered %s", day["date"])
+
+
+def deliver_pending(cfg: dict) -> None:
+    """Deliver the latest day if it has not been delivered. An older day that never went out is stale and stays unsent."""
+    days = json.loads((DATA / "index.json").read_text())["days"]
+    if not days or days[0].get("delivered"):
+        log.info("nothing to deliver%s", f": {days[0]['date']} went out at {days[0]['delivered']}" if days else "")
+        return
+    send(json.loads((DATA / f"{days[0]['date']}.json").read_text()), cfg)
+
+
 def resummarize(date: str, cfg: dict) -> None:
     """Rewrite a saved day's summaries, overview and sections; ratings, figures, top picks and order stay."""
     day = latest_day() if date == "latest" else json.loads((DATA / f"{date}.json").read_text())
@@ -195,7 +226,9 @@ def resummarize(date: str, cfg: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-deliver", action="store_true", help="build only; send no push or email")
-    ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day through every enabled channel, once the published site lists it")
+    ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day now through every enabled channel, once the published site lists it")
+    ap.add_argument("--deliver-pending", action="store_true",
+                    help="deliver the latest saved day if it has not been delivered yet, else do nothing")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--feed", type=Path)
     ap.add_argument("--check", nargs="?", const="", metavar="SAVE_FEED_TO",
@@ -213,10 +246,10 @@ def main() -> int:
     cfg = load_config()
 
     if args.deliver:
-        day = latest_day()
-        wait_for_site(cfg, "data/index.json", lambda index: any(d["date"] == day["date"] for d in index["days"]), day["date"])
-        deliver(day, cfg)
-        log.info("delivered %s", day["date"])
+        send(latest_day(), cfg)
+        return 0
+    if args.deliver_pending:
+        deliver_pending(cfg)
         return 0
 
     if args.add_paper:
@@ -280,6 +313,7 @@ def main() -> int:
     set_output("built", "true")
 
     if not args.no_deliver:
+        mark_delivered(day["date"])
         deliver(day, cfg)
     return 0
 

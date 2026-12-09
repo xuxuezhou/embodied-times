@@ -4,8 +4,9 @@ Every weekday this pulls the day's arXiv announcements (cs.RO, cs.LG, cs.CV, cs.
 paper against your interests. Claude then writes a structured summary for the top ones and a daily overview,
 in English and Simplified Chinese from the same call, and each top paper gets the first figure from its arXiv
 HTML page when it has one. The page has an EN / 中文 toggle.
-The result is published as a static page on GitHub Pages that installs as an app. Each new day arrives as a push
-notification with the headline and the top picks, and a tap opens that day. Email still works and is turned off
+The result is published as a static page on GitHub Pages that installs as an app. Each new day is on the page in
+the afternoon and arrives as a push notification at 08:00 Singapore time the next morning, with the headline and
+the top picks; a tap opens that day. Email still works and is turned off
 in `config.yaml`. Any other paper, from a link, a PDF, a DOI or just its title, can be added to a **Library** view
 with the same summary; see [Add any paper](#add-any-paper).
 
@@ -40,15 +41,18 @@ your plan's limits; if a limit is reached, the run stops with a clear message.
    | `EMAIL_TO` | Email only: where to send the digest (comma-separated for several) |
 3. In *Settings → Pages*, choose *Deploy from a branch*, branch `main`, folder `/docs`.
 4. Open *Actions → Daily digest → Run workflow* for the first run. After that it checks arXiv every 2 hours.
-   arXiv publishes each weekday's feed at midnight US Eastern and fills it in over about 25 minutes. The first
-   check at least an hour later builds the digest and sends the notification, at about 14:00 Beijing time,
-   Monday to Friday. A check that finds nothing new ends in seconds and does not call Claude.
+   arXiv publishes each weekday's feed at midnight US Eastern (13:00 Singapore time; 12:00 in US summer) and fills
+   it in over about 25 minutes. The first check at least an hour later builds the digest and updates the page, at
+   about 14:00 Singapore time, Monday to Friday. A check that finds nothing new ends in seconds and does not call
+   Claude. The notification goes out at 08:00 Singapore time the next morning (Tuesday to Saturday): that run
+   delivers the latest day unless it already went out, so each day is delivered once. `docs/data/index.json`
+   records when each day was delivered.
 
 **B. This Mac (uses the `claude` login already here)**
 1. `cp .env.example .env` and fill in the push settings, and the Gmail settings if you turn email on.
 2. `sh scripts/install-launchd.sh` checks for a new day every 2 hours. A run that builds a day pushes `docs/data`
-   to GitHub, if this folder is a git repo with a remote, and then sends the notification once Pages serves the
-   day. It runs only while the Mac is awake; launchd runs a missed check when the Mac wakes.
+   to GitHub, if this folder is a git repo with a remote. A second job sends the notification at 08:00 in the
+   Mac's time zone. Both run only while the Mac is awake; launchd runs a missed job when the Mac wakes.
 
 Either way, edit `config.yaml` first: set `site.url` to your Pages URL and rewrite `interests` in your own words.
 That text drives the ranking.
@@ -118,8 +122,9 @@ to public addresses and stop at 30 MB.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run.py --limit 80 --no-deliver # quick test: rate only 80 papers, send nothing
-sh scripts/run-local.sh                         # full run, git push, then deliver
-.venv/bin/python run.py --deliver               # resend the latest digest (push, and email if enabled)
+sh scripts/run-local.sh                         # full run and git push; sends nothing
+sh scripts/run-local.sh deliver                 # the 08:00 job: deliver the latest day if it has not gone out
+.venv/bin/python run.py --deliver               # resend the latest digest now (push, and email if enabled)
 .venv/bin/python run.py --check                 # say whether a new day is ready to build: new=true or new=false
 .venv/bin/python run.py --resummarize           # rewrite the latest day's summaries (or --resummarize DATE)
 ISSUE_NUMBER=0 ISSUE_BODY='https://arxiv.org/abs/2612.10741' .venv/bin/python run.py --add-paper  # add one paper locally
