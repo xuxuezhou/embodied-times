@@ -169,10 +169,22 @@
     .blocks div { grid-template-columns: 1fr; gap: 4px; }
   }
 
+  .back { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: -28px 0 22px; color: var(--ink-2); }
+  .back :is(a, button) { padding: 6px 0; color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  .back :is(a, button):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .back [aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .venue .media.type .big { font-size: clamp(34px, 4.4vw, 56px); overflow-wrap: anywhere; }
+  .venue h3 { margin-top: 6px; }
+  .venue h3 button { font: inherit; letter-spacing: inherit; text-align: left; }
+  .venue h3 button:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .venue .note { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+  .years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .years .chip { padding: 8px 12px; text-decoration: none; }
+
   footer { padding: 28px var(--side) 44px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; line-height: 1.5; }
 
   /* Chinese text: looser lines and no tracking. Always-English parts (titles, authors, codes) carry lang="en". */
-  :is(.sub, .sec-head p, .tldr, .blocks dd, .empty, footer, .dlg .note, .mynote):lang(zh) { line-height: 1.7; letter-spacing: 0; }
+  :is(.sub, .sec-head p, .tldr, .blocks dd, .empty, footer, .dlg .note, .mynote, .venue .note):lang(zh) { line-height: 1.7; letter-spacing: 0; }
   :is(.headline, .sec-head h2):lang(zh) { letter-spacing: 0; }
   .page-head h1:lang(zh) { letter-spacing: -.02em; text-autospace: no-autospace; }
   :is(.mono, .plinks .open, .daynav select, .notify, .add, .seg button, .go):lang(zh) { letter-spacing: .02em; }
@@ -211,7 +223,7 @@
 <nav class="nav">
   <a class="brand" id="brand" href="./" lang="en">The Embodied Times</a>
   <div class="seg views" id="views" role="group">
-    <button type="button" data-view="daily"></button><button type="button" data-view="library"></button>
+    <button type="button" data-view="daily"></button><button type="button" data-view="library"></button><button type="button" data-view="columns"></button>
   </div>
   <div class="daynav" id="daynav">
     <button class="mono" id="prev" type="button">← <span class="w"></span></button>
@@ -227,6 +239,7 @@
 
 <main>
   <header class="page-head">
+    <nav class="back mono" id="back" hidden></nav>
     <h1 id="h1">&nbsp;</h1>
     <p class="sub" id="sub"></p>
     <p class="headline" id="headline" hidden></p>
@@ -271,7 +284,32 @@ const UI = {
         text: "To get the digest on this device, add this subscription to the PUSH_SUBSCRIPTIONS secret, or send it to the site owner." },
       error: { title: "Could not turn on notifications", text: "The browser reported:" },
     },
-    views: { daily: "Daily", library: "Library" }, viewsLabel: "View",
+    views: { daily: "Daily", library: "Library", columns: "Columns" }, viewsLabel: "View",
+    columns: {
+      title: "Columns",
+      sub: "Award papers, orals and spotlights from the top robotics, ML and vision conferences, and new articles from the top journals. Every award paper is here; the rest are picked for your interests. Each one is summarized by Claude.",
+      none: "No columns yet. They appear after the columns job runs.",
+      conferences: "Conferences", journals: "Journals",
+      fields: { robotics: "Robotics", ml: "Machine learning", cv: "Computer vision", journal: "Journal" },
+      all: "All columns",
+      papers: (n) => `${n} ${n === 1 ? "paper" : "papers"}`,
+      tiers: { best: "Best paper", finalist: "Finalists", oral: "Oral", spotlight: "Spotlight", article: "Articles" },
+      tierHeads: { best: "Best papers", finalist: "Award finalists", oral: "Orals", spotlight: "Spotlights", article: "Articles" },
+      tierNotes: {
+        best: "Every paper that won one of the conference's paper awards.",
+        finalist: "Finalists, nominees, runners-up and honorable mentions: all of them.",
+        oral: "The orals that best match your interests.",
+        spotlight: "The spotlights that best match your interests.",
+      },
+      confSub: (parts) => `${parts}. Every award paper, plus the orals and spotlights that best match your interests, each summarized by Claude.`,
+      counts: { best: (n) => `${n} best ${n === 1 ? "paper" : "papers"}`, finalist: (n) => `${n} ${n === 1 ? "finalist" : "finalists"}`,
+        oral: (n, l) => `${n} ${l}${n === 1 ? "" : "s"}`, spotlight: (n, l) => `${n} ${l}${n === 1 ? "" : "s"}` },
+      journalSub: (n, all) => all ? `${n} research ${n === 1 ? "article" : "articles"}, every one since the column began, newest first. Each summarized by Claude.`
+        : `${n} ${n === 1 ? "article" : "articles"} picked for your interests, newest first. Each summarized by Claude.`,
+      award: "Award",
+      updated: (d) => `Updated ${d}`,
+      footer: "Award lists are gathered by Claude from the conferences' own pages and kept only when the paper matches a real record and the cited page names it. Orals, spotlights and journal articles come from OpenReview, the conference sites and Crossref. Summaries are generated from abstracts and can be wrong: check the paper.",
+    },
     library: "Library",
     libSub: (n) => `${n} ${n === 1 ? "paper" : "papers"} you added, each found and summarized by Claude.`,
     libNone: "Nothing here yet.",
@@ -308,7 +346,31 @@ const UI = {
         text: "要在这台设备上收到日报，请把下面这段订阅信息加入 PUSH_SUBSCRIPTIONS secret，或发给网站维护者。" },
       error: { title: "无法开启通知", text: "浏览器返回：" },
     },
-    views: { daily: "每日", library: "收藏" }, viewsLabel: "视图",
+    views: { daily: "每日", library: "收藏", columns: "专栏" }, viewsLabel: "视图",
+    columns: {
+      title: "专栏",
+      sub: "机器人、机器学习与视觉顶会的获奖论文、Oral 与 Spotlight，以及顶刊新文章。获奖论文全部收录，其余按你的兴趣挑选，每篇都由 Claude 总结。",
+      none: "还没有专栏。专栏任务运行后会出现在这里。",
+      conferences: "会议", journals: "期刊",
+      fields: { robotics: "机器人", ml: "机器学习", cv: "计算机视觉", journal: "期刊" },
+      all: "全部专栏",
+      papers: (n) => `${n} 篇`,
+      tiers: { best: "最佳论文", finalist: "提名", oral: "Oral", spotlight: "Spotlight", article: "文章" },
+      tierHeads: { best: "最佳论文", finalist: "获奖提名", oral: "Oral", spotlight: "Spotlight", article: "文章" },
+      tierNotes: {
+        best: "获得本届论文奖项的全部论文。",
+        finalist: "入围、提名、亚军与荣誉提名，全部收录。",
+        oral: "最符合你兴趣的 Oral 论文。",
+        spotlight: "最符合你兴趣的 Spotlight 论文。",
+      },
+      confSub: (parts) => `收录${parts}：全部获奖论文，以及最符合你兴趣的 Oral 与 Spotlight，每篇都由 Claude 总结。`,
+      counts: { best: (n) => ` ${n} 篇最佳论文`, finalist: (n) => ` ${n} 篇提名`, oral: (n, l) => ` ${n} 篇 ${l}`, spotlight: (n, l) => ` ${n} 篇 ${l}` },
+      journalSub: (n, all) => all ? `专栏开设以来的全部 ${n} 篇研究文章，按时间倒序，每篇都由 Claude 总结。`
+        : `按你的兴趣挑选的 ${n} 篇文章，按时间倒序，每篇都由 Claude 总结。`,
+      award: "奖项",
+      updated: (d) => `更新于 ${d}`,
+      footer: "获奖名单由 Claude 从会议官方页面整理，只有论文能对应到真实记录、且引用页面确实列出该论文时才会收录。Oral、Spotlight 与期刊文章来自 OpenReview、会议网站与 Crossref。总结依据摘要生成，可能有误，请以原文为准。",
+    },
     library: "收藏",
     libSub: (n) => `你收藏的 ${n} 篇论文，每篇都由 Claude 查找并总结。`,
     libNone: "这里还没有论文。",
@@ -335,6 +397,7 @@ let ui = UI[lang];
 const fmtDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString(ui.locale, opts);
 
 let index = null, day = null, lib = null, view = "daily", byId = new Map();
+let cols = null, col = null;  // the columns index, and the open column's file (null on the columns home)
 const state = { filter: "all", q: "" };
 const KINDS = ["arxiv", "pdf", "doi", "url", "title"];
 const http = (u) => (/^https?:\/\//i.test(u ?? "") ? u : null);  // a link in the data that is not http(s) is dropped
@@ -418,8 +481,92 @@ const VIEWS = {
     },
     links: (p) => [["Link", p.url], ["PDF", p.pdf], ["Code", p.code], ["Project", p.project]],
   },
+  columns: {
+    papers: () => col?.papers ?? [],
+    head() {
+      const c = ui.columns;
+      $("foot").textContent = c.footer;
+      $("headline").hidden = true;
+      $("tools").hidden = !col;
+      $("back").hidden = !col;
+      if (!col) {
+        document.title = `${c.title} · ${index?.title ?? "The Embodied Times"}`;
+        $("h1").textContent = c.title;
+        $("sub").textContent = c.sub;
+        $("list").innerHTML = cols.columns.length ? columnsHome() : `<p class="empty">${esc(c.none)}</p>`;
+        return false;
+      }
+      document.title = `${col.title} · ${index?.title ?? "The Embodied Times"}`;
+      $("h1").textContent = col.title;
+      $("h1").lang = "en";
+      const editions = cols.columns.filter((x) => x.kind === "conference" && x.venue === col.venue);
+      $("back").innerHTML = `<button type="button" data-col="">← ${esc(c.all)}</button>` + (editions.length > 1
+        ? editions.map((x) => `<button type="button" data-col="${esc(x.id)}" lang="en"${x.id === col.id ? ' aria-current="page"' : ""}>${esc(x.title)}</button>`).join("")
+        : "");
+      $("sub").textContent = col.kind === "journal" ? c.journalSub(col.papers.length, col.all) : c.confSub(confParts());
+      return true;
+    },
+    filters: () => [
+      { key: "all", label: () => ui.all, test: () => true },
+      ...(col.kind === "journal" ? [] : TIERS.filter((tier) => col.papers.some((p) => p.tier === tier))
+        .map((tier) => ({ key: tier, label: () => tierName(tier), test: (p) => p.tier === tier }))),
+    ],
+    // A conference: one section per tier, awards first. A journal: one per month of publication, newest first.
+    sections: () => col.kind === "journal"
+      ? [...new Set(col.papers.map((p) => (p.published ?? "").slice(0, 7)))].map((month) => ({
+          name: month ? fmtDate(month + "-15", { year: "numeric", month: "short" }) : "", description: "",
+          papers: col.papers.filter((p) => (p.published ?? "").startsWith(month)),
+        }))
+      : TIERS.map((tier) => ({
+          name: tier === "spotlight" ? tierName(tier) : ui.columns.tierHeads[tier], description: ui.columns.tierNotes[tier] ?? "",
+          papers: col.papers.filter((p) => p.tier === tier),
+        })),
+    tile: (p) => [col.short ?? col.venue, p.arxiv_id ?? (p.published || String(p.year ?? ""))],
+    meta(p) {
+      const bits = [col.kind === "journal" ? p.published : col.title, p.arxiv_id].filter(Boolean).join(" · ");
+      if (p.award) return `<div class="meta mono" lang="en">${esc(bits)}</div><div class="award mono" lang="en">${esc(p.award)}</div>`;
+      const tier = col.kind === "journal" ? "" : ` · ${tierName(p.tier)}`;
+      return `<div class="meta mono" lang="en">${esc(bits + tier)}${p.score ? `<span class="score"> · ${p.score}/10</span>` : ""}</div>`;
+    },
+    links: (p) => [["Link", p.url], ["PDF", p.pdf], ["arXiv", p.arxiv_id && !p.url?.includes("arxiv.org") ? `https://arxiv.org/abs/${p.arxiv_id}` : null],
+      ["Code", p.code], [ui.columns.award, p.evidence]],
+  },
 };
 const V = () => VIEWS[view];
+const TIERS = ["best", "finalist", "oral", "spotlight", "article"];
+const tierName = (tier) => col?.tier_names?.[tier] ?? ui.columns.tiers[tier];
+
+function confParts() {
+  const n = (tier) => col.papers.filter((p) => p.tier === tier).length;
+  const parts = TIERS.filter((tier) => tier !== "article" && n(tier)).map((tier) => ui.columns.counts[tier](n(tier), tierName(tier)));
+  if (lang === "zh") return parts.join("、");
+  return parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0] ?? "";
+}
+
+// The columns home: one card per conference with its editions as year chips, then one card per journal.
+function columnsHome() {
+  const c = ui.columns;
+  const confs = [...new Set(cols.columns.filter((x) => x.kind === "conference").map((x) => x.venue))];
+  const venueCard = (venue) => {
+    const eds = cols.columns.filter((x) => x.venue === venue);
+    return `<article class="card venue"><div class="media type" lang="en"><div class="big">${esc(venue)}</div>
+        <div class="mono id">${esc(c.fields[eds[0].field] ?? "")}</div></div>
+      <div class="meta mono">${esc(c.fields[eds[0].field] ?? "")}</div>
+      <h3 lang="en"><button type="button" data-col="${esc(eds[0].id)}">${esc(venue)}</button></h3>
+      <div class="years">${eds.map((x) => `<button class="chip mono" type="button" data-col="${esc(x.id)}" lang="en">${esc(String(x.year))} · ${x.total}</button>`).join("")}</div>
+    </article>`;
+  };
+  const journalCard = (x) => `<article class="card venue"><div class="media type" lang="en"><div class="big">${esc(x.short ?? x.venue)}</div>
+      <div class="mono id">${esc(c.papers(x.total))}</div></div>
+    <div class="meta mono">${esc(c.updated(fmtDate(x.updated.slice(0, 10), { month: "short", day: "numeric" })))}</div>
+    <h3 lang="en"><button type="button" data-col="${esc(x.id)}">${esc(x.venue)}</button></h3>
+    <div class="years"><button class="chip mono" type="button" data-col="${esc(x.id)}">${esc(c.papers(x.total))}</button></div>
+  </article>`;
+  const journals = cols.columns.filter((x) => x.kind === "journal");
+  return [[c.conferences, confs.map(venueCard)], [c.journals, journals.map(journalCard)]].filter(([, cards]) => cards.length)
+    .map(([name, cards]) => `<section class="sec" aria-label="${esc(name)}"><header class="sec-head"><h2>${esc(name)}</h2></header>
+      <div class="cards">${cards.join("")}</div></section>`).join("");
+}
 const repo = () => (/^[\w.-]+\/[\w.-]+$/.test(index?.repo ?? "") ? index.repo : null);
 
 async function getJSON(url) {
@@ -451,8 +598,14 @@ async function init() {
   };
   $("list").onclick = (e) => {
     const b = e.target.closest("[data-open]");
+    const c = e.target.closest("[data-col]");
     if (b) openPaper(b.dataset.open);
+    else if (c) setView("columns", c.dataset.col);
     else if (e.target.closest("[data-add]")) showAdd();
+  };
+  $("back").onclick = (e) => {
+    const c = e.target.closest("[data-col]");
+    if (c) setView("columns", c.dataset.col);
   };
   // A figure that fails to load falls back to the typographic tile.
   document.addEventListener("error", (e) => {
@@ -466,19 +619,28 @@ async function init() {
   const params = new URLSearchParams(location.search);
   const want = params.get("date");
   if (index?.days?.length) day = await getJSON(`data/${index.days.some((d) => d.date === want) ? want : index.days[0].date}.json`);
-  await setView(params.get("view") === "library" ? "library" : "daily");
+  await setView(Object.hasOwn(VIEWS, params.get("view")) ? params.get("view") : "daily", params.get("col"));
   if (params.get("open")) openPaper(params.get("open"));
 }
 
-async function setView(v) {
+async function setView(v, colId) {
+  const moved = view !== v || col?.id !== (colId || undefined);
   view = v;
   state.filter = "all";
   state.q = $("q").value = "";
   if (v === "library" && !lib) {
     try { lib = await getJSON("data/library.json"); } catch { lib = { papers: [] }; }
   }
+  if (v === "columns") {
+    if (!cols) {
+      try { cols = await getJSON("data/columns/index.json"); } catch { cols = { columns: [] }; }
+    }
+    const meta = cols.columns.find((x) => x.id === colId);
+    try { col = meta ? { ...meta, ...(await getJSON(`data/columns/${meta.id}.json`)) } : null; } catch { col = null; }
+  }
   setURL();
   paint();
+  if (moved && document.readyState === "complete") window.scrollTo(0, 0);
 }
 
 function setLang(l) {
@@ -495,7 +657,7 @@ function step(dir) {
 }
 
 function setURL(open) {
-  const q = new URLSearchParams(view === "library" ? { view } : day ? { date: day.date } : {});
+  const q = new URLSearchParams(view === "columns" && col ? { view, col: col.id } : view !== "daily" ? { view } : day ? { date: day.date } : {});
   q.set("lang", lang);
   if (open) q.set("open", open);
   history.replaceState(null, "", "?" + q);
@@ -529,6 +691,8 @@ function paint() {
   $("q").placeholder = ui.search;
   $("q").setAttribute("aria-label", ui.searchLabel);
   $("daynav").hidden = view !== "daily" || !day;
+  $("back").hidden = true;
+  $("h1").removeAttribute("lang");
   if (day) {
     const i = index.days.findIndex((d) => d.date === day.date);
     $("prev").disabled = i >= index.days.length - 1;
@@ -541,7 +705,7 @@ function paint() {
 function matchesQuery(p) {
   if (!state.q) return true;
   const s = p.summary || {};
-  return [p.title, p.authors.join(" "), t(s, "tldr"), (s.tags || []).join(" "), p.venue, p.note]
+  return [p.title, p.authors.join(" "), t(s, "tldr"), (s.tags || []).join(" "), p.venue, p.note, p.award]
     .join(" ").toLowerCase().includes(state.q);
 }
 
