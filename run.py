@@ -12,6 +12,10 @@ Usage:
   python run.py --add-paper        # add the paper a GitHub issue submits (ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY) to the library
   python run.py --upsert FILE      # write a saved library entry (from --add-paper's ENTRY_FILE) into docs/data/library.json
   python run.py --deliver-paper ID # push the library paper ID, once the published site lists it
+  python run.py --columns          # update the columns due today: journals, and conference editions in their windows
+  python run.py --columns --backfill [--only corl-2025,science-robotics]  # every edition since 2025; resumable
+  python run.py --columns-deliver  # one notification for the column papers added since the last one, then mark them
+  python run.py --columns-mark-delivered  # mark every column paper delivered without sending (after a backfill)
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ from pathlib import Path
 
 import yaml
 
-from digest import fetch, library, llm, mailer, notify
+from digest import columns, fetch, library, llm, mailer, notify
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data"
@@ -177,6 +181,36 @@ def deliver_paper(pid: str, cfg: dict) -> None:
         notify.send_push(notify.render_library_push(entry, cfg), cfg["push"]["subject"])
 
 
+def update_columns(cfg: dict, backfill: bool, only: str) -> int:
+    """Update the columns; a usage limit stops the run with what was saved kept, and a rerun resumes."""
+    try:
+        results = columns.run(cfg, backfill, [x for x in only.split(",") if x] or None)
+    except llm.ClaudeError as e:
+        log.error("columns stopped: %s. What was saved is kept; run the same command again to resume.", e)
+        return 1
+    for r in results:
+        log.info("%s", r)
+    added = sum(r.get("added", 0) for r in results)
+    set_output("columns_added", str(added))
+    return 1 if any("error" in r for r in results) else 0
+
+
+def deliver_columns(cfg: dict) -> None:
+    """One notification for every column paper added since the last one, once the published site lists them. The
+    mark is written first, so a failed channel never sends the same papers twice."""
+    new = columns.pending()
+    if not new:
+        log.info("columns: nothing new to deliver")
+        return
+    payload = columns.render_push(new, cfg)
+    log.info("columns push: %s", json.dumps(payload, ensure_ascii=False))
+    updated = json.loads(columns.INDEX.read_text())["updated"]
+    columns.mark_delivered()
+    wait_for_site(cfg, "data/columns/index.json", lambda index: index.get("updated", "") >= updated, "the new column papers")
+    if cfg["push"]["enabled"]:
+        notify.send_push(payload, cfg["push"]["subject"])
+
+
 def mark_delivered(date: str) -> None:
     """Record in index.json when the day's notification went out."""
     index_path = DATA / "index.json"
@@ -241,6 +275,11 @@ def main() -> int:
                     help="add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY submits to the library")
     ap.add_argument("--upsert", type=Path, metavar="FILE", help="write a saved library entry into docs/data/library.json")
     ap.add_argument("--deliver-paper", metavar="ID", help="push the library paper ID, once the published site lists it")
+    ap.add_argument("--columns", action="store_true", help="update the columns due today")
+    ap.add_argument("--backfill", action="store_true", help="with --columns: every edition since 2025 and journals since the start date")
+    ap.add_argument("--only", default="", metavar="IDS", help="with --columns: only these columns or venues, comma-separated")
+    ap.add_argument("--columns-deliver", action="store_true", help="notify about column papers added since the last notification")
+    ap.add_argument("--columns-mark-delivered", action="store_true", help="mark every column paper delivered, sending nothing")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
@@ -261,6 +300,15 @@ def main() -> int:
     if args.deliver_paper:
         deliver_paper(args.deliver_paper, cfg)
         log.info("delivered %s", args.deliver_paper)
+        return 0
+
+    if args.columns:
+        return update_columns(cfg, args.backfill, args.only)
+    if args.columns_deliver:
+        deliver_columns(cfg)
+        return 0
+    if args.columns_mark_delivered:
+        columns.mark_delivered()
         return 0
 
     if args.resummarize:
