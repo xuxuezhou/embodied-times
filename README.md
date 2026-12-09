@@ -117,6 +117,35 @@ reply is checked before anything is written: links must be http(s), an arXiv id 
 summary must be complete. The issue text reaches the scripts only through environment variables. Downloads go only
 to public addresses and stop at 30 MB.
 
+## Tags
+
+Every paper can be marked **Unread** (the default), **Read** or **Deep-read** (未读 / 已读 / 已精读), and starred as a
+**Favorite** (收藏). On a computer each card has the controls under it; the filter chips (Unread · Read · Deep-read ·
+Favorite) combine with the category, tier and kind chips. On a phone the page shows one paper per card: swipe left or
+right for the next or previous paper, double-tap for the full summary, or hold a card for a moment and drag it onto one
+of the four boxes that appear at the bottom. The **Cards / Grid** switch next to the filters changes the layout.
+
+Tags sync across devices through `docs/data/tags.json` in this repo, so they are public like the rest of the repo:
+
+```json
+{"v": 1, "papers": {"arxiv:2612.11841": {"state": "read", "fav": true, "t": "2026-12-09T12:00:00.000Z"}}}
+```
+
+A paper's key is `arxiv:<id>` when it has an arXiv id (so a paper tagged in the daily digest is tagged in a column too),
+otherwise `library:<id>` or `<column>:<id>`. Unread and not a favorite has no entry. The page writes the file with the
+GitHub Contents API, one commit per burst of taps (`tags: 3 papers`); when two devices write at once, the later tag
+of each paper wins. Changes made offline or before a token is set wait on the device and are written later.
+
+To turn on syncing on a device, tap **Sync** (同步) next to the filters and follow the steps there:
+1. Open <https://github.com/settings/personal-access-tokens/new> on that device.
+2. *Repository access*: **Only select repositories**, then this repo.
+3. *Permissions → Repository permissions → Contents*: **Read and write**.
+4. **Generate token**, copy it and paste it into the Sync box.
+
+The token is kept only in that browser's localStorage and is sent only to `api.github.com`. Every page on the same
+origin (`<user>.github.io`) can read it, so give it access to this repo only. Without a token a device shows the
+synced tags read-only.
+
 ## Columns
 
 The **Columns** view (专栏) keeps one column per conference edition and per journal:
