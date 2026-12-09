@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -103,6 +104,9 @@ def main() -> int:
     }
     write_day(day, cfg)
     log.info("wrote docs/data/%s.json", date)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("built=true\n")
 
     if cfg["email"]["enabled"] and not args.no_email:
         mailer.send_email(*mailer.render_email(day, cfg))

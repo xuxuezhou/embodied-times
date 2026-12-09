@@ -70,27 +70,48 @@ def render_email(day: dict, cfg: dict) -> tuple[str, str, str]:
     return subject, "\n".join(text_lines), body
 
 
+def _clean(v: str) -> str:
+    # Gmail shows app passwords as "abcd efgh ijkl mnop"; pasted secrets can also carry newlines.
+    return "".join(v.split())
+
+
+def _deliver(host: str, port: int, user: str, password: str, msg: EmailMessage) -> None:
+    ctx = ssl.create_default_context()
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, context=ctx, timeout=30) as s:
+            s.login(user, password)
+            s.send_message(msg)
+    else:
+        with smtplib.SMTP(host, port, timeout=30) as s:
+            s.starttls(context=ctx)
+            s.login(user, password)
+            s.send_message(msg)
+
+
 def send_email(subject: str, text: str, html_body: str) -> None:
-    host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.environ.get("SMTP_PORT", "465"))
-    user = os.environ["SMTP_USER"]
-    password = os.environ["SMTP_PASSWORD"]
-    recipients = [r.strip() for r in os.environ.get("EMAIL_TO", user).split(",") if r.strip()]
+    host = os.environ.get("SMTP_HOST") or "smtp.gmail.com"
+    port = int(os.environ.get("SMTP_PORT") or "465")
+    user = _clean(os.environ["SMTP_USER"])
+    password = _clean(os.environ["SMTP_PASSWORD"])
+    recipients = [_clean(r) for r in (os.environ.get("EMAIL_TO") or user).split(",") if r.strip()]
 
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = os.environ.get("EMAIL_FROM", user)
+    msg["From"] = os.environ.get("EMAIL_FROM") or user
     msg["To"] = ", ".join(recipients)
     msg.set_content(text)
     msg.add_alternative(html_body, subtype="html")
 
-    ctx = ssl.create_default_context()
-    if port == 465:
-        with smtplib.SMTP_SSL(host, port, context=ctx) as s:
-            s.login(user, password)
-            s.send_message(msg)
-    else:
-        with smtplib.SMTP(host, port) as s:
-            s.starttls(context=ctx)
-            s.login(user, password)
-            s.send_message(msg)
+    ports = [port] + ([587] if port == 465 else [])
+    for i, p in enumerate(ports):
+        try:
+            _deliver(host, p, user, password, msg)
+            return
+        except smtplib.SMTPAuthenticationError as e:
+            raise RuntimeError(
+                f"SMTP login rejected for {user!r} ({e.smtp_code}): {e.smtp_error.decode(errors='replace')}. "
+                "For Gmail, SMTP_PASSWORD must be a 16-letter app password, not your account password."
+            ) from e
+        except (smtplib.SMTPServerDisconnected, OSError) as e:
+            if i == len(ports) - 1:
+                raise RuntimeError(f"SMTP to {host} failed on ports {ports}: {e!r}") from e
