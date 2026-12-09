@@ -63,10 +63,10 @@ def today() -> str:
     return datetime.now(timezone.utc).date().isoformat()
 
 
-def _write(path: Path, data: dict) -> None:
+def _write(path: Path, data: dict, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    tmp.write_text(json.dumps(data, ensure_ascii=False, **({"separators": (",", ":")} if compact else {"indent": 1})))
     os.replace(tmp, path)
 
 
@@ -383,17 +383,34 @@ def survey_papers(members: list[dict], cap: int) -> list[dict]:
 CITE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
 
 
-def clean_citations(text: str, allowed: set[str]) -> tuple[str, int]:
-    """Unlinks citations of keys that are not in `allowed`. Returns the text and how many were unlinked."""
-    bad = 0
+BARE = re.compile(r"([^\s(（\[\]]+) ?[(（]([a-z0-9-]+:[^()（）\s]+)[)）]")
 
-    def fix(m):
-        nonlocal bad
-        if m.group(2) in allowed:
-            return m.group(0)
-        bad += 1
-        return m.group(1)
-    return CITE.sub(fix, text), bad
+
+def _named(name: str, title: str) -> bool:
+    """The name's words appear in the title as whole words, in order."""
+    n, t = _words(name), _words(title)
+    return bool(n) and any(t[i: i + len(n)] == n for i in range(len(t) - len(n) + 1))
+
+
+def _words(s: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+
+def clean_citations(text: str, allowed: dict[str, str]) -> tuple[str, int]:
+    """Checks every citation against `allowed` ({key: title}). A bare one, "EgoScale (arxiv:2602.16710)", becomes
+    [EgoScale](arxiv:2602.16710). One whose name is in another paper's title and not in its own moves to that paper
+    (a mistyped key). One whose key is not allowed loses its link. Returns the text and how many were changed."""
+    fixed = 0
+
+    def fix(name: str, key: str, bare: str) -> str:
+        nonlocal fixed
+        owners = [k for k, title in allowed.items() if _named(name, title)] if re.search(r"[A-Z0-9]", name) else []
+        if key in allowed and (_named(name, allowed[key]) or len(owners) != 1):
+            return f"[{name}]({key})"
+        fixed += 1
+        return f"[{name}]({owners[0]})" if len(owners) == 1 else bare
+    text = BARE.sub(lambda m: fix(m.group(1), m.group(2), m.group(1)), text)
+    return CITE.sub(lambda m: fix(m.group(1), m.group(2), m.group(1)), text), fixed
 
 
 def write_survey(topic: dict, members: list[dict], s: dict, cfg: dict) -> dict | None:
@@ -406,13 +423,13 @@ def write_survey(topic: dict, members: list[dict], s: dict, cfg: dict) -> dict |
         schema=SURVEY_SCHEMA)
     if not out:
         return None
-    allowed = {p["id"] for p in shown}
+    allowed = {p["id"]: p["title"] for p in shown}
     unlinked = 0
     for f in list(out):
         out[f], bad = clean_citations(out[f].strip(), allowed)
         unlinked += bad
     if unlinked:
-        log.warning("survey %s: unlinked %d citations of unknown keys", topic["name"], unlinked)
+        log.warning("survey %s: fixed %d citations (unknown key or another paper's name)", topic["name"], unlinked)
     return out
 
 
@@ -673,7 +690,8 @@ def write_public(st: dict, papers: dict, rel: dict[str, list[str]]) -> dict:
     _write(OUT / "index.json", {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                 "papers": len(assigned), "topics": index, "aliases": aliases})
     _write(OUT / "papers.json", {k: {"t": p["title"], "h": p["home"], **({"w": p["venue"]} if p["src"] == "columns" else {}),
-                                     "tp": assigned.get(k, []), "r": rel.get(k, [])} for k, p in sorted(papers.items())})
+                                     "tp": assigned.get(k, []), "r": rel.get(k, [])} for k, p in sorted(papers.items())},
+           compact=True)  # every page loads it
     return {"topics": len(index), "papers": len(assigned)}
 
 
