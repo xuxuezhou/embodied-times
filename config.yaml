@@ -5,6 +5,8 @@ site:
   subtitle: "New arXiv papers in robotics, ML, vision and language, ranked and summarized by Claude every weekday."
   # Public URL of the GitHub Pages site, used for the "open on the web" link in the email.
   url: "https://xuxuezhou.github.io/embodied-times/"
+  # The GitHub repo, owner/name: the page's Add paper button opens an issue here for the add-paper workflow.
+  repo: "xuxuezhou/embodied-times"
 
 arxiv:
   categories: [cs.RO, cs.LG, cs.CV, cs.CL]

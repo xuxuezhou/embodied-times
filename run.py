@@ -105,6 +105,7 @@ def write_day(day: dict, cfg: dict) -> None:
         "subtitle": cfg["site"]["subtitle"],
         "categories": cfg["arxiv"]["categories"],
         **({"vapid_public_key": cfg["push"]["vapid_public_key"]} if cfg["push"]["enabled"] else {}),
+        "repo": cfg["site"]["repo"],
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "days": sorted(days, key=lambda d: d["date"], reverse=True),
     }

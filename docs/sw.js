@@ -4,10 +4,11 @@ const CACHE = "et-v1";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  // Cache the page and the latest day now: the first visit's own requests happened before this worker existed.
+  // Cache the page, the latest day and the library now: the first visit's own requests happened before this worker existed.
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(["./", "data/index.json"]);
+    await cache.add("data/library.json").catch(() => {});  // a site with no library yet still installs
     const index = await (await cache.match("data/index.json")).json();
     if (index.days?.length) await cache.add(`data/${index.days[0].date}.json`);
   })());
@@ -32,7 +33,7 @@ self.addEventListener("fetch", (e) => {
       }
       return res;
     } catch (err) {
-      // Offline. A page URL differs only in ?date, ?lang and ?open, so any cached copy of the page will do.
+      // Offline. A page URL differs only in ?view, ?date, ?lang and ?open, so any cached copy of the page will do.
       const hit = await caches.match(req, { ignoreSearch: req.mode === "navigate" });
       if (hit) return hit;
       throw err;
