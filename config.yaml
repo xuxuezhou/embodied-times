@@ -51,6 +51,18 @@ columns:
   awards_model: opus              # finds each edition's award list with web search; every award is checked against a real record
   awards_effort: medium
 
+# Topics: every summarized paper (daily, library, columns) filed under research directions, with related papers and a
+# survey per topic (run.py --topics, nightly; --consolidate weekly). Updates the site; sends nothing.
+topics:
+  assign_model: sonnet            # files new papers under the current topics, 40 per call
+  min_size: 5                     # a proposed topic needs this many papers; a smaller topic folds into its nearest one
+  max_size: 80                    # the weekly consolidation may split a topic larger than this
+  survey_model: opus              # writes each topic's survey (problems, methods, progress)
+  survey_effort: medium
+  survey_every: 8                 # rewrite a survey once its topic has gained this many papers
+  survey_cap: 60                  # papers shown to one survey call: award papers, highest scored, most recent
+  related: {k: 5, threshold: 0.12, topic_boost: 1.25}
+
 email:
   enabled: false                  # turned off in favor of push; set true to email again (needs the SMTP secrets)
   top_n: 15                       # papers listed in the email (the page shows all top_n)

@@ -16,6 +16,8 @@ Usage:
   python run.py --columns --backfill [--only corl-2025,science-robotics]  # every edition since 2025; resumable
   python run.py --columns-deliver  # one notification for the column papers added since the last one, then mark them
   python run.py --columns-mark-delivered  # mark every column paper delivered without sending (after a backfill)
+  python run.py --topics           # file new papers under topics, related papers, rewrite stale surveys; resumable
+  python run.py --topics --consolidate  # the weekly pass: also merge small or overlapping topics, split large ones
 """
 
 from __future__ import annotations
@@ -33,7 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from digest import columns, fetch, library, llm, mailer, notify
+from digest import columns, fetch, library, llm, mailer, notify, topics
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data"
@@ -211,6 +213,17 @@ def deliver_columns(cfg: dict) -> None:
         notify.send_push(payload, cfg["push"]["subject"])
 
 
+def update_topics(cfg: dict, consolidate: bool) -> int:
+    """Topics, related papers and surveys; a usage limit stops the run with what was saved kept, and a rerun resumes."""
+    try:
+        report = topics.run(cfg, consolidate)
+    except llm.ClaudeError as e:
+        log.error("topics stopped: %s. What was saved is kept; run the same command again to resume.", e)
+        return 1
+    log.info("topics: %s", json.dumps(report, ensure_ascii=False))
+    return 0
+
+
 def mark_delivered(date: str) -> None:
     """Record in index.json when the day's notification went out."""
     index_path = DATA / "index.json"
@@ -280,6 +293,8 @@ def main() -> int:
     ap.add_argument("--only", default="", metavar="IDS", help="with --columns: only these columns or venues, comma-separated")
     ap.add_argument("--columns-deliver", action="store_true", help="notify about column papers added since the last notification")
     ap.add_argument("--columns-mark-delivered", action="store_true", help="mark every column paper delivered, sending nothing")
+    ap.add_argument("--topics", action="store_true", help="file new papers under topics, related papers, stale surveys")
+    ap.add_argument("--consolidate", action="store_true", help="with --topics: merge small or overlapping topics, split large ones")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
@@ -310,6 +325,9 @@ def main() -> int:
     if args.columns_mark_delivered:
         columns.mark_delivered()
         return 0
+
+    if args.topics:
+        return update_topics(cfg, args.consolidate)
 
     if args.resummarize:
         resummarize(args.resummarize, cfg)
