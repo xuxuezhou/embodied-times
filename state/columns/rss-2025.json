@@ -94,12 +94,5 @@
    }
   ]
  },
- "drops": [
-  {
-   "column": "rss-2025",
-   "title": "Demonstrating MuJoCo Playground",
-   "award": "Outstanding Demo Paper Award",
-   "why": "no abstract found, or the summary failed"
-  }
- ]
+ "drops": []
 }

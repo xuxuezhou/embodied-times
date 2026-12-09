@@ -450,5 +450,17 @@
    }
   ]
  },
- "drops": []
+ "drops": [
+  {
+   "column": "corl-2026",
+   "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+   "award": "Best Paper Award",
+   "why": "no evidence page names it",
+   "urls": [
+    "https://teapawt.org/Berkeley_AI",
+    "https://shivaram.net/notes/corl26/day-3/",
+    "https://read.corematter.com/p/corl-2026-recap"
+   ]
+  }
+ ]
 }

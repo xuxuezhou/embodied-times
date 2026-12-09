@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:05:41+00:00",
+ "updated": "2026-12-09T12:25:11+00:00",
  "columns": [
   {
    "id": "corl-2026",
@@ -54,11 +54,11 @@
    "field": "robotics",
    "year": 2025,
    "counts": {
-    "best": 3,
+    "best": 4,
     "finalist": 5
    },
-   "total": 8,
-   "updated": "2026-12-09T10:09:08+00:00"
+   "total": 9,
+   "updated": "2026-12-09T12:11:18+00:00"
   },
   {
    "id": "icra-2026",
@@ -69,10 +69,10 @@
    "year": 2026,
    "counts": {
     "best": 13,
-    "finalist": 18
+    "finalist": 21
    },
-   "total": 31,
-   "updated": "2026-12-09T10:16:48+00:00"
+   "total": 34,
+   "updated": "2026-12-09T12:16:03+00:00"
   },
   {
    "id": "icra-2025",
@@ -82,11 +82,11 @@
    "field": "robotics",
    "year": 2025,
    "counts": {
-    "best": 11,
-    "finalist": 17
+    "best": 13,
+    "finalist": 26
    },
-   "total": 28,
-   "updated": "2026-12-09T10:24:19+00:00"
+   "total": 39,
+   "updated": "2026-12-09T12:25:11+00:00"
   },
   {
    "id": "iros-2026",

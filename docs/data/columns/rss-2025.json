@@ -52,6 +52,64 @@
    }
   },
   {
+   "id": "doi-10-15607-rss-2025-xxi-020",
+   "column": "rss-2025",
+   "tier": "best",
+   "award": "Outstanding Demo Paper Award",
+   "evidence": "https://roboticsconference.org/2025/program/awards/",
+   "title": "Demonstrating MuJoCo Playground",
+   "authors": [
+    "Kevin Zakka",
+    "Baruch Tabanpour",
+    "Qiayuan Liao",
+    "Mustafa Haiderbhai",
+    "Samuel Holt",
+    "Jing Luo",
+    "Arthur Allshire",
+    "Erik Frey",
+    "Koushil Sreenath",
+    "Lueder Kahrs",
+    "Carmelo Sferrazza",
+    "Yuval Tassa",
+    "Pieter Abbeel"
+   ],
+   "venue": "RSS 2025",
+   "year": 2025,
+   "url": "https://doi.org/10.15607/rss.2025.xxi.020",
+   "pdf": null,
+   "code": "https://github.com/google-deepmind/mujoco_playground",
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.15607/rss.2025.xxi.020",
+   "published": null,
+   "abstract": "We introduce MuJoCo Playground, a fully open-source framework for robot learning built with MJX, with the express goal of streamlining simulation, training, and sim-to-real transfer onto robots. With a simple \"pip install playground\", researchers can train policies in minutes on a single GPU. Playground supports diverse robotic platforms, including quadrupeds, humanoids, dexterous hands, and robotic arms, enabling zero-shot sim-to-real transfer from both state and pixel inputs. This is achieved through an integrated stack comprising a physics engine, batch renderer, and training environments. Along with video results, the entire framework is freely available at playground.mujoco.org",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.15607/rss.2025.xxi.020",
+   "added": "2026-12-09T12:11:18+00:00",
+   "summary": {
+    "tldr": "Open-source GPU robot-learning framework on MJX that trains policies in minutes and transfers zero-shot to real robots.",
+    "problem": "Robot RL researchers lack an easy, fully open-source GPU stack that covers simulation, rendering, training and reliable sim-to-real transfer across many robot types.",
+    "method": "MuJoCo Playground combines the JAX-based MJX physics engine with a batch renderer (Madrona) and a suite of training environments and PPO/SAC pipelines, all installed with a single pip command. It provides DM Control Suite tasks plus locomotion and manipulation environments for quadrupeds, humanoids, dexterous hands and arms, including state- and pixel-based policies with domain randomization for zero-shot transfer.",
+    "results": "Most DM Control tasks train in under 10 minutes on one GPU; Go1 joystick trains in about 5 minutes and G1/T1 humanoid locomotion in under 30 minutes on 2x RTX 4090, and pixel-based rendering reaches about 403,000 steps/s on CartpoleBalance. Zero-shot sim-to-real results include LEAP hand reorientation (median 3.5 and mean 7.1 consecutive rotations), Franka non-prehensile reorientation (mean 85.7% success over 35 trials), and 100% success on 12 real trials of pixel-based Franka pick-cube.",
+    "why_it_matters": "It is a widely adopted, open-source infrastructure for fast sim-to-real RL across locomotion and manipulation, so it is directly useful as a training stack and benchmark.",
+    "tags": [
+     "sim-to-real",
+     "reinforcement learning",
+     "robot simulation",
+     "gpu simulation"
+    ],
+    "tldr_zh": "基于MJX的开源GPU机器人学习框架，数分钟训练策略并可zero-shot迁移到真机。",
+    "problem_zh": "机器人RL研究缺少一个易用且完全开源的GPU工具栈，能够同时覆盖多种机器人的仿真、渲染、训练和可靠的sim-to-real迁移。",
+    "method_zh": "MuJoCo Playground把基于JAX的MJX物理引擎、批量渲染器（Madrona）、训练环境以及PPO/SAC训练流程整合在一起，只需一条pip命令即可安装。框架包含DM Control Suite任务，以及四足、人形、灵巧手和机械臂的运动与操作环境，支持基于state和pixel的策略，并通过domain randomization实现zero-shot迁移。",
+    "results_zh": "大多数DM Control任务在单GPU上10分钟内即可训练完成；在2x RTX 4090上，Go1 joystick约需5分钟，G1/T1人形运动不到30分钟；CartpoleBalance的像素渲染吞吐约403,000 steps/s。真机zero-shot结果包括：LEAP hand重定向连续旋转中位数3.5次、均值7.1次；Franka非抓取重定向在35次试验中平均成功率85.7%；基于像素的Franka抓方块在12次真机试验中成功率100%。",
+    "why_it_matters_zh": "这是一个被广泛采用的开源基础设施，可在运动和操作任务上快速做sim-to-real RL，既能直接当训练工具栈用，也能当benchmark用。"
+   }
+  },
+  {
    "id": "2506.14968",
    "column": "rss-2025",
    "tier": "best",
@@ -448,5 +506,5 @@
  "year": 2025,
  "title": "RSS 2025",
  "field": "robotics",
- "updated": "2026-12-09T10:09:18+00:00"
+ "updated": "2026-12-09T12:11:18+00:00"
 }

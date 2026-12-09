@@ -851,6 +851,54 @@
    }
   },
   {
+   "id": "doi-10-1109-icra57385-2026-11697581",
+   "column": "icra-2026",
+   "tier": "finalist",
+   "award": "Best Paper Award on Mechanisms and Design Finalist",
+   "evidence": "https://2026.ieee-icra.org/awards/",
+   "title": "Design and Implementation of an Angle-Bisecting Foot Mechanism for a Leg-Wheel Transformable Robot",
+   "authors": [
+    "Hsing-Chen Lee",
+    "Wei-Shun Yu",
+    "Pei-Chun Lin"
+   ],
+   "venue": "ICRA 2026",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/icra57385.2026.11697581",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/icra57385.2026.11697581",
+   "published": null,
+   "abstract": "This paper presents the design, modeling, and experimental validation of a novel leg-wheel mechanism featuring an integrated, passive angle-bisecting foot. The core of the design is a two-stage planetary gear system. This system mechanically ensures a consistent foot-ground contact angle, addressing a key limitation in transformable robots with symmetrical leg-wheels. To leverage this innovation, we developed a comprehensive kinematic model. Furthermore, we designed a hierarchical motion planning framework that utilizes the pure rolling motion enabled by the mechanism. The effectiveness of the proposed design was validated through hardware experiments on a 23 kg prototype. The results demonstrated improved energy efficiency based on the Cost of Transport (C.O.T.) metric, achieving up to a 16.2% reduction in C.O.T. alongside a 28.6% reduction in pitch oscillation compared to a baseline design. This study provides a valuable guideline for developing adaptive gait controllers that can optimize for energy efficiency in real time.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/icra57385.2026.11697581",
+   "added": "2026-12-09T12:15:43+00:00",
+   "summary": {
+    "tldr": "A passive planetary-gear angle-bisecting foot for leg-wheel robots cuts Cost of Transport by up to 16.2%.",
+    "problem": "Transformable robots with symmetrical leg-wheels cannot keep a consistent foot-ground contact angle. This hurts rolling quality and energy efficiency.",
+    "method": "The authors integrate a passive foot into the leg-wheel. A two-stage planetary gear system mechanically keeps the foot at the bisecting angle, so the contact angle stays constant. They build a full kinematic model and a hierarchical motion planning framework that uses the pure rolling motion the mechanism makes possible.",
+    "results": "In hardware experiments on a 23 kg prototype, the design reduced Cost of Transport by up to 16.2% and pitch oscillation by 28.6% compared with a baseline design.",
+    "why_it_matters": "This is a mechanism-design paper on legged-wheeled locomotion hardware and does not involve learning. It was an ICRA 2026 Best Paper finalist in Mechanisms and Design.",
+    "tags": [
+     "leg-wheel robots",
+     "mechanism design",
+     "legged locomotion",
+     "energy efficiency"
+    ],
+    "tldr_zh": "为轮腿可变形机器人设计被动角平分足，Cost of Transport 最多降低16.2%。",
+    "problem_zh": "对称轮腿结构的可变形机器人无法保持稳定的足地接触角，滚动质量和能效因此受影响。",
+    "method_zh": "作者在轮腿中集成了一个被动足，用两级行星齿轮机构让足部始终处于角平分位置，从而机械地保证接触角恒定。在此基础上建立了完整的运动学模型，并设计了分层运动规划框架，利用该机构实现的纯滚动运动。",
+    "results_zh": "在 23 kg 样机上做了硬件实验。与基线设计相比，Cost of Transport 最多降低 16.2%，俯仰振荡降低 28.6%。",
+    "why_it_matters_zh": "这是一篇不涉及学习方法的轮腿运动硬件机构设计论文，入围了 ICRA 2026 Mechanisms and Design 最佳论文奖。"
+   }
+  },
+  {
    "id": "2605.18722",
    "column": "icra-2026",
    "tier": "finalist",
@@ -1355,6 +1403,105 @@
    }
   },
   {
+   "id": "doi-10-1109-icra57385-2026-11695780",
+   "column": "icra-2026",
+   "tier": "finalist",
+   "award": "Best Paper Award in Medical Robotics Finalist",
+   "evidence": "https://2026.ieee-icra.org/awards/",
+   "title": "One-Shot Autofocus via User-Adaptive Gaze Control for Robot-Assisted Microsurgery",
+   "authors": [
+    "Yunfei Luan",
+    "Yuxuan Liu",
+    "Yuyang Zhuge",
+    "Yating Luo",
+    "Yao Guo",
+    "Guang-Zhong Yang"
+   ],
+   "venue": "ICRA 2026",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/icra57385.2026.11695780",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/icra57385.2026.11695780",
+   "published": null,
+   "abstract": "Due to the inherently shallow depth of field of surgical microscopes, integrating autofocus into robot-assisted microsurgery (RAMS) has become an urgent trend. Gaze-induced autofocus stands out because it naturally follows where the surgeon is looking, but it often relies on complex, non-intuitive triggering mechanisms that are hard to adapt to different users. Moreover, the commonly used hill-climbing method for finding the optimal focus plane is inefficient for RAMS: it converges slowly and cannot cope with dynamic surgical scenes. This paper proposes a novel gaze-controlled autofocus system with user-adaptive triggering and one-shot focusing. When the region under the surgeon's gaze is defocused, the system reaches optimal focus with a single lens movement, and surgeons can tune trigger sensitivity with a slider. Experiments validate the accuracy of the defocus estimation and trigger prediction algorithms, and a user study shows improved usability and efficiency compared with conventional systems.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/icra57385.2026.11695780",
+   "added": "2026-12-09T12:15:13+00:00",
+   "summary": {
+    "tldr": "Gaze-triggered autofocus for surgical microscopes that adapts to each user and reaches focus with a single lens movement.",
+    "problem": "Surgical microscopes have a shallow depth of field. Existing gaze-based autofocus relies on complex, non-intuitive triggers that are hard to adapt to different users. Hill-climbing focus search converges slowly and cannot cope with dynamic surgical scenes.",
+    "method": "The system tracks the surgeon's gaze and predicts when an autofocus trigger is intended. Users can tune trigger sensitivity with a slider. Instead of iterative hill-climbing, it estimates defocus in the gazed region and moves the lens to the optimal focal plane in a single step.",
+    "results": "Experiments confirm that the defocus estimation and trigger prediction are accurate. A user study reports better usability and efficiency than conventional autofocus systems. No specific numbers are given in the abstract. The paper was an ICRA 2026 Best Paper Award finalist in Medical Robotics.",
+    "why_it_matters": "A well-executed medical-robotics HCI system, but a narrow application largely outside this researcher's core interests in robot learning and foundation models.",
+    "tags": [
+     "medical robotics",
+     "gaze control",
+     "autofocus",
+     "human-robot interaction"
+    ],
+    "tldr_zh": "提出面向手术显微镜的注视触发自动对焦系统，可适配不同用户，镜头一次移动即可完成对焦。",
+    "problem_zh": "手术显微镜景深很浅。现有的注视自动对焦依赖复杂且不直观的触发机制，难以适配不同用户。常用的 hill-climbing 对焦搜索收敛慢，也无法应对动态的手术场景。",
+    "method_zh": "系统跟踪术者的注视点，预测其是否有对焦意图，用户可用滑块调节触发灵敏度。系统不再做迭代搜索，而是直接估计注视区域的离焦量，镜头一次移动即可到达最佳焦平面。",
+    "results_zh": "实验验证了离焦估计和触发预测算法的准确性。用户研究表明，其易用性和效率均优于传统系统。摘要中没有给出具体数值。论文入围 ICRA 2026 Medical Robotics 最佳论文奖决赛。",
+    "why_it_matters_zh": "这是一篇完成度不错的医疗机器人人机交互系统论文，但应用面较窄，与机器人学习和基础模型等核心兴趣关系不大。"
+   }
+  },
+  {
+   "id": "doi-10-1109-icra57385-2026-11696602",
+   "column": "icra-2026",
+   "tier": "finalist",
+   "award": "Best Paper Award on Multi-Robot Systems Finalist",
+   "evidence": "https://2026.ieee-icra.org/awards/",
+   "title": "Optimal Multi-Robot Planning for Simultaneous Area and Line Coverage",
+   "authors": [
+    "Tianyuan Zheng",
+    "Kaiyan Yu",
+    "Mingyang Gao",
+    "Jingang Yi"
+   ],
+   "venue": "ICRA 2026",
+   "year": 2026,
+   "url": "https://doi.org/10.1109/icra57385.2026.11696602",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1109/icra57385.2026.11696602",
+   "published": null,
+   "abstract": "The double coverage problem requires robots to balance two competing roles: wide-area exploration for inspection and precise trajectory following for servicing linear structures, such as cracks, seams or pipelines. Service has a smaller operational footprint but incurs higher costs (e.g., time) compared to exploration. We present an optimal planning algorithm, hierarchical cyclic merging regulation (HCMR), built on a manifold-space topological analysis. Cyclic merging search regulates traversal behavior, while edge sequence back propagation converts these regulations into graph edge traversal sequences. Incorporating balanced partitioning, the optimal sequence is selected to generate routes for each robot. We prove the optimality of the HCMR algorithm under a fixed sweep direction. The approach is experimentally validated for a multi-robot crack survey and filling application. In benchmark comparisons, HCMR reduces planned path length by at least 10.0%, shortens task completion time by at least 16.9%, and ensures complete crack coverage with virtually conflict-free operation, compared with state-of-the-art methods.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1109/icra57385.2026.11696602",
+   "added": "2026-12-09T12:16:03+00:00",
+   "summary": {
+    "tldr": "HCMR plans optimal multi-robot routes for combined area surveying and line servicing, cutting path length by at least 10.0%.",
+    "problem": "In the \"double coverage\" problem, robots must both explore wide areas for inspection and precisely follow linear structures such as cracks, seams or pipelines. Servicing these lines costs more (e.g., time) than exploring. Existing coverage planners do not jointly optimize the two roles across multiple robots while avoiding collisions.",
+    "method": "Hierarchical cyclic merging regulation (HCMR) uses Morse-theory and manifold-space topological analysis to show that optimal collision-free solutions lie in a bounded collection. Within it, cyclic merging search regulates traversal behavior, and edge-sequence back propagation turns those regulations into graph edge traversal sequences. Balanced partitioning then picks the optimal sequence and assigns routes to each robot, with optimality proven under a fixed sweep direction.",
+    "results": "Compared with state-of-the-art coverage planners, HCMR cuts planned path length by at least 10.0% and task completion time by at least 16.9%. It achieves complete crack coverage with virtually conflict-free operation, and it was validated in a multi-robot crack survey and filling experiment.",
+    "why_it_matters": "It is an ICRA 2026 multi-robot best-paper finalist with provable optimality, but it is classical combinatorial coverage planning for a narrow inspection/repair application, not learning-based.",
+    "tags": [
+     "multi-robot systems",
+     "coverage path planning",
+     "task allocation"
+    ],
+    "tldr_zh": "提出HCMR算法，为多机器人同时规划面覆盖与线覆盖，路径长度至少缩短10.0%。",
+    "problem_zh": "在\"双重覆盖\"问题中，机器人既要大范围探索以完成巡检，又要精确沿裂缝、接缝、管道等线状结构作业。线状作业的代价（如时间）高于探索。现有覆盖规划方法没有在多机器人、无碰撞的条件下对这两种角色做联合最优规划。",
+    "method_zh": "HCMR（分层循环合并调控）基于Morse理论和流形空间拓扑分析，证明最优无碰撞解属于一个有界集合，并在该集合内搜索。其中，循环合并搜索负责调控遍历行为，边序列反向传播把这些调控转换为图上的边遍历序列。之后结合均衡划分选出最优序列，为每个机器人生成路线。该算法在固定扫描方向下可证明最优。",
+    "results_zh": "与现有SOTA覆盖规划方法相比，HCMR的规划路径长度至少缩短10.0%，任务完成时间至少缩短16.9%。它能完整覆盖裂缝，运行中几乎没有冲突。该方法已在多机器人裂缝巡检与填补实验中得到验证。",
+    "why_it_matters_zh": "该论文入围ICRA 2026多机器人系统最佳论文奖，并有最优性证明。不过它属于经典组合式覆盖规划，应用面较窄，集中在巡检与修补场景，与学习方法无关。"
+   }
+  },
+  {
    "id": "2510.19974",
    "column": "icra-2026",
    "tier": "finalist",
@@ -1673,5 +1820,5 @@
  "year": 2026,
  "title": "ICRA 2026",
  "field": "robotics",
- "updated": "2026-12-09T10:16:57+00:00"
+ "updated": "2026-12-09T12:16:03+00:00"
 }

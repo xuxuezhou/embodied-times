@@ -372,26 +372,8 @@
   },
   {
    "column": "icra-2026",
-   "title": "One-Shot Autofocus via User-Adaptive Gaze Control for Robot-Assisted Microsurgery",
-   "award": "Best Paper Award in Medical Robotics Finalist",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "icra-2026",
    "title": "SA-VLM v2: Useful, Comprehensive, and Concise Guidance for Guide-Dog Robots Assisting the Visually Impaired",
    "award": "Best Paper Award on Human-Robot Interaction Finalist",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "icra-2026",
-   "title": "Design and Implementation of an Angle-Bisecting Foot Mechanism for a Leg-Wheel Transformable Robot",
-   "award": "Best Paper Award on Mechanisms and Design Finalist",
-   "why": "no abstract found, or the summary failed"
-  },
-  {
-   "column": "icra-2026",
-   "title": "Optimal Multi-Robot Planning for Simultaneous Area and Line Coverage",
-   "award": "Best Paper Award on Multi-Robot Systems Finalist",
    "why": "no abstract found, or the summary failed"
   }
  ]

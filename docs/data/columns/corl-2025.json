@@ -493,12 +493,14 @@
    "pdf": "https://openreview.net/pdf?id=bt1Tovn0SW",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.08243",
    "doi": null,
    "published": null,
    "abstract": "Robot chain-of-thought reasoning (CoT) -- wherein a model predicts helpful intermediate representations before choosing actions -- provides an effective method for improving the generalization and performance of robot policies, especially vision-language-action models (VLAs). While such approaches have been shown to improve performance and generalization, they suffer from core limitations, like needing specialized robot reasoning data and slow inference speeds. To design new robot reasoning approaches that address these issues, a more complete characterization of why reasoning helps policy performance is critical. We hypothesize several mechanisms by which robot reasoning improves policies -- (1) better representation learning, (2) improved learning curricularization, and (3) increased expressivity -- then devise simple variants of robot CoT reasoning to isolate and test each one. We find that learning to generate reasonings does lead to better VLA representations, while attending to the reasonings aids in actually leveraging these features for improved action prediction. Our results provide us with a better understanding of why CoT reasoning helps VLAs, which we use to introduce two simple and lightweight alternative recipes for robot reasoning. Our proposed approaches achieve significant performance gains over non-reasoning policies, state-of-the-art results on the LIBERO-90 benchmark, and a 3x inference speedup compared to standard robot reasoning.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2505.08243v2/Teaser.png",
    "score": 9,
    "score_reason": "Analyzes robot CoT in VLAs with faster inference; broadly useful insights.",
    "source": "https://openreview.net/forum?id=bt1Tovn0SW",
@@ -520,7 +522,8 @@
     "method_zh": "作者提出推理可能起作用的三种机制：更好的表征学习、更好的学习课程化、更强的表达能力。随后设计了几种简单的机器人CoT变体，逐一隔离并验证每种机制，再根据发现提出两种轻量的机器人推理替代方案。",
     "results_zh": "学习生成推理内容能改善VLA的表征，而在动作预测时attend到推理内容，有助于真正把这些特征用起来。所提方案相比不做推理的策略提升明显，在LIBERO-90上达到SOTA，推理速度是标准机器人推理的3倍。",
     "why_it_matters_zh": "本文系统解释了具身CoT何时有效、为何有效，并提供了一种实用办法：不必承担完整的推理开销也能获得推理带来的增益。需要注意的是，实验结果主要来自仿真benchmark。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2505.10911",
@@ -714,12 +717,14 @@
    "pdf": "https://openreview.net/pdf?id=ksOrtEgIC0",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2503.03081",
    "doi": null,
    "published": null,
    "abstract": "Scaling up robotic imitation learning for real-world applications requires efficient and scalable demonstration collection methods. While teleoperation is effective, it depends on costly and inflexible robot platforms. In-the-wild demonstrations offer a promising alternative, but existing collection devices have key limitations: handheld setups offer limited observational coverage, and whole-body systems often require fine-tuning with robot data due to domain gaps. To address these challenges, we present AirExo-2, a low-cost exoskeleton system for large-scale in-the-wild data collection, along with visual adaptors that transform collected data into pseudo-robot demonstrations suitable for policy learning. We further introduce RISE-2, a generalizable imitation learning policy that fuses 3D spatial and 2D semantic perception for robust manipulations. Experiments show that RISE-2 outperforms prior state-of-the-art methods on both in-domain and generalization evaluations. Trained solely on adapted in-the-wild data produced by AirExo-2, RISE-2 achieves comparable performance to policies trained with teleoperated data, highlighting the effectiveness and potential of AirExo-2 for scalable and generalizable imitation learning.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2503.03081v3/airexo2.png",
    "score": 7,
    "score_reason": "Low-cost exoskeleton data collection plus policy; scalable imitation.",
    "source": "https://openreview.net/forum?id=ksOrtEgIC0",
@@ -741,7 +746,8 @@
     "method_zh": "AirExo-2 是一套低成本外骨骼系统，用于大规模野外演示采集。系统配有视觉适配器，把采集到的人类数据转换为伪机器人演示，以弥合视觉域差异。作者还提出模仿学习策略 RISE-2，融合 3D 空间感知与 2D 语义感知，以实现鲁棒操作。",
     "results_zh": "RISE-2 在域内和泛化评测中均优于此前的 SOTA 方法。仅用 AirExo-2 适配后的野外数据训练，其性能即与遥操作数据训练的策略相当。摘要未给出具体数值。",
     "why_it_matters_zh": "它为免机器人微调的可扩展操作数据采集提供了一条实用路径，但摘要中的结果仅为定性描述。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-4XKKUifQ9c",
@@ -767,12 +773,14 @@
    "pdf": "https://openreview.net/pdf?id=4XKKUifQ9c",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2506.14317",
    "doi": null,
    "published": null,
    "abstract": "Dexterous grasping in cluttered scenes presents significant challenges due to diverse object geometries, occlusions, and potential collisions. Existing methods primarily focus on single-object grasping or grasp-pose prediction without interaction, which are insufficient for complex, cluttered scenes. Recent vision-language-action models offer a potential solution but require extensive real-world demonstrations, making them costly and difficult to scale. To address these limitations, we revisit the sim-to-real transfer pipeline and develop key techniques that enable zero-shot deployment in reality while maintaining robust generalization. We propose ClutterDexGrasp, a two-stage teacher-student framework for closed-loop target-oriented dexterous grasping in cluttered scenes. The framework features a teacher policy trained in simulation using clutter density curriculum learning, incorporating both a novel geometry- and spatially-embedded scene representation and a comprehensive safety curriculum, enabling general, dynamic, and safe grasping behaviors. Through imitation learning, we distill the teacher's knowledge into a student 3D diffusion policy (DP3) that operates on partial point cloud observations. To the best of our knowledge, this represents the first zero-shot sim-to-real closed-loop system for target oriented dexterous grasping in cluttered scenes, demonstrating robust performance across diverse objects and layouts.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2506.14317v3/fig1_v4_compressed.png",
    "score": 7,
    "score_reason": "Zero-shot sim-to-real dexterous grasping in clutter; solid system.",
    "source": "https://openreview.net/forum?id=4XKKUifQ9c",
@@ -794,7 +802,8 @@
     "method_zh": "先在仿真中用 RL 训练 teacher 策略，采用杂乱密度课程学习，并结合一种融合几何与空间信息的新场景表征和一套完整的安全课程，学到通用、动态且安全的抓取行为。再通过模仿学习把 teacher 的能力蒸馏到以部分点云为输入的 student 3D Diffusion Policy（DP3），实现闭环的目标导向抓取。",
     "results_zh": "作者称这是首个面向杂乱场景、目标导向灵巧抓取的零样本 sim-to-real 闭环系统，在多种物体和布局下表现稳健。摘要没有给出具体数字。",
     "why_it_matters_zh": "说明仿真 RL 加蒸馏可以替代昂贵的真实示教来学习灵巧操作，但摘要缺少定量结果。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2506.05064",
@@ -983,12 +992,14 @@
    "pdf": "https://openreview.net/pdf?id=7iaYcss56y",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2509.10952",
    "doi": null,
    "published": null,
    "abstract": "Learning robot manipulation from abundant human videos offers a scalable alternative to costly robot-specific data collection. However, domain gaps across visual, morphological, and physical aspects hinder direct imitation. To effectively bridge the domain gap, we propose ImMimic, an embodiment-agnostic co-training framework that leverages both human videos and a small amount of teleoperated robot demonstrations. ImMimic uses Dynamic Time Warping (DTW) with either action- or visual-based mapping to map retargeted human hand poses to robot joints, followed by MixUp interpolation between paired human and robot trajectories. Our key insights are (1) retargeted human hand trajectories provide informative action labels, and (2) interpolation over the mapped data creates intermediate domains that facilitate smooth domain adaptation during co-training. Evaluations on four real-world manipulation tasks (Pick and Place, Push, Hammer, Flip) across four robotic embodiments (Robotiq, Fin Ray, Allegro, Ability) show that ImMimic improves task success rates and execution smoothness, highlighting its efficacy to bridge the domain gap for robust robot manipulation. The project website can be found at https://sites.google.com/view/immimic.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2509.10952v1/teaserfig.png",
    "score": 7,
    "score_reason": "Useful human-video co-training for cross-embodiment manipulation; solid but incremental method.",
    "source": "https://openreview.net/forum?id=7iaYcss56y",
@@ -1010,7 +1021,8 @@
     "method_zh": "先把人手姿态retarget到机器人上，再用Dynamic Time Warping（DTW）把它与机器人关节轨迹配对，可选基于动作或基于视觉的映射。然后对配对的人类和机器人轨迹做MixUp插值，构造中间域，让co-training中的域适应更平滑。框架与具体本体无关，并把retarget后的人手轨迹用作动作标签。",
     "results_zh": "在4个真实任务（Pick and Place、Push、Hammer、Flip）和4种末端执行器（Robotiq、Fin Ray、Allegro、Ability）上测试。作者称任务成功率和执行平滑度都有提升，但摘要没有给出具体数字。",
     "why_it_matters_zh": "这是一种简单、与本体无关的人类视频利用方法，在夹爪和灵巧手上都做了验证；不足是仍需少量遥操作机器人示教，且摘要没有给出量化提升。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2509.01765",
@@ -1213,12 +1225,14 @@
    "pdf": "https://openreview.net/pdf?id=UTPBM4dEUS",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.14266",
    "doi": null,
    "published": null,
    "abstract": "Sim-to-real discrepancies hinder learning-based policies from achieving high-precision tasks in the real world. While Domain Randomization (DR) is commonly used to bridge this gap, it often relies on heuristics and can lead to overly conservative policies with degrading performance when not properly tuned. System Identification (Sys-ID) offers a targeted approach, but standard techniques rely on differentiable dynamics and/or direct torque measurement, assumptions that rarely hold for contact-rich legged systems. To this end, we present SPI-Active (Sampling-based Parameter Identification with Active Exploration), a two-stage framework that estimates physical parameters of legged robots to minimize the sim-to-real gap. SPI-Active robustly identifies key physical parameters through massive parallel sampling, minimizing state prediction errors between simulated and real-world trajectories. To further improve the informativeness of collected data, we introduce an active exploration strategy that maximizes the Fisher Information of the collected real-world trajectories via optimizing the input commands of an exploration policy. This targeted exploration leads to accurate identification and better generalization across diverse tasks. Experimental results demonstrate that SPI-Active enables precise sim-to-real transfer of learned policies to the real world, outperforming baselines by 42-63% in various locomotion tasks. Videos at the anonymous website https://anonymous-spi-active.github.io/",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2505.14266v1/front_page_arxiv.png",
    "score": 7,
    "score_reason": "Sys-ID with active exploration for legged sim2real; solid.",
    "source": "https://openreview.net/forum?id=UTPBM4dEUS",
@@ -1240,7 +1254,8 @@
     "method_zh": "SPI-Active采用两阶段框架。第一阶段在仿真中大规模并行采样物理参数，选出使仿真与真实轨迹状态预测误差最小的参数，整个过程不需要梯度，也不需要力矩传感。第二阶段做主动探索：优化探索策略的输入指令，使采集到的真实轨迹Fisher Information最大，从而提高数据的信息量。",
     "results_zh": "摘要称该方法辨识更准确，跨任务泛化更好。用辨识出的参数训练并迁移的策略在多种locomotion任务上比基线高出42-63%。",
     "why_it_matters_zh": "它为足式机器人的高精度sim-to-real提供了一种无需梯度、数据高效的方案，可替代繁重的domain randomization。摘要未说明是否开源代码，实验似乎也只覆盖locomotion。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "2505.21851",
@@ -1370,12 +1385,16 @@
    "pdf": "https://openreview.net/pdf?id=EcOGafgvuC",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.06883",
    "doi": null,
    "published": null,
    "abstract": "Reinforcement learning (RL) has made significant strides in legged robot control, enabling locomotion across diverse terrains and complex loco-manipulation capabilities. However, the commonly used position or velocity tracking-based objectives are agnostic to forces experienced by the robot, leading to stiff and potentially dangerous behaviors and poor control during forceful interactions. To address this limitation, we present Force-Adaptive Control via Impedance Reference Tracking (FACET). Inspired by impedance control, we use RL to train a control policy to imitate a virtual mass-spring-damper system, allowing fine-grained control under external forces by manipulating the virtual spring. In simulation, we demonstrate that our quadruped robot achieves improved robustness to large impulses (up to 200 Ns) and exhibits controllable compliance, achieving an 80\\% reduction in collision impulse. The policy is deployed to a physical robot, demonstrating both compliant behavior, such as initiation/cessation of movement with finger tip, and the ability to pull payloads up to 10kg. Further extension to a legged loco-manipulator and a humanoid shows the applicability of our method to more complex settings to enable whole-body compliance control.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "figure": "https://arxiv.org/html/2505.06883v2/head-crop.png",
    "score": 6,
    "score_reason": "Impedance-tracking RL for legged robots; solid but specific.",
    "source": "https://openreview.net/forum?id=EcOGafgvuC",
@@ -1397,7 +1416,8 @@
     "method_zh": "方法借鉴impedance control，用RL训练策略去模仿虚拟质量-弹簧-阻尼系统的参考运动，而不是直接跟踪位置或速度。通过调节虚拟弹簧的设定点和参数，可以精细控制机器人对外力的响应。",
     "results_zh": "仿真中，四足机器人在高达200 Ns的冲量下仍保持鲁棒，且柔顺度可调，碰撞冲量最多降低80%。实机部署后，可用指尖推动机器人启动或停止，也能拖拽最重10kg的负载。该方法还扩展到了足式移动操作机器人和人形机器人，实现全身柔顺控制。",
     "why_it_matters_zh": "只需简单修改RL目标，就能让足式和人形机器人具备柔顺性和力感知，对安全的接触密集型移动操作很有价值。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-ux5EptB7xZ",
@@ -1421,12 +1441,16 @@
    "pdf": "https://openreview.net/pdf?id=ux5EptB7xZ",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2509.12379",
    "doi": null,
    "published": null,
    "abstract": "Standard evaluation protocols in robotic manipulation typically assess policy performance over curated, in-distribution test sets, offering limited insight into how systems fail under plausible variation. We introduce a red-teaming framework that probes robustness through object-centric geometric perturbations, automatically generating CrashShapes---structurally valid, user-constrained mesh deformations that trigger catastrophic failures in pre-trained manipulation policies. The method integrates a Jacobian field–based deformation model with a gradient-free, simulator-in-the-loop optimization strategy. Across insertion, articulation, and grasping tasks, our approach consistently discovers deformations that collapse policy performance, revealing brittle failure modes missed by static benchmarks. By combining task-level policy rollouts with constraint-aware shape exploration, we aim to build a general purpose framework for structured, object-centric robustness evaluation in robotic manipulation. We additionally show that fine-tuning on individual CrashShapes, a process we refer to as blue-teaming, improves task success by up to 60 percentage points on those shapes, while preserving performance on the original object, demonstrating the utility of red-teamed geometries for targeted policy refinement. Finally, we validate both red-teaming and blue-teaming results with a real robotic arm, observing that simulated CrashShapes reduce task success from 90\\% to as low as 22.5\\%, and that blue-teaming recovers performance to up to 90\\% on the corresponding real-world geometry---closely matching simulation outcomes.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "figure": "https://arxiv.org/html/2509.12379v1/figures/pull_figure.png",
    "score": 6,
    "score_reason": "Geometric red-teaming of manipulation policies; interesting evaluation.",
    "source": "https://openreview.net/forum?id=ux5EptB7xZ",
@@ -1448,7 +1472,8 @@
     "method_zh": "提出一个红队测试框架，自动生成 CrashShapes，即结构上合法、满足用户约束、能让预训练策略失败的网格形变。形变模型基于 Jacobian field，再用 simulator-in-the-loop 的无梯度优化，以任务 rollout 的结果为目标搜索形状。之后在这些 CrashShapes 上微调策略，称为 blue-teaming。",
     "results_zh": "在插入、铰接物体操作和抓取任务上，该方法都能稳定找到让策略性能崩溃的形变。blue-teaming 在对应形状上把成功率最多提高 60 个百分点，原物体上的性能不受影响。真机实验中，CrashShapes 把成功率从 90% 最低压到 22.5%，blue-teaming 后最高恢复到 90%，与仿真结果高度一致。",
     "why_it_matters_zh": "它为操作策略提供了一种实用的、以物体为中心的鲁棒性压力测试方法，仿真中找到的对抗形状能迁移到真实世界。需要注意的是，blue-teaming 的提升是逐个形状报告的，并未证明能带来广泛的鲁棒性。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-KUSYJIlKor",
@@ -1500,7 +1525,8 @@
     "method_zh": "策略通过PD-RiskNet直接处理时空LiDAR点云。这是一个分层模块，对近端（proximal）和远端（distal）区域分别做环境风险评估。训练依托作者自建的高保真LiDAR仿真工具包，包含真实噪声建模和快速raycasting，兼容Isaac Gym、Genesis和MuJoCo，可支撑大规模训练和sim-to-real迁移。",
     "results_zh": "摘要没有给出具体数字。作者称在真实场景和仿真实验中，该方法展现出很强的全向避障能力；在高动态环境下，运动表现优于依赖中间地图或感知范围受限的方法。",
     "why_it_matters_zh": "跨仿真器的LiDAR工具包以及承诺开源的代码，对感知型运动控制研究可能很有用；但摘要没有给出定量证据。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-sMs4pJYhWi",
@@ -1528,12 +1554,14 @@
    "pdf": "https://openreview.net/pdf?id=sMs4pJYhWi",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2506.14754",
    "doi": null,
    "published": null,
    "abstract": "We present TacX, the first multisensory touch representations across four tactile modalities: image, audio, motion, and pressure. Trained on ~1M contact-rich interactions collected with the Digit 360 sensor, TacX captures complementary touch signals at diverse temporal and spatial scales. By leveraging self-supervised learning, TacX fuses these modalities into a unified representation that captures physical properties useful for downstream robot manipulation tasks. We study how to effectively integrate real-world touch representations for both imitation learning and tactile adaptation of sim-trained policies, showing that TacX boosts policy success rates by 63% over an end-to-end model using tactile images and improves robustness by 90% in recovering object states from touch. Finally, we benchmark TacX’s ability to make inference about physical properties, such as object-action identification, material-quantity estimation and force estimation. TacX improves accuracy in characterizing physical properties by 48% compared to end-to-end approaches, demonstrating the advantages of multisensory pretraining for capturing features essential for dexterous manipulation.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2506.14754v1/figures/teaser/sparsh-x-teaser.png",
    "score": 6,
    "score_reason": "Multisensory tactile representations; useful but niche touch modality.",
    "source": "https://openreview.net/forum?id=sMs4pJYhWi",
@@ -1555,7 +1583,8 @@
     "method_zh": "TacX 通过自监督学习，把触觉图像、音频、运动和压力四种模态融合成统一表征，这些信号覆盖不同的时间和空间尺度。预训练数据是用 Digit 360 采集的约 1M 次富接触交互。作者还研究了如何把该表征用于 imitation learning，以及如何用它对仿真训练的策略做触觉适配。",
     "results_zh": "与使用触觉图像的端到端模型相比，TacX 让策略成功率提升 63%，从触觉恢复物体状态的鲁棒性提升 90%。在物理属性推断任务（物体-动作识别、材料数量估计、力估计）上，准确率比端到端方法提升 48%。",
     "why_it_matters_zh": "这是面向灵巧操作的大规模多感官触觉预训练工作，也涉及 sim-to-real 触觉适配。主要局限是依赖 Digit 360 硬件。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-wnWYoetLhC",
@@ -1576,12 +1605,15 @@
    "pdf": "https://openreview.net/pdf?id=wnWYoetLhC",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2509.01657",
    "doi": null,
    "published": null,
    "abstract": "While large-scale robot datasets have propelled recent progress in imitation learning, learning from smaller task specific datasets remains critical for deployment in new environments and unseen tasks. One such approach to few-shot imitation learning is retrieval-based imitation learning, which extracts relevant samples from large, widely available prior datasets to augment a limited demonstration dataset. To determine the relevant data from prior datasets, retrieval-based approaches most commonly calculate a prior data point's minimum distance to a point in the target dataset in latent space. While retrieval-based methods have shown success using this metric for data selection, we demonstrate its equivalence to the limit of a Gaussian kernel density (KDE) estimate of the target data distribution. This reveals two shortcomings of the retrieval rule used in prior work. First, it relies on high-variance nearest neighbor estimates that are susceptible to noise. Second, it does not account for the distribution of prior data when retrieving data. To address these issues, we introduce Importance Weighted Retrieval (IWR), which estimates importance weights, or the ratio between the target and prior data distributions for retrieval, using Gaussian KDEs. By considering the probability ratio, IWR overcomes the bias of previous selection rules, and by using reasonable modeling parameters, IWR effectively smooths estimates using all data points. Across both simulation environments and real-world evaluations on the Bridge dataset we find that our method, IWR, consistently improves performance of existing retrieval-based methods, despite only requiring minor modifications.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "figure": "https://arxiv.org/html/2509.01657v1/figures/main.png",
    "score": 5,
    "score_reason": "Importance-weighted retrieval for few-shot imitation; incremental.",
    "source": "https://openreview.net/forum?id=wnWYoetLhC",
@@ -1603,7 +1635,8 @@
     "method_zh": "作者证明最小距离检索等价于目标分布Gaussian KDE估计的极限。在此基础上提出Importance Weighted Retrieval (IWR)：用Gaussian KDE分别估计目标分布和先验分布，按两者之比（即重要性权重）检索数据。取概率比可以消除以往选择规则的偏差；采用合理的带宽参数，则能利用全部数据点平滑估计。",
     "results_zh": "在仿真环境和Bridge数据集的真实机器人评测中，IWR只需少量改动，就能稳定提升现有检索方法的性能。摘要未给出具体数值。",
     "why_it_matters_zh": "这是一种简单、有理论依据、可直接替换的改进，用于在少量示范学习新任务时从大型机器人数据集中挑选数据；不过摘要没有量化提升幅度。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-Ddb8w8FVV9",
@@ -1624,12 +1657,14 @@
    "pdf": "https://openreview.net/pdf?id=Ddb8w8FVV9",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2508.19953",
    "doi": null,
    "published": null,
    "abstract": "Unsupervised Skill Discovery (USD) allows agents to autonomously learn diverse behaviors without task-specific rewards. While recent USD methods have shown promise, their application to real-world robotics remains underexplored. In this paper, we propose a modular USD framework to address the challenges in safety, interpretability, and deployability of the learned skills. Our approach factorizes the state space to learn disentangled skill representations and assigns different skill discovery algorithms to each factor based on the desired intrinsic reward function. To encourage structured morphology-aware skills, we introduce symmetry-based inductive biases tailored to individual factors. We also incorporate a style factor and regularization penalties to promote safe and robust behaviors. We evaluate our framework in simulation using a quadrupedal robot and demonstrate zero-shot transfer of the learned skills to real hardware. Our results show that factorization and symmetry lead to the discovery of structured, human-interpretable behaviors, while the style factor and penalties enhance safety and diversity. Additionally, we show that the learned skills can be used for downstream tasks and perform on par with oracle policies trained with hand-crafted rewards. To facilitate future research, we will release our code upon publication.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2508.19953v2/teaser_v4.png",
    "score": 5,
    "score_reason": "Unsupervised skill discovery on quadrupeds; moderate.",
    "source": "https://openreview.net/forum?id=Ddb8w8FVV9",
@@ -1651,7 +1686,8 @@
     "method_zh": "将状态空间分解为若干因子，按每个因子所需的内在奖励为其分配不同的技能发现算法，从而得到解耦的技能表示。针对各个因子引入基于对称性的归纳偏置，让技能更符合机器人的形态结构。同时加入风格因子和正则化惩罚项，促使行为安全、鲁棒。",
     "results_zh": "在四足机器人上进行仿真实验，并实现 zero-shot 迁移到真机。结果显示，因子分解和对称性带来结构化、人类可解释的技能，风格因子和惩罚项则提升了安全性和多样性。在下游任务中，学到的技能与用人工设计奖励训练的 oracle 策略表现相当。摘要中没有给出具体数值。",
     "why_it_matters_zh": "这项工作来自 Hutter 组，为在真实足式机器人上做无奖励技能学习提供了一条实用路线，并承诺开源代码。主要局限是状态因子分解和各类先验都依赖人工设计。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-b24y5SENo5",
@@ -1673,12 +1709,14 @@
    "pdf": "https://openreview.net/pdf?id=b24y5SENo5",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2505.09144",
    "doi": null,
    "published": null,
    "abstract": "We present Latent Theory of Mind (LatentToM), a decentralized diffusion policy architecture for collaborative robot manipulation. Our policy allows multiple manipulators with their own perception and computation to collaborate with each other towards a common task goal with or without explicit communication. Our key innovation lies in allowing each agent to maintain two latent representations: an ego embedding specific to the robot, and a consensus embedding trained to be common to both robots, despite their different sensor streams and poses. We further let each robot train a decoder to infer the other robot's ego embedding from their consensus embedding, akin to \"theory of mind\" in latent space. Training occurs centrally, with all the policies' consensus encoders supervised by a loss inspired by sheaf theory, a mathematical theory for clustering data on a topological manifold. Specifically, we introduce a first-order cohomology loss to enforce sheaf-consistent alignment of the consensus embeddings. To preserve the expressiveness of the consensus embedding, we further propose structural constraints based on theory of mind and a directional consensus mechanism. Execution can be fully distributed, requiring no explicit communication between policies. In which case, the information is exchanged implicitly through each robot's sensor stream by observing the actions of the other robots and their effects on the scene. Alternatively, execution can leverage direct communication to share the robots' consensus embeddings, where the embeddings are shared once during each inference step and are aligned using the sheaf Laplacian. While we tested our method using two manipulators, our approach can naturally be extended to an arbitrary number of agents. In our hardware experiments, LatentToM outperforms a naive decentralized diffusion baseline, and shows comparable performance with a state-of-the-art centralized diffusion policy for bi-manual manipulation. Additionally, we show that LatentToM is naturally robust to temporary robot failure or delays, while a centralized policy may fail.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2505.09144v1/figures/overview.png",
    "score": 5,
    "score_reason": "Decentralized diffusion for bimanual collaboration; niche.",
    "source": "https://openreview.net/forum?id=b24y5SENo5",
@@ -1700,7 +1738,8 @@
     "method_zh": "每个机器人的diffusion policy维护两个latent：一个是描述自身的ego embedding，另一个是consensus embedding，要求在传感器和位姿不同的情况下仍能跨机器人保持一致。此外，每个机器人还训练一个decoder，从consensus embedding推断对方的ego embedding，相当于在latent空间里做\"心智理论\"。集中训练时，用一阶sheaf上同调损失对齐各机器人的consensus embedding，并通过心智理论结构约束和定向共识机制保持其表达力。执行时有两种模式：完全无通信，各机器人通过自身传感器观察对方的动作及其对场景的影响来隐式交换信息；或者在每个推理步共享一次consensus embedding，并用sheaf Laplacian对齐。",
     "results_zh": "在真实双臂硬件实验中，LatentToM优于朴素的去中心化diffusion基线，并与SOTA中心化双臂diffusion policy表现相当。它对机器人临时故障或延迟具有天然鲁棒性，而中心化策略在这种情况下可能失败。摘要未给出具体数值。",
     "why_it_matters_zh": "该方法为多机器人操作中的去中心化diffusion policy提供了一套基于sheaf理论的原则性方案，但目前只在两台机械臂上做了验证，且摘要缺少定量结果。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-sXoaNAECCK",
@@ -1722,12 +1761,16 @@
    "pdf": "https://openreview.net/pdf?id=sXoaNAECCK",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2509.03889",
    "doi": null,
    "published": null,
    "abstract": "Manipulating clothing is challenging due to their complex, variable configurations and frequent self-occlusion. While prior systems often rely on flattening garments, humans routinely identify keypoints in highly crumpled and suspended states. We present a novel, task-agnostic, visuotactile framework that operates directly on crumpled clothing—including in-air configurations that have not been addressed before. Our approach combines global visual perception with local tactile feedback to enable robust, reactive manipulation. We train dense visual descriptors on a custom simulated dataset using a distributional loss that captures cloth symmetries and generates correspondence confidence estimates. These estimates guide a reactive state machine that dynamically selects between folding strategies based on perceptual uncertainty. In parallel, we train a visuotactile grasp affordance network using high-resolution tactile feedback to supervise grasp success. The same tactile classifier is used during execution for real-time grasp validation. Together, these components enable a reactive, task-agnostic framework for in-air garment manipulation, including folding and hanging tasks. Moreover, our dense descriptors serve as a versatile intermediate representation for other planning modalities, such as extracting grasp targets from human video demonstrations, paving the way for more generalizable and scalable garment manipulation.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "figure": "https://arxiv.org/html/2509.03889v1/teaser.png",
    "score": 5,
    "score_reason": "Clothing manipulation with visuotactile; narrow application.",
    "source": "https://openreview.net/forum?id=sXoaNAECCK",
@@ -1749,7 +1792,8 @@
     "method_zh": "在自建的仿真数据集上训练稠密视觉描述子，采用分布式损失，既能刻画衣物的对称性，又能输出对应关系的置信度。置信度驱动一个反应式状态机，根据感知不确定性动态切换折叠策略。另外，用高分辨率触觉信号作为抓取成功的监督，训练视触觉抓取可供性网络；执行时用同一个触觉分类器实时验证抓取是否成功。",
     "results_zh": "摘要没有给出具体数字。作者称系统能鲁棒、反应式、与任务无关地完成悬空衣物的折叠和悬挂；稠密描述子还可以作为其他规划方式的中间表示，例如从人类视频演示中提取抓取目标。",
     "why_it_matters_zh": "这是一套基于仿真训练的可变形物体操作流程，把考虑不确定性的感知和触觉反馈结合起来，还能利用人类视频。需要注意的是，摘要没有报告定量的成功率。"
-   }
+   },
+   "arxiv_checked": true
   },
   {
    "id": "or-gD6YV5OuW3",
@@ -1771,12 +1815,15 @@
    "pdf": "https://openreview.net/pdf?id=gD6YV5OuW3",
    "code": null,
    "project": null,
-   "arxiv_id": null,
+   "arxiv_id": "2508.02146",
    "doi": null,
    "published": null,
    "abstract": "Articulated object recognition -- the task of identifying both the geometry and kinematic joints of objects with movable parts -- is essential for enabling robots to interact with everyday objects such as doors and laptops. However, existing approaches often rely on strong assumptions, such as a known number of articulated parts; require additional inputs, such as depth images; or involve complex intermediate steps that can introduce potential errors -- limiting their practicality in real-world settings. In this paper, we introduce **ScrewSplat**, a simple end-to-end method that operates solely on RGB observations. Our approach begins by randomly initializing screw axes, which are then iteratively optimized to recover the object’s underlying kinematic structure. By integrating with Gaussian Splatting, we simultaneously reconstruct the 3D geometry and segment the object into rigid, movable parts. We demonstrate that our method achieves state-of-the-art recognition accuracy across a diverse set of articulated objects, and further enables zero-shot, text-guided manipulation using the recovered kinematic model.",
-   "categories": [],
-   "figure": null,
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "figure": "https://arxiv.org/html/2508.02146v2/figure/intro.PNG",
    "score": 5,
    "score_reason": "Articulated object recognition with Gaussian splatting; narrower 3D vision.",
    "source": "https://openreview.net/forum?id=gD6YV5OuW3",
@@ -1798,7 +1845,8 @@
     "method_zh": "先随机初始化若干 screw 轴，再迭代优化以恢复物体的运动学结构，无需预先知道部件数量。该过程与 Gaussian Splatting 结合，仅用 RGB 观测就能同时完成 3D 几何重建，并把物体分割为若干刚性可动部件。",
     "results_zh": "作者称在多种铰接物体上达到 SOTA 识别精度，但摘要未给出具体数值。此外，还演示了基于所恢复运动学模型的零样本、文本引导操作。",
     "why_it_matters_zh": "这是一种简洁、仅需 RGB 的铰接物体建模方法，得到的模型可直接供机器人操作使用。不过，摘要没有量化它在真实杂乱场景和多部件物体上的鲁棒性。"
-   }
+   },
+   "arxiv_checked": true
   }
  ],
  "id": "corl-2025",
@@ -1807,5 +1855,5 @@
  "year": 2025,
  "title": "CoRL 2025",
  "field": "robotics",
- "updated": "2026-12-09T09:55:21+00:00"
+ "updated": "2026-12-09T12:09:17+00:00"
 }
