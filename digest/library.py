@@ -182,6 +182,36 @@ def doi_meta(doi: str) -> str:
     })
 
 
+def openreview_id(url: str) -> str | None:
+    """The forum id of an openreview.net forum/pdf link."""
+    u = urlparse(url)
+    if not (u.hostname or "").lower().endswith("openreview.net"):
+        return None
+    m = re.search(r"(?:^|&)id=([A-Za-z0-9_-]+)", u.query)
+    return m.group(1) if m else None
+
+
+def openreview_meta(forum: str, hint: str) -> str | None:
+    """The paper's record from OpenReview. Its pages, PDFs and id lookups sit behind a bot challenge; only its
+    search answers, so search for the words the user gave and keep the note whose id is the forum's."""
+    if not hint:
+        return None
+    body, _, _ = _get(f"https://api2.openreview.net/notes/search?term={quote(hint[:300])}&source=forum&limit=25")
+    note = next((n for n in json.loads(body).get("notes") or [] if forum in (n.get("id"), n.get("forum"))), None)
+    if not note:
+        return None
+    val = lambda v: v.get("value") if isinstance(v, dict) else v  # noqa: E731
+    c = note.get("content") or {}
+    return _record({
+        "OpenReview forum": f"https://openreview.net/forum?id={forum}",
+        "Title": val(c.get("title")),
+        "Authors": val(c.get("authors")) or [],
+        "Venue": val(c.get("venue")) or val(c.get("venueid")),
+        "Abstract": val(c.get("abstract")),
+        "PDF": f"https://openreview.net/pdf?id={forum}" if val(c.get("pdf")) else None,
+    })
+
+
 def _record(fields: dict) -> str:
     """"Key: value" lines for the prompt; lists joined, empty fields dropped."""
     return "\n".join(f"{k}: {_squeeze(', '.join(map(str, v)) if isinstance(v, list) else str(v))}" for k, v in fields.items() if v)
@@ -298,8 +328,24 @@ def gather(text: str) -> dict:
             material.append(("DOI record from doi.org", doi_meta(doi)))
         except Exception as e:
             problems.append(f"doi.org for {doi}: {e}")
+    hint = _squeeze(URL.sub(" ", text))
+    for url in links:
+        forum = openreview_id(url)
+        if not forum:
+            continue
+        try:
+            record = openreview_meta(forum, hint)
+        except Exception as e:
+            record = None
+            problems.append(f"OpenReview search for {forum}: {e}")
+        if record:
+            material.append(("OpenReview record", record))
+        elif not hint and len(links) == 1 and not attachments:
+            raise LibraryError("OpenReview blocks automated access, so a bare OpenReview link cannot be looked up. "
+                               "Edit the issue and add the paper's title after the link · OpenReview 拦截自动访问，"
+                               "请编辑 Issue，在链接后面加上论文标题")
     pdf = None  # the submitted PDF, when the paper has no better link to one
-    for url in [f"https://arxiv.org/pdf/{arxiv['id']}"] if arxiv else attachments + links:
+    for url in [f"https://arxiv.org/pdf/{arxiv['id']}"] if arxiv else [u for u in attachments + links if not openreview_id(u)]:
         try:
             heading, body, is_pdf = document(url)
         except Exception as e:
