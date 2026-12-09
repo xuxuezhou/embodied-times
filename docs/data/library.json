@@ -205,6 +205,55 @@
     "results_zh": "在 Robomimic、Push-T、Block Push 和 Franka Kitchen 共12个任务上全面超过 LSTM-GMM、IBC 和 BET，平均提升46.9%，其中 Kitchen p4 提升213%，Block Push p2 提升32%。真实 Push-T 任务成功率95%（IoU 0.80，人类为0.84），最好的 IBC 和 LSTM-GMM 变体分别只有0%和20%。6DoF 翻杯成功率90%，倒酱和抹酱接近人类水平。",
     "why_it_matters_zh": "这是动作扩散策略的奠基之作，后续大量 VLA 和操作策略都以它为基础，并且代码和数据开源。局限在于依赖示教数据，推理也比简单的显式策略慢。"
    }
+  },
+  {
+   "id": "2201.08117",
+   "added": "2026-12-09",
+   "issue": 1,
+   "source": {
+    "kind": "title",
+    "input": "Learning robust perceptive locomotion for quadrupedal robots in the wild"
+   },
+   "title": "Learning robust perceptive locomotion for quadrupedal robots in the wild",
+   "authors": [
+    "Takahiro Miki",
+    "Joonho Lee",
+    "Jemin Hwangbo",
+    "Lorenz Wellhausen",
+    "Vladlen Koltun",
+    "Marco Hutter"
+   ],
+   "venue": "Science Robotics 2022",
+   "year": 2022,
+   "url": "https://www.science.org/doi/10.1126/scirobotics.abk2822",
+   "pdf": "https://arxiv.org/pdf/2201.08117",
+   "code": null,
+   "project": "https://leggedrobotics.github.io/rl-perceptiveloco/",
+   "arxiv_id": "2201.08117",
+   "abstract": "Legged robots that can operate autonomously in remote and hazardous environments will greatly increase opportunities for exploration into under-explored areas. Exteroceptive perception is crucial for fast and energy-efficient locomotion: perceiving the terrain before making contact with it enables planning and adaptation of the gait ahead of time to maintain speed and stability. However, utilizing exteroceptive perception robustly for locomotion has remained a grand challenge in robotics. Snow, vegetation, and water visually appear as obstacles on which the robot cannot step -- or are missing altogether due to high reflectance. Additionally, depth perception can degrade due to difficult lighting, dust, fog, reflective or transparent surfaces, sensor occlusion, and more. For this reason, the most robust and general solutions to legged locomotion to date rely solely on proprioception. This severely limits locomotion speed, because the robot has to physically feel out the terrain before adapting its gait accordingly. Here we present a robust and general solution to integrating exteroceptive and proprioceptive perception for legged locomotion. We leverage an attention-based recurrent encoder that integrates proprioceptive and exteroceptive input. The encoder is trained end-to-end and learns to seamlessly combine the different perception modalities without resorting to heuristics. The result is a legged locomotion controller with high robustness and speed. The controller was tested in a variety of challenging natural and urban environments over multiple seasons and completed an hour-long hike in the Alps in the time recommended for human hikers.",
+   "categories": [
+    "cs.RO"
+   ],
+   "figure": "https://arxiv.org/html/2201.08117v1/figures/terrains.png",
+   "note": null,
+   "summary": {
+    "tldr": "An attention-gated recurrent belief encoder fuses proprioception and noisy height maps, so ANYmal can walk robustly and quickly in the wild.",
+    "problem": "Exteroceptive perception enables fast, anticipatory legged locomotion. But snow, vegetation, water, reflections, fog and occlusion corrupt depth/height maps, so the most robust controllers so far used only proprioception, which limits speed.",
+    "method": "A teacher policy with privileged terrain information is trained with RL in simulation, then distilled into a student policy. The student uses an attention-based recurrent belief encoder that gates noisy elevation-map samples against proprioceptive history and is trained end-to-end, with a decoder that reconstructs the true terrain. Heavy, structured noise models on the height map during training teach the policy when to trust or ignore exteroception, with no hand-designed heuristics.",
+    "results": "On ANYmal, the robot finished a 2.2 km Alpine hike with 120 m of elevation gain in 78 min, close to the 76 min a planner estimated for human hikers, and reached the summit in 31 min versus 35 min on the signage. In the DARPA SubT Challenge, four robots running the controller covered more than 1,700 m of tunnel, urban and cave courses without a single fall.",
+    "why_it_matters": "A landmark sim-to-real paper on perceptive RL locomotion whose teacher-student and belief-encoder design is widely reused, though the official training code was not released.",
+    "tags": [
+     "legged locomotion",
+     "sim-to-real",
+     "reinforcement learning",
+     "perception fusion"
+    ],
+    "tldr_zh": "用注意力门控的循环 belief encoder 融合本体感知与带噪高程图，让 ANYmal 在野外又稳又快地行走。",
+    "problem_zh": "外感知能让足式机器人提前规划步态、走得更快。但雪地、植被、水面、反光、雾和遮挡都会破坏深度图或高程图，所以此前最鲁棒的控制器只用本体感知，速度因此受限。",
+    "method_zh": "先在仿真中用 RL 训练一个能获取特权地形信息的 teacher policy，再蒸馏成 student policy。student 用基于注意力的循环 belief encoder，结合本体感知历史对带噪的高程图采样做门控，端到端训练，并用 decoder 重建真实地形。训练时对高程图施加大量结构化噪声，让策略自己学会何时信任、何时忽略外感知，不依赖人工启发式规则。",
+    "results_zh": "ANYmal 完成了全长 2.2 km、爬升 120 m 的阿尔卑斯徒步路线，用时 78 分钟，与徒步规划工具给人类估算的 76 分钟相近；登顶用时 31 分钟，快于路标标注的 35 分钟。在 DARPA SubT 挑战赛中，4 台搭载该控制器的机器人在隧道、城市和洞穴赛道上累计行进超过 1,700 m，没有一次摔倒。",
+    "why_it_matters_zh": "这是感知型 RL 足式运动和 sim-to-real 的里程碑工作，其 teacher-student 加 belief encoder 的设计被广泛沿用，但官方没有公开训练代码。"
+   }
   }
  ]
 }
