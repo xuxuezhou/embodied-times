@@ -117,6 +117,41 @@ reply is checked before anything is written: links must be http(s), an arXiv id 
 summary must be complete. The issue text reaches the scripts only through environment variables. Downloads go only
 to public addresses and stop at 30 MB.
 
+## Columns
+
+The **Columns** view (专栏) keeps one column per conference edition and per journal:
+
+| | Venues | What a column holds |
+|---|---|---|
+| Robotics | CoRL, RSS, ICRA, IROS | Every award paper (winners, finalists, honorable mentions). CoRL also has its orals and spotlights. RSS presents every paper orally and ICRA and IROS have no oral or spotlight tier, so those are awards only. |
+| ML | NeurIPS, ICML, ICLR | Every award paper, plus the orals and spotlights that best match `interests` |
+| Vision | CVPR, ICCV, ECCV | Every award paper, plus the orals and highlights (spotlights) that best match `interests` |
+| Journals | Science Robotics, T-RO, IJRR, RA-L, Nature, Nature Machine Intelligence, Science | Science Robotics: every research article. The others: the articles that best match `interests`, a few a month |
+
+Orals and spotlights are rated exactly like the daily digest (`ranking.model`, `boost_keywords`, `ranking.min_score`)
+and the best `columns.caps` per edition are kept. Each award list comes from one Claude call per edition with web
+search and fetch. Nothing is taken on Claude's word: every paper must match a real record (the conference's own
+OpenReview or CVF listing, arXiv, or Crossref) by title, and every award must be named on the page Claude cites,
+which the job fetches itself. Anything else is dropped and logged in `state/columns/<column>.json`. Each paper gets
+the same English and Chinese summary as the daily digest, from its abstract.
+
+The *Columns* workflow runs at 04:00 Singapore time. It reads new journal articles from Crossref every day, and
+looks at a conference edition from about five months before it (when orals and spotlights are announced) to three
+months after (awards). At 08:00 it sends one notification for everything added since the last one, such as
+"专栏更新 · 3 篇 / CoRL 2026 最佳论文 ×2 · Science Robotics ×1", separate from the daily digest; a tap opens the
+column. `docs/data/columns/index.json` records when it last went out.
+
+The first fill covered every 2025 and 2026 edition that had taken place, and journal articles from 2026-06-01 (from
+2025-01-01 it would have been well over 600 summaries; Science Robotics alone published about 240 articles). It is
+resumable: rerun it after a usage limit and it continues, skipping papers it already summarized.
+
+```bash
+.venv/bin/python run.py --columns --backfill                   # every edition since 2025; journals since 2026-06-01
+.venv/bin/python run.py --columns --backfill --only corl-2025  # one column (or a venue: --only corl)
+.venv/bin/python run.py --columns                              # what the daily workflow runs
+.venv/bin/python run.py --columns-mark-delivered               # after a backfill: count everything as delivered
+```
+
 ## Run by hand
 
 ```bash
