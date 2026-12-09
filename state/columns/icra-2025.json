@@ -1,0 +1,461 @@
+{
+ "ratings": {},
+ "awards": {
+  "checked": "2026-12-09T10:19:11+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "Robo-DM: Data Management for Large Robot Datasets",
+    "award": "IEEE ICRA Best Paper Award on Robot Learning",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Achieving Human Level Competitive Robot Table Tennis",
+    "award": "IEEE ICRA Best Paper Award on Robot Learning Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "No Plan but Everything under Control: Robustly Solving Sequential Tasks with Dynamically Composed Gradient Descent",
+    "award": "IEEE ICRA Best Paper Award on Robot Learning Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "PolyTouch: A Robust Multi-Modal Tactile Sensor for Contact-Rich Manipulation Using Tactile-Diffusion Policies",
+    "award": "IEEE ICRA Best Paper Award in Field and Service Robotics",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "A New Stereo Fisheye Event Camera for Fast Drone Detection and Tracking",
+    "award": "IEEE ICRA Best Paper Award in Field and Service Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Learning-Based Adaptive Navigation for Scalar Field Mapping and Feature Tracking",
+    "award": "IEEE ICRA Best Paper Award in Field and Service Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Human-Agent Joint Learning for Efficient Robot Manipulation Skill Acquisition",
+    "award": "IEEE ICRA Best Paper Award on Human-Robot Interaction",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "To Ask or Not to Ask: Human-In-The-Loop Contextual Bandits with Applications in Robot-Assisted Feeding",
+    "award": "IEEE ICRA Best Paper Award on Human-Robot Interaction Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Point and Go: Intuitive Reference Frame Reallocation in Mode Switching for Assistive Robotics",
+    "award": "IEEE ICRA Best Paper Award on Human-Robot Interaction Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Individual and Collective Behaviors in Soft Robot Worms Inspired by Living Worm Blobs",
+    "award": "IEEE ICRA Best Paper Award on Mechanisms and Design",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Informed Repurposing of Quadruped Legs for New Tasks",
+    "award": "IEEE ICRA Best Paper Award on Mechanisms and Design Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Intelligent Self-Healing Artificial Muscle: Mechanisms for Damage Detection and Autonomous Repair of Puncture Damage in Soft Robotics",
+    "award": "IEEE ICRA Best Paper Award on Mechanisms and Design Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://techxplore.com/news/2025-05-muscle-robots.html",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "No Plan but Everything under Control: Robustly Solving Sequential Tasks with Dynamically Composed Gradient Descent",
+    "award": "IEEE ICRA Best Paper Award on Planning and Control",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "SELP: Generating Safe and Efficient Task Plans for Robot Agents with Large Language Models",
+    "award": "IEEE ICRA Best Paper Award on Planning and Control Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Marginalizing and Conditioning Gaussians Onto Linear Approximations of Smooth Manifolds with Applications in Robotics",
+    "award": "IEEE ICRA Best Paper Award on Planning and Control Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "MAC-VO: Metrics-Aware Covariance for Learning-Based Stereo Visual Odometry",
+    "award": "IEEE ICRA Best Paper Award in Robot Perception",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Ground-Optimized 4D Radar-Inertial Odometry Via Continuous Velocity Integration Using Gaussian Process",
+    "award": "IEEE ICRA Best Paper Award in Robot Perception Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "UAD: Unsupervised Affordance Distillation for Generalization in Robotic Manipulation",
+    "award": "IEEE ICRA Best Paper Award in Robot Perception Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "D(R, O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping",
+    "award": "IEEE ICRA Best Paper Award in Robot Manipulation and Locomotion",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Full-Order Sampling-Based MPC for Torque-Level Locomotion Control Via Diffusion-Style Annealing",
+    "award": "IEEE ICRA Best Paper Award in Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency",
+    "award": "IEEE ICRA Best Paper Award in Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Physics-Aware Robotic Palletization with Online Masking Inference",
+    "award": "IEEE ICRA Best Paper Award in Automation",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "In-Plane Manipulation of Soft Micro-Fiber with Ultrasonic Transducer Array and Microscope",
+    "award": "IEEE ICRA Best Paper Award in Automation Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "A Complete and Bounded-Suboptimal Algorithm for a Moving Target Traveling Salesman Problem with Obstacles in 3D",
+    "award": "IEEE ICRA Best Paper Award in Automation Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "In-Vivo Tendon-Driven Rodent Ankle Exoskeleton System for Sensorimotor Rehabilitation",
+    "award": "IEEE ICRA Best Paper Award in Medical Robotics",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Image-Based Compliance Control for Robotic Steering of a Ferromagnetic Guidewire",
+    "award": "IEEE ICRA Best Paper Award in Medical Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "AutoPeel: Adhesion-Aware Safe Peeling Trajectory Optimization for Robotic Wound Care",
+    "award": "IEEE ICRA Best Paper Award in Medical Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Deploying Ten Thousand Robots: Scalable Imitation Learning for Lifelong Multi-Agent Path Finding",
+    "award": "IEEE ICRA Best Paper Award on Multi-Robot Systems",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Distributed Multi-Robot Source Seeking in Unknown Environments with Unknown Number of Sources",
+    "award": "IEEE ICRA Best Paper Award on Multi-Robot Systems Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Multi-Nonholonomic Robot Object Transportation with Obstacle Crossing Using a Deformable Sheet",
+    "award": "IEEE ICRA Best Paper Award on Multi-Robot Systems Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Deploying Ten Thousand Robots: Scalable Imitation Learning for Lifelong Multi-Agent Path Finding",
+    "award": "IEEE ICRA Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "ShadowTac: Dense Measurement of Shear and Normal Deformation of a Tactile Membrane from Colored Shadows",
+    "award": "IEEE ICRA Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Point and Go: Intuitive Reference Frame Reallocation in Mode Switching for Assistive Robotics",
+    "award": "IEEE ICRA Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "TinySense: A Lighter Weight and More Power-Efficient Avionics System for Flying Insect-Scale Robots",
+    "award": "IEEE ICRA Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Marginalizing and Conditioning Gaussians Onto Linear Approximations of Smooth Manifolds with Applications in Robotics",
+    "award": "IEEE ICRA Best Conference Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "MAC-VO: Metrics-Aware Covariance for Learning-Based Stereo Visual Odometry",
+    "award": "IEEE ICRA Best Conference Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "MiniVLN: Efficient Vision-And-Language Navigation by Progressive Knowledge Distillation",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "RoboCrowd: Scaling Robot Data Collection through Crowdsourcing",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "How Sound-Based Robot Communication Impacts Perceptions of Robotic Failure",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Obstacle-Avoidant Leader Following with a Quadruped Robot",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Dynamic Tube MPC: Learning Error Dynamics with Massively Parallel Simulation for Robust Safety in Practice",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Bat-VUFN: Bat-Inspired Visual-And-Ultrasound Fusion Network for Robust Perception in Adverse Conditions",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "TinySense: A Lighter Weight and More Power-Efficient Avionics System for Flying Insect-Scale Robots",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "TSCLIP: Robust CLIP Fine-Tuning for Worldwide Cross-Regional Traffic Sign Recognition",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Geometric Design and Gait Co-Optimization for Soft Continuum Robots Swimming at Low and High Reynolds Numbers",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "ShadowTac: Dense Measurement of Shear and Normal Deformation of a Tactile Membrane from Colored Shadows",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Occlusion-aware 6D Pose Estimation with Depth-guided Graph Encoding and Cross-semantic Fusion for Robotic Grasping",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Stable Tracking of Eye Gaze Direction During Ophthalmic Surgery",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Configuration-Adaptive Visual Relative Localization for Spherical Modular Self-Reconfigurable Robots",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   },
+   {
+    "title": "Realm: Real-Time Line-Of-Sight Maintenance in Multi-Robot Navigation with Unknown Obstacles",
+    "award": "IEEE ICRA Best Conference Paper Award Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2025.ieee-icra.org/program/awards-and-finalists/",
+     "https://aihub.org/2025/05/27/congratulations-to-the-icra2025-best-paper-award-winners/"
+    ]
+   }
+  ]
+ },
+ "drops": []
+}

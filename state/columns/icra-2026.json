@@ -1,0 +1,398 @@
+{
+ "ratings": {},
+ "awards": {
+  "checked": "2026-12-09T10:12:15+00:00",
+  "announced": true,
+  "items": [
+   {
+    "title": "OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+    "award": "Best Conference Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-conference-paper-award/",
+     "https://src.stanford.edu/press/vhefoqxpz4efdz6cf8qn9i6b9fzyf1-7nt6a-9xytl-yhp2p"
+    ]
+   },
+   {
+    "title": "SymSkill: Symbol and Skill Co-Invention for Data-Efficient and Reactive Long-Horizon Manipulation",
+    "award": "Best Conference Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-conference-paper-award/",
+     "https://www.grasp.upenn.edu/news/grasp-laboratory-at-icra-2026/"
+    ]
+   },
+   {
+    "title": "ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-student-paper-award/",
+     "https://m.leiphone.com/category/robot/ASmQYsOyWk796smb.html"
+    ]
+   },
+   {
+    "title": "LASER: Level-Based Asynchronous Scheduling and Execution Regime for Spatiotemporally Constrained Multi-Robot Timber Manufacturing",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-student-paper-award/",
+     "https://www.icd.uni-stuttgart.de/news/IEEE-ICRA-2026-Best-Student-Paper-Award/"
+    ]
+   },
+   {
+    "title": "Robotic Dexterous Manipulation Via Anisotropic Friction Modulation Using Passive Rollers",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-student-paper-award/"
+    ]
+   },
+   {
+    "title": "ActivePusher: Active Learning and Planning with Residual Physics for Nonprehensile Manipulation",
+    "award": "Best Student Paper Award",
+    "winner": true,
+    "evidence_urls": [
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-student-paper-award/"
+    ]
+   },
+   {
+    "title": "Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning",
+    "award": "Best Paper Award on Robot Learning",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-robot-learning/",
+     "https://www.cs.jhu.edu/news/anand-bhattad-wins-icra-2026-best-paper-award-on-robot-learning/"
+    ]
+   },
+   {
+    "title": "GRITS: A Spillage-Aware Guided Diffusion Policy for Robot Food Scooping Tasks",
+    "award": "Best Paper Award on Robot Learning Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Hierarchical DLO Routing with Reinforcement Learning and In-Context Vision-Language Models",
+    "award": "Best Paper Award on Robot Learning Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "FP3: A 3D Foundation Policy for Robotic Manipulation",
+    "award": "Best Paper Award on Robot Learning Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Geometry-Aware Visual Odometry for Bronchoscopic Navigation Via High-Gain Observer Fusion",
+    "award": "Best Paper Award in Medical Robotics",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-in-medical-robotics/"
+    ]
+   },
+   {
+    "title": "RCM Constraint-Consistent Dynamic Control in Surgical Robots",
+    "award": "Best Paper Award in Medical Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "One-Shot Autofocus Via User-Adaptive Gaze Control for Robot-Assisted Microsurgery",
+    "award": "Best Paper Award in Medical Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "SurgAM: Surgical Affordance Map Prediction with Multimodal Feature Fusion for Robot Autonomy",
+    "award": "Best Paper Award in Medical Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "FindAnything: Open-Vocabulary and Object-Centric Mapping for Robot Exploration in Any Environment",
+    "award": "Best Paper Award on Robot Perception",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-robot-perception/"
+    ]
+   },
+   {
+    "title": "LR-SGS: Robust LiDAR-Reflectance-Guided Salient Gaussian Splatting for Self-Driving Scene Reconstruction",
+    "award": "Best Paper Award on Robot Perception Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "KISS-IMU: Self-Supervised Inertial Odometry with Motion-Balanced Learning and Uncertainty-Aware Inference",
+    "award": "Best Paper Award on Robot Perception Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "HEXAR: A Hierarchical Explainability Architecture for Robots",
+    "award": "Best Paper Award on Human-Robot Interaction",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-human-robot-interaction/",
+     "https://coresense.eu/coresense-wins-best-paper-award-in-human-robot-interaction-at-icra-2026/"
+    ]
+   },
+   {
+    "title": "Uncertainty Comes for Free: Human-In-The-Loop Policies with Diffusion Models",
+    "award": "Best Paper Award on Human-Robot Interaction Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "SA-VLM V2: Useful, Comprehensive, and Concise Guidance for Guide-Dog Robots Assisting the Visually Impaired",
+    "award": "Best Paper Award on Human-Robot Interaction Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "IMR-LLM: Industrial Multi-Robot Task Planning and Program Generation using Large Language Models",
+    "award": "Best Paper Award in Automation",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-in-automation/",
+     "https://m.leiphone.com/category/robot/ASmQYsOyWk796smb.html"
+    ]
+   },
+   {
+    "title": "ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation",
+    "award": "Best Paper Award in Automation Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Ro-To-Go! Robust Reactive Control with Signal Temporal Logic",
+    "award": "Best Paper Award in Automation Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "LASER: Level-Based Asynchronous Scheduling and Execution Regime for Spatiotemporally Constrained Multi-Robot Timber Manufacturing",
+    "award": "Best Paper Award in Automation Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.icd.uni-stuttgart.de/news/IEEE-ICRA-2026-Best-Student-Paper-Award/"
+    ]
+   },
+   {
+    "title": "OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+    "award": "Best Paper Award on Robot Manipulation and Locomotion",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-robot-manipulation-and-locomotion/",
+     "https://src.stanford.edu/press/vhefoqxpz4efdz6cf8qn9i6b9fzyf1-7nt6a-9xytl-yhp2p"
+    ]
+   },
+   {
+    "title": "Dexora: Open-Source VLA for High-DoF Bimanual Dexterity",
+    "award": "Best Paper Award on Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Robotic Dexterous Manipulation Via Anisotropic Friction Modulation Using Passive Rollers",
+    "award": "Best Paper Award on Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Bi-Adapt: Few-Shot Bimanual Adaptation for Novel Categories of 3D Objects Via Semantic Correspondence",
+    "award": "Best Paper Award on Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Push Anything: Single and Multi-Object Pushing from First Sight with Contact-Implicit MPC",
+    "award": "Best Paper Award on Robot Manipulation and Locomotion Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.grasp.upenn.edu/news/grasp-laboratory-at-icra-2026/"
+    ]
+   },
+   {
+    "title": "Relaxation Dynamics in Oblate Spherical Rolling Robots",
+    "award": "Best Paper Award on Mechanisms and Design",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-mechanisms-and-design/"
+    ]
+   },
+   {
+    "title": "Design and Implementation of an Angle-Bisecting Foot Mechanism for a Leg-Wheel Transformable Robot",
+    "award": "Best Paper Award on Mechanisms and Design Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "DigiArm: An Anthropomorphic 3D-Printed Prosthetic Hand with Enhanced Dexterity for Typing Tasks",
+    "award": "Best Paper Award on Mechanisms and Design Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "A Novel Bio-Inspired Fish Robot with Tunable Stiffness Via Particle Jamming",
+    "award": "Best Paper Award on Mechanisms and Design Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Dynamics Modeling of a Multi-UAV Slung Load System Using a Discrete-Link Cable Approach",
+    "award": "Best Paper Award on Multi-Robot Systems",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-multi-robot-systems/"
+    ]
+   },
+   {
+    "title": "A Distributed Gaussian Process Model for Multi-Robot Mapping",
+    "award": "Best Paper Award on Multi-Robot Systems Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Optimal Multi-Robot Planning for Simultaneous Area and Line Coverage",
+    "award": "Best Paper Award on Multi-Robot Systems Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Planar-Sector LOS Guidance for Interception of Agile Targets with Lifting-Wing Quadcopters",
+    "award": "Best Paper Award in Field and Service Robotics",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-in-field-and-service-robotics/"
+    ]
+   },
+   {
+    "title": "GuideTWSI: A Diverse Tactile Walking Surface Indicator Dataset from Synthetic and Real-World Images for Blind and Low-Vision Navigation",
+    "award": "Best Paper Award in Field and Service Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "Sonar-MASt3R: Real-Time Opti-Acoustic Fusion in Turbid, Unstructured Environments",
+    "award": "Best Paper Award in Field and Service Robotics Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "SymSkill: Symbol and Skill Co-Invention for Data-Efficient and Reactive Long-Horizon Manipulation",
+    "award": "Best Paper Award on Planning and Control",
+    "winner": true,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/",
+     "https://www.ieee-ras.org/awards-recognition/conference-awards/ieee-icra-best-paper-award-on-planning-and-control/",
+     "https://www.grasp.upenn.edu/news/grasp-laboratory-at-icra-2026/"
+    ]
+   },
+   {
+    "title": "HITTER: A HumanoId Table TEnnis Robot Via Hierarchical Planning and Learning",
+    "award": "Best Paper Award on Planning and Control Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   },
+   {
+    "title": "ActivePusher: Active Learning and Planning with Residual Physics for Nonprehensile Manipulation",
+    "award": "Best Paper Award on Planning and Control Finalist",
+    "winner": false,
+    "evidence_urls": [
+     "https://2026.ieee-icra.org/awards/"
+    ]
+   }
+  ]
+ },
+ "drops": [
+  {
+   "column": "icra-2026",
+   "title": "Relaxation Dynamics in Oblate Spherical Rolling Robots",
+   "award": "Best Paper Award on Mechanisms and Design",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2026",
+   "title": "One-Shot Autofocus via User-Adaptive Gaze Control for Robot-Assisted Microsurgery",
+   "award": "Best Paper Award in Medical Robotics Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2026",
+   "title": "SA-VLM v2: Useful, Comprehensive, and Concise Guidance for Guide-Dog Robots Assisting the Visually Impaired",
+   "award": "Best Paper Award on Human-Robot Interaction Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2026",
+   "title": "Design and Implementation of an Angle-Bisecting Foot Mechanism for a Leg-Wheel Transformable Robot",
+   "award": "Best Paper Award on Mechanisms and Design Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2026",
+   "title": "Optimal Multi-Robot Planning for Simultaneous Area and Line Coverage",
+   "award": "Best Paper Award on Multi-Robot Systems Finalist",
+   "why": "no abstract found, or the summary failed"
+  }
+ ]
+}
