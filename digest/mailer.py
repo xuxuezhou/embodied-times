@@ -95,7 +95,7 @@ def render_email(day: dict, cfg: dict) -> tuple[str, str, str]:
     web = f"{cfg['site']['url'].rstrip('/')}/?date={day['date']}"
     subject = f"{cfg['email']['subject_prefix']} {day['date']} · {headline_zh or ov.get('headline') or f'{len(papers)} papers'}"
 
-    text = [f"Paper Digest · {when}", *([headline_zh] if headline_zh else []), headline, f"{count} · {web}"]
+    text = [f"{cfg['site']['title']} · {when}", *([headline_zh] if headline_zh else []), headline, f"{count} · {web}"]
     rows = []
     for sec, ps in sections:
         name, name_zh = sec["name"], sec.get("name_zh")
@@ -125,7 +125,7 @@ def render_email(day: dict, cfg: dict) -> tuple[str, str, str]:
 <body style="margin:0;padding:0;background:#fafafa">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fafafa"><tr><td align="center" style="padding:36px 16px 56px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px">
-<tr><td style="{LABEL};color:{MUTE}">Paper Digest · {_e(when)}</td></tr>
+<tr><td style="{LABEL};color:{MUTE}">{_e(cfg["site"]["title"])} · {_e(when)}</td></tr>
 {head}
 <tr><td style="padding-top:16px;{LABEL}"><a href="{_e(web)}" style="color:{INK};text-decoration:underline">{_e(count)} · Open on the web ↗</a></td></tr>
 {"".join(rows)}

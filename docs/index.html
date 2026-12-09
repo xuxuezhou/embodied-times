@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper Digest</title>
+<title>The Embodied Times</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@
 </head>
 <body>
 <nav class="nav">
-  <a class="brand" href="./" lang="en">Paper Digest</a>
+  <a class="brand" id="brand" href="./" lang="en">The Embodied Times</a>
   <div class="daynav" id="daynav">
     <button class="mono" id="prev" type="button">← <span class="w"></span></button>
     <select id="day"></select>
@@ -328,7 +328,8 @@ function paint() {
     `<option value="${esc(d.date)}">${esc(fmtDate(d.date, { month: "short", day: "numeric", year: "numeric" }).toUpperCase())}</option>`).join("");
   $("day").value = day.date;
   const short = fmtDate(day.date, { month: "short", day: "numeric" });
-  document.title = `${short} · Paper Digest`;
+  document.title = `${short} · ${index.title}`;
+  $("brand").textContent = index.title;
   $("h1").textContent = short;
   $("sub").textContent = ui.sub(day.stats.selected, day.stats.total.toLocaleString("en-US"));
   $("headline").textContent = t(day.overview, "headline");

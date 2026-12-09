@@ -4,7 +4,7 @@
 # Email settings are read from .env in the project folder (SMTP_USER, SMTP_PASSWORD, EMAIL_TO).
 set -eu
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
-LABEL="com.paperdigest.daily"
+LABEL="com.embodiedtimes.daily"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 CLAUDE_DIR="$(dirname "$(command -v claude)")"
 mkdir -p "$HOME/Library/LaunchAgents" "$DIR/logs"

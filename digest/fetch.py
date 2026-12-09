@@ -19,7 +19,7 @@ NS = {
 
 def fetch_feed(categories: list[str], timeout: int = 60) -> bytes:
     url = RSS_URL.format(cats="+".join(categories))
-    req = urllib.request.Request(url, headers={"User-Agent": "paper-digest/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "embodied-times/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -85,7 +85,7 @@ class _FirstFigure(HTMLParser):
 def find_figure(arxiv_id: str) -> str | None:
     """URL of the first figure on the paper's arXiv HTML page, or None if there is none or anything fails."""
     try:
-        req = urllib.request.Request(HTML_URL.format(id=arxiv_id), headers={"User-Agent": "paper-digest/1.0"})
+        req = urllib.request.Request(HTML_URL.format(id=arxiv_id), headers={"User-Agent": "embodied-times/1.0"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             final_url = resp.geturl()
             page = resp.read(600_000).decode("utf-8", "replace")

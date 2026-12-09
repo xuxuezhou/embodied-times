@@ -1,4 +1,4 @@
-# Daily Paper Digest
+# The Embodied Times
 
 Every weekday this pulls the day's arXiv announcements (cs.RO, cs.LG, cs.CV, cs.CL) and has Claude rate every
 paper against your interests. Claude then writes a structured summary for the top ones and a daily overview,

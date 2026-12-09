@@ -1,10 +1,10 @@
-# Paper Digest configuration. Edit freely; the daily job reads this file.
+# The Embodied Times configuration. Edit freely; the daily job reads this file.
 
 site:
-  title: "Daily Paper Digest"
+  title: "The Embodied Times"
   subtitle: "New arXiv papers in robotics, ML, vision and language, ranked and summarized by Claude every weekday."
   # Public URL of the GitHub Pages site, used for the "open on the web" link in the email.
-  url: "https://xuxuezhou.github.io/paper-digest/"
+  url: "https://xuxuezhou.github.io/embodied-times/"
 
 arxiv:
   categories: [cs.RO, cs.LG, cs.CV, cs.CL]
@@ -38,6 +38,6 @@ summary:
 email:
   enabled: true
   top_n: 15                       # papers listed in the email (the page shows all top_n)
-  subject_prefix: "[Paper Digest]"
+  subject_prefix: "[The Embodied Times]"
 
 concurrency: 3                    # parallel claude processes; keep low to stay under subscription rate limits
