@@ -34,14 +34,16 @@ your plan's limits; if a limit is reached, the run stops with a clear message.
    | `SMTP_PASSWORD` | A Gmail **app password** (Google Account → Security → 2-Step Verification → App passwords) |
    | `EMAIL_TO` | Where to send the digest (comma-separated for several) |
 3. In *Settings → Pages*, choose *Deploy from a branch*, branch `main`, folder `/docs`.
-4. Open *Actions → Daily digest → Run workflow* for the first run. After that it runs at 03:30 UTC Mon–Fri
-   (11:30 Beijing time).
+4. Open *Actions → Daily digest → Run workflow* for the first run. After that it checks arXiv every 2 hours.
+   arXiv publishes each weekday's feed at midnight US Eastern and fills it in over about 25 minutes. The first
+   check at least an hour later builds the digest and sends the notification, at about 14:00 Beijing time,
+   Monday to Friday. A check that finds nothing new ends in seconds and does not call Claude.
 
 **B. This Mac (uses the `claude` login already here)**
 1. `cp .env.example .env` and fill in the Gmail settings.
-2. `sh scripts/install-launchd.sh` runs it on weekdays at 11:30 local time. Each run pushes `docs/data` to
-   GitHub, if this folder is a git repo with a remote, so Pages updates. It runs only while the Mac is awake;
-   launchd catches up when the Mac wakes.
+2. `sh scripts/install-launchd.sh` checks for a new day every 2 hours. A run that builds a day pushes `docs/data`
+   to GitHub, if this folder is a git repo with a remote, and then sends the notification once Pages serves the
+   day. It runs only while the Mac is awake; launchd runs a missed check when the Mac wakes.
 
 Either way, edit `config.yaml` first: set `site.url` to your Pages URL and rewrite `interests` in your own words.
 That text drives the ranking.
@@ -53,6 +55,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python run.py --limit 80 --no-deliver # quick test: rate only 80 papers, send nothing
 sh scripts/run-local.sh                         # full run, git push, then deliver
 .venv/bin/python run.py --deliver               # resend the latest digest (push, and email if enabled)
+.venv/bin/python run.py --check                 # say whether a new day is ready to build: new=true or new=false
 .venv/bin/python run.py --resummarize           # rewrite the latest day's summaries (or --resummarize DATE)
 cd docs && python3 -m http.server               # preview the site at localhost:8000
 ```

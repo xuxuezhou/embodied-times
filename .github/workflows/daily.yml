@@ -2,9 +2,10 @@ name: Daily digest
 
 on:
   schedule:
-    # arXiv announces Sun–Thu at 20:00 US Eastern (01:00 UTC Mon–Fri in winter).
-    # 03:30 UTC Mon–Fri leaves margin for the feed to update and for DST.
-    - cron: "30 3 * * 1-5"
+    # arXiv publishes the new day's RSS feed at midnight US Eastern, Monday to Friday, and fills it in over
+    # about 25 minutes. Checking every 2 hours builds each day once the feed is at least an hour old.
+    # A check that finds nothing new stops after the first step and never installs or calls Claude.
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       no_deliver:
@@ -12,7 +13,7 @@ on:
         type: boolean
         default: false
       force:
-        description: "Rebuild today's digest even if it exists"
+        description: "Rebuild the feed's day even if it exists"
         type: boolean
         default: false
       resend:
@@ -23,6 +24,7 @@ on:
 permissions:
   contents: write
 
+# Two runs never overlap, so two checks cannot build the same day; run.py's "already built" check is the backstop.
 concurrency:
   group: daily-digest
   cancel-in-progress: false
@@ -36,31 +38,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+      - name: Check arXiv for a new day
+        id: check
+        run: |
+          pip install -q pyyaml
+          python run.py --check "$RUNNER_TEMP/feed.xml"
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.new == 'true' || inputs.force
         with:
           node-version: "22"
-      - name: Install dependencies and Claude Code
-        run: |
-          pip install -r requirements.txt
-          npm install -g @anthropic-ai/claude-code
+      - name: Install Claude Code
+        if: steps.check.outputs.new == 'true' || inputs.force
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Install Python dependencies
+        if: steps.check.outputs.new == 'true' || inputs.force || inputs.resend
+        run: pip install -r requirements.txt
       - name: Build digest
         id: build
+        if: steps.check.outputs.new == 'true' || inputs.force
         env:
           # Your Claude subscription, from `claude setup-token` (not an API key)
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          ARGS="--no-deliver"
+          ARGS="--no-deliver --feed $RUNNER_TEMP/feed.xml"
           if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           python run.py $ARGS
       - name: Commit new data
+        if: steps.build.outputs.built == 'true'
         run: |
           git config user.name "embodied-times-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet || (git commit -m "digest: $(date -u +%F)" && git push)
       - name: Deliver
-        # Every channel config.yaml enables: push now; email again if email.enabled is set back to true.
+        # Once per day: only after this run built it, or when asked to resend. Every channel config.yaml enables:
+        # push now, email again if email.enabled is set back to true. It waits until Pages serves the new day.
         if: (steps.build.outputs.built == 'true' || inputs.resend) && inputs.no_deliver != true
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

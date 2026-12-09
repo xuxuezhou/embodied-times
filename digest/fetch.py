@@ -3,14 +3,20 @@
 from __future__ import annotations
 
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
 RSS_URL = "https://rss.arxiv.org/rss/{cats}"
 HTML_URL = "https://arxiv.org/html/{id}"
+# arXiv publishes each day's feed at midnight US Eastern and then fills it in over about 25 minutes
+# (seen on 2026-12-09: 0, 607, 921, 986, 986 items at 0, 17, 20, 23 and 26 minutes). A copy built this long
+# after publication is complete.
+SETTLE = timedelta(hours=1)
 NS = {
     "arxiv": "http://arxiv.org/schemas/atom",
     "dc": "http://purl.org/dc/elements/1.1/",
@@ -18,7 +24,8 @@ NS = {
 
 
 def fetch_feed(categories: list[str], timeout: int = 60) -> bytes:
-    url = RSS_URL.format(cats="+".join(categories))
+    # A unique query string skips the CDN, which kept serving an empty copy of the new feed for 16+ minutes.
+    url = RSS_URL.format(cats="+".join(categories)) + f"?t={time.time():.0f}"
     req = urllib.request.Request(url, headers={"User-Agent": "embodied-times/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
@@ -58,6 +65,13 @@ def parse_feed(xml_bytes: bytes, announce_types: list[str]) -> tuple[str | None,
             "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
         }
     return date, list(papers.values())
+
+
+def settled(xml_bytes: bytes) -> bool:
+    """Whether this copy of the feed was built at least SETTLE after the feed was published, so arXiv had filled it."""
+    channel = ET.fromstring(xml_bytes).find("channel")
+    pub, built = channel.findtext("pubDate"), channel.findtext("lastBuildDate")
+    return not (pub and built) or parsedate_to_datetime(built) - parsedate_to_datetime(pub) >= SETTLE
 
 
 class _FirstFigure(HTMLParser):

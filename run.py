@@ -5,6 +5,7 @@ Usage:
   python run.py --no-deliver       # build the site data only
   python run.py --limit 80         # rate only the first 80 papers (cheap test)
   python run.py --feed feed.xml    # use a saved RSS file instead of downloading
+  python run.py --check [FILE]     # only say whether a new day is ready to build (new=true|false); save the feed to FILE
   python run.py --deliver          # deliver the latest saved day through every enabled channel, once the site lists it
   python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
 """
@@ -36,6 +37,28 @@ TOP_PICKS = 3
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
+
+
+def set_output(key: str, value: str) -> None:
+    """Hand a value to later GitHub Actions steps; does nothing outside Actions."""
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"{key}={value}\n")
+
+
+def pending(xml: bytes, cfg: dict, force: bool = False) -> tuple[str, list[dict]] | None:
+    """(date, papers) when the feed holds a complete day that is not built yet (or force), else None."""
+    date, papers = fetch.parse_feed(xml, cfg["arxiv"]["announce_types"])
+    if not papers or not date:
+        log.info("no new announcements (arXiv skips weekends and holidays)")
+        return None
+    if (DATA / f"{date}.json").exists() and not force:
+        log.info("%s already built; nothing to do (use --force to rebuild)", date)
+        return None
+    if not fetch.settled(xml):
+        log.info("%s: arXiv is still filling the feed; the next check builds it", date)
+        return None
+    return date, papers
 
 
 def build_sections(papers: list[dict], overview: dict | None) -> list[dict]:
@@ -139,6 +162,9 @@ def main() -> int:
     ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day through every enabled channel, once the published site lists it")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--feed", type=Path)
+    ap.add_argument("--check", nargs="?", const="", metavar="SAVE_FEED_TO",
+                    help="only say whether a new day is ready to build: prints new=true|false and writes it to $GITHUB_OUTPUT; "
+                         "needs only PyYAML. Optionally saves the feed for a later --feed")
     ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
     ap.add_argument("--resummarize", nargs="?", const="latest", metavar="DATE",
                     help="rewrite the summaries and overview of a saved day (default: latest); delivers nothing")
@@ -158,13 +184,17 @@ def main() -> int:
         return 0
 
     xml = args.feed.read_bytes() if args.feed else fetch.fetch_feed(cfg["arxiv"]["categories"])
-    date, papers = fetch.parse_feed(xml, cfg["arxiv"]["announce_types"])
-    if not papers or not date:
-        log.info("no new announcements today (arXiv skips weekends and holidays)")
+    if args.check is not None:
+        if args.check:
+            Path(args.check).write_bytes(xml)
+        new = "true" if pending(xml, cfg) else "false"
+        set_output("new", new)
+        print(f"new={new}")
         return 0
-    if (DATA / f"{date}.json").exists() and not args.force:
-        log.info("%s already built; nothing to do (use --force to rebuild)", date)
+    found = pending(xml, cfg, args.force)
+    if not found:
         return 0
+    date, papers = found
     log.info("%s: %d papers", date, len(papers))
     total = len(papers)
     if args.limit:
@@ -196,9 +226,7 @@ def main() -> int:
     }
     write_day(day, cfg)
     log.info("wrote docs/data/%s.json", date)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write("built=true\n")
+    set_output("built", "true")
 
     if not args.no_deliver:
         deliver(day, cfg)
