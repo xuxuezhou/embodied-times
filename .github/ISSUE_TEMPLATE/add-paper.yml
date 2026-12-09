@@ -17,4 +17,4 @@ body:
     id: note
     attributes:
       label: My note
-      description: Optional. Shown on the paper's card in the library. · 可选，显示在收藏的论文卡片上。
+      description: Optional. Shown on the paper's card in the library. · 可选，显示在文库中这篇论文的卡片上。
