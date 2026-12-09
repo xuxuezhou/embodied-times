@@ -207,6 +207,56 @@
    }
   },
   {
+   "id": "2401.02117",
+   "added": "2026-12-09",
+   "issue": 3,
+   "source": {
+    "kind": "url",
+    "input": "https://mobile-aloha.github.io/"
+   },
+   "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+   "authors": [
+    "Zipeng Fu",
+    "Tony Z. Zhao",
+    "Chelsea Finn"
+   ],
+   "venue": "CoRL 2024",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2401.02117",
+   "pdf": "https://arxiv.org/pdf/2401.02117",
+   "code": "https://github.com/MarkFzp/mobile-aloha",
+   "project": "https://mobile-aloha.github.io/",
+   "arxiv_id": "2401.02117",
+   "abstract": "Imitation learning from human demonstrations has shown impressive performance in robotics. However, most results focus on table-top manipulation, lacking the mobility and dexterity necessary for generally useful tasks. In this work, we develop a system for imitating mobile manipulation tasks that are bimanual and require whole-body control. We first present Mobile ALOHA, a low-cost and whole-body teleoperation system for data collection. It augments the ALOHA system with a mobile base, and a whole-body teleoperation interface. Using data collected with Mobile ALOHA, we then perform supervised behavior cloning and find that co-training with existing static ALOHA datasets boosts performance on mobile manipulation tasks. With 50 demonstrations for each task, co-training can increase success rates by up to 90%, allowing Mobile ALOHA to autonomously complete complex mobile manipulation tasks such as sauteing and serving a piece of shrimp, opening a two-door wall cabinet to store heavy cooking pots, calling and entering an elevator, and lightly rinsing a used pan using a kitchen faucet.",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV",
+    "cs.LG",
+    "eess.SY"
+   ],
+   "figure": "https://arxiv.org/html/2401.02117v1/hardware.png",
+   "note": null,
+   "summary": {
+    "tldr": "Low-cost whole-body teleoperation for bimanual mobile manipulation; co-training with static ALOHA data raises imitation success by up to 90%.",
+    "problem": "Imitation learning results mostly cover table-top manipulation. Generally useful household tasks also need mobility, two arms and whole-body control, and there has been no cheap way to collect such data.",
+    "method": "Mobile ALOHA puts the bimanual ALOHA arms on a wheeled base. The operator is physically tethered to the base and drives it with their body while puppeteering the arms, so arm and base motions are collected together. Policies such as ACT are trained by supervised behavior cloning to output joint actions for both arms plus base velocity, and they are co-trained with existing static ALOHA datasets.",
+    "results": "With 50 demonstrations per task, co-training with static ALOHA data raises success rates by up to 90%. The robot completes long-horizon tasks on its own, including sautéing and serving shrimp, storing heavy pots in a two-door wall cabinet, calling and entering an elevator, and rinsing a pan at a kitchen faucet.",
+    "why_it_matters": "An influential open-source hardware platform with released data, showing that co-training on cross-embodiment data helps mobile manipulation. It became a foundation for later bimanual and VLA data-collection work.",
+    "tags": [
+     "mobile manipulation",
+     "imitation learning",
+     "teleoperation",
+     "bimanual"
+    ],
+    "tldr_zh": "低成本全身遥操作系统用于双臂移动操作，与静态ALOHA数据co-training后成功率最高提升90%。",
+    "problem_zh": "现有模仿学习成果大多局限于桌面操作。真正有用的家务任务还需要移动能力、双臂协作和全身控制，但一直缺少低成本采集这类数据的手段。",
+    "method_zh": "Mobile ALOHA 把双臂 ALOHA 装到轮式底盘上。操作者与底盘物理绑定，用身体驱动底盘，同时遥控双臂，从而同步采集手臂和底盘的动作。策略（如 ACT）通过监督式 behavior cloning 训练，输出双臂关节动作和底盘速度，并与已有的静态 ALOHA 数据集做 co-training。",
+    "results_zh": "每个任务用 50 条演示，与静态 ALOHA 数据 co-training 可将成功率最多提升 90%。机器人能自主完成长时程任务，包括炒虾并装盘、打开双门壁柜存放重锅、呼叫并进入电梯，以及在水龙头下冲洗用过的锅。",
+    "why_it_matters_zh": "这是一个有影响力的开源硬件平台，并公开了数据，证明跨本体数据 co-training 对移动操作有帮助。它也成为后续双臂和 VLA 数据采集工作的重要基础。"
+   }
+  },
+  {
    "id": "2201.08117",
    "added": "2026-12-09",
    "issue": 1,
