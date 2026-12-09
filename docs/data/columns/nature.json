@@ -1,0 +1,120 @@
+{
+ "papers": [
+  {
+   "id": "doi-10-1038-s41586-026-11111-4",
+   "column": "nature",
+   "tier": "article",
+   "award": null,
+   "evidence": null,
+   "title": "Retrofitting language models to operate over bytes",
+   "authors": [
+    "Benjamin Minixhofer",
+    "Tyler Murray",
+    "Tomasz Limisiewicz",
+    "Anna Korhonen",
+    "Luke Zettlemoyer",
+    "Noah A. Smith",
+    "Edoardo M. Ponti",
+    "Luca Soldaini",
+    "Valentin Hofmann"
+   ],
+   "venue": "Nature",
+   "year": 2026,
+   "url": "https://doi.org/10.1038/s41586-026-11111-4",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1038/s41586-026-11111-4",
+   "published": "2026-10-07",
+   "abstract": "Recent advances in artificial intelligence (AI) have largely been driven by large language models, deep neural networks that operate over discrete units called tokens. To represent text, most large language models use words or word fragments as the tokens, known as subword tokenization 1 . Subword tokenization obscures fine-grained information, which is problematic, especially for scientific data—such as computer code or biological sequences—where meaning depends on the individual characters or bytes 2 . Models that instead operate directly on the byte encoding of text avoid these limitations, but until now they have lagged behind subword-based models in performance. Here we introduce a general method for creating byte-level large language models through byteification that approach the capabilities of subword-based systems. We use a two-stage conversion procedure to retrofit existing subword-based models into byte-level models with minimal extra training. The resulting models outperform earlier byte-level approaches and excel on character-level reasoning tasks, achieving practical inference speeds by efficiently processing byte-level information and adaptability by reusing the existing ecosystem around the source large language model. Our results remove a long-standing performance barrier to end-to-end byte-level language modelling, demonstrating that models operating on raw text encodings can scale competitively while offering advantages in domains requiring fine-grained textual understanding.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": 8,
+   "score_reason": "Retrofitting LLMs to byte-level cheaply; broadly useful efficiency/architecture result.",
+   "source": "https://doi.org/10.1038/s41586-026-11111-4",
+   "added": "2026-12-09T11:21:20+00:00",
+   "summary": {
+    "tldr": "Two-stage \"byteification\" turns existing subword LLMs into byte-level LLMs with little extra training, nearing subword performance.",
+    "problem": "Subword tokenization hides character- and byte-level information, which matters for code and biological sequences. Byte-level models avoid this but have trailed subword models in performance.",
+    "method": "The authors retrofit pretrained subword LLMs into byte-level models through a two-stage conversion procedure instead of training byte models from scratch. The resulting models process bytes efficiently, which keeps inference speeds practical. They also reuse the ecosystem built around the source LLM.",
+    "results": "The abstract reports no numbers. It says the byteified models beat earlier byte-level approaches, do especially well on character-level reasoning tasks, come close to the capabilities of subword-based systems and run at practical inference speeds.",
+    "why_it_matters": "This is a cheap way to get tokenizer-free LLMs from existing checkpoints, which helps with code, scientific sequences and character-level reasoning, but the abstract gives no figures for the size of the gap or the cost.",
+    "tags": [
+     "byte-level llm",
+     "tokenization",
+     "model adaptation",
+     "efficient training"
+    ],
+    "tldr_zh": "提出两阶段\"byteification\"方法，少量训练即可把subword LLM改造成byte级模型，性能接近原模型。",
+    "problem_zh": "subword分词会丢失字符和字节层面的细粒度信息，这对代码、生物序列等数据尤其不利。byte级模型能避开这一问题，但性能一直落后于subword模型。",
+    "method_zh": "不从头训练byte级模型，而是用两阶段转换流程把已有的subword LLM改造成byte级模型，只需极少额外训练。改造后的模型能高效处理字节信息，推理速度可以接受，并可继续沿用源LLM的现有生态。",
+    "results_zh": "摘要没有给出具体数字。作者称，改造后的模型优于以往的byte级方法，在字符级推理任务上表现突出，能力接近subword模型，推理速度也达到实用水平。",
+    "why_it_matters_zh": "这让人能以较低成本从现有checkpoint得到无tokenizer的LLM，对代码、科学序列和字符级推理都有帮助。不过摘要没有给出与subword模型的具体差距，也没有说明训练成本。"
+   }
+  },
+  {
+   "id": "2511.07312",
+   "column": "nature",
+   "tier": "article",
+   "award": null,
+   "evidence": null,
+   "title": "Scalable decision-making for games of imperfect information",
+   "authors": [
+    "Samuel Sokota",
+    "Eugene Vinitsky",
+    "Hengyuan Hu",
+    "Zhiyuan Fan",
+    "J. Zico Kolter",
+    "Gabriele Farina"
+   ],
+   "venue": "Nature",
+   "year": 2026,
+   "url": "https://doi.org/10.1038/s41586-026-11036-y",
+   "pdf": "https://arxiv.org/pdf/2511.07312",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2511.07312",
+   "doi": "10.1038/s41586-026-11036-y",
+   "published": "2026-09-30",
+   "abstract": "Real-world decision-making generally involves hidden information, that is, information that is unknown to one agent but possessed by another. Unfortunately, the presence of large amounts of hidden information renders established reinforcement learning and search approaches ineffective. Even with multimillion-dollar industrial research efforts 1 , top-human-level play at Stratego—a board wargame with hidden information on a massive scale—has remained beyond the reach of artificial intelligence (AI). Here we introduce Ataraxos, an AI for Stratego based on general techniques that we developed for both self-play reinforcement learning and test-time search under hidden information. Ataraxos defeated the most decorated human Stratego player of all time by a large margin—achieving, to our knowledge, the first superhuman result in the game’s history—while consuming orders of magnitude less compute and data than previous efforts. Using the same techniques, we built a superhuman AI for Barrage Stratego and state-of-the-art AIs for Hanabi and dou dizhu , all with low cost and high sample efficiency. The success of this approach across adversarial, cooperative and team games establishes a design pattern for reinforcement learning and search that is effective under large amounts of hidden information, a longstanding desideratum of the field of strategic decision-making.",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "figure": "https://arxiv.org/html/2511.07312v2/main_figure3.png",
+   "arxiv_checked": true,
+   "score": 9,
+   "score_reason": "Superhuman Stratego via self-play RL and search, sample efficient.",
+   "source": "https://doi.org/10.1038/s41586-026-11036-y",
+   "added": "2026-12-09T11:21:16+00:00",
+   "summary": {
+    "tldr": "Ataraxos combines self-play RL with test-time search under hidden information and achieves the first reported superhuman Stratego play, using far less compute.",
+    "problem": "Large amounts of hidden information break standard RL and search methods. Even multimillion-dollar industrial efforts had not reached top-human-level play in Stratego.",
+    "method": "The authors develop general techniques for self-play reinforcement learning and test-time search that are designed to work under hidden information. They build Ataraxos, a Stratego AI, on these techniques. They then reuse the same recipe for Barrage Stratego, Hanabi and dou dizhu, which together cover adversarial, cooperative and team settings.",
+    "results": "Ataraxos beat the most decorated human Stratego player of all time by a large margin, which the authors believe is the first superhuman result in the game. It used orders of magnitude less compute and data than previous efforts. The same techniques produced a superhuman Barrage Stratego AI and state-of-the-art AIs for Hanabi and dou dizhu, all at low cost and with high sample efficiency.",
+    "why_it_matters": "This offers a general, compute-efficient recipe for RL plus search under hidden information that may carry over to multi-agent and embodied settings. The abstract does not give the exact match scores or details of the algorithms.",
+    "tags": [
+     "imperfect-information games",
+     "self-play rl",
+     "test-time search",
+     "multi-agent"
+    ],
+    "tldr_zh": "Ataraxos 结合 self-play RL 与测试时搜索，以远低于以往的算力首次在 Stratego 上达到超人水平。",
+    "problem_zh": "隐藏信息一多，现有 RL 和搜索方法就会失效。Stratego 有海量隐藏信息，即使有数百万美元级的工业研究投入，此前的 AI 仍未达到顶尖人类水平。",
+    "method_zh": "作者提出一套面向隐藏信息的通用技术，同时涵盖 self-play 强化学习和测试时搜索，并在此基础上构建了 Stratego AI Ataraxos。随后把同一套方法直接用于 Barrage Stratego、Hanabi 和斗地主，分别对应对抗、合作和团队三类博弈。",
+    "results_zh": "Ataraxos 大比分击败了史上获奖最多的人类 Stratego 选手，据作者所知是该游戏首个超人水平成果，所用算力和数据比以往工作少几个数量级。同一方法还以低成本、高样本效率做出了超人水平的 Barrage Stratego AI，以及 Hanabi 和斗地主上的 SOTA AI。",
+    "why_it_matters_zh": "这为隐藏信息下的 RL+搜索提供了一套通用且省算力的设计范式，有望迁移到多智能体和具身场景。不过摘要没有给出具体胜率和算法细节。"
+   }
+  }
+ ],
+ "id": "nature",
+ "kind": "journal",
+ "venue": "Nature",
+ "title": "Nature",
+ "short": "Nature",
+ "field": "journal",
+ "all": false,
+ "updated": "2026-12-09T11:21:29+00:00"
+}

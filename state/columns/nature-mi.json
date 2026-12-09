@@ -1,0 +1,72 @@
+{
+ "ratings": {
+  "algorithm hardware co design of neuromorphic networks with dual memory pathways": [
+   3,
+   "Neuromorphic hardware co-design; tangential to interests."
+  ],
+  "a dexterous soft hand exoskeleton restores intentional grasping in individuals with severe hand impairment": [
+   3,
+   "Assistive exoskeleton clinical application; little ML/robot-learning novelty."
+  ],
+  "principled approaches for extending neural architectures to function spaces for operator learning": [
+   3,
+   "Neural operators perspective for PDEs; off-focus."
+  ],
+  "guiding generative models to uncover diverse and novel crystals via reinforcement learning": [
+   5,
+   "GRPO on diffusion for crystals; RL method but materials-specific."
+  ],
+  "neural sampling from cognitive maps enables goal directed imagination and planning": [
+   4,
+   "Brain-inspired planning model; loosely related to world models."
+  ],
+  "machine learning of artistic fingerprints in jazz": [
+   1,
+   "Jazz musician identification; off-topic."
+  ],
+  "large language models as uncertainty calibrated optimizers for experimental discovery": [
+   4,
+   "LLMs with Bayesian objectives for optimization; chemistry-focused."
+  ],
+  "nucleicbert interprets rna sequence space through self supervised language modelling": [
+   2,
+   "RNA language model; domain-specific biology."
+  ],
+  "regional climate risk assessment from climate models using probabilistic machine learning": [
+   2,
+   "Climate downscaling; domain application."
+  ],
+  "towards foundation style models for energy frontier heterogeneous neutrino detectors via self supervised pretraining": [
+   3,
+   "Self-supervised ViT for neutrino detectors; narrow domain."
+  ],
+  "large scale iontronic skins with neural hierarchical processing architecture": [
+   5,
+   "Tactile skin for humanoids; hardware, mild relevance to manipulation."
+  ],
+  "fractal basin geometry and the limits to predictability and reproducibility in deep learning": [
+   4,
+   "Fractal basins explaining DL irreproducibility; interesting theory."
+  ],
+  "a measurement noise scaling law for cellular representation learning": [
+   2,
+   "Noise scaling law for cellular representations; domain-specific."
+  ],
+  "accelerating inverse materials design using generative diffusion models with reinforcement learning": [
+   4,
+   "RL fine-tuning diffusion for materials; domain-specific."
+  ],
+  "exploring nonlinear body oscillations for natural quadruped gaits": [
+   4,
+   "Quadruped gaits via nonlinear modes; not learning-based."
+  ],
+  "interpretable attribution of decision relevant uncertainty in ai": [
+   5,
+   "Uncertainty attribution incl. RLHF reward models; somewhat relevant."
+  ]
+ },
+ "awards": null,
+ "drops": [],
+ "checked": "2026-12-09T11:21:29+00:00",
+ "since": "2026-06-01"
+}

@@ -1,0 +1,80 @@
+{
+ "papers": [
+  {
+   "id": "2605.22763",
+   "column": "science",
+   "tier": "article",
+   "award": null,
+   "evidence": null,
+   "title": "Advancing mathematics research with AI-driven formal proof search",
+   "authors": [
+    "George Tsoukalas",
+    "Anton Kovsharov",
+    "Sergey Shirobokov",
+    "Anja Surina",
+    "Moritz Firsching",
+    "Gergely Bérczi",
+    "Francisco J. R. Ruiz",
+    "Arun Suggala",
+    "Adam Zsolt Wagner",
+    "Eric Wieser",
+    "Lei Yu",
+    "Aja Huang",
+    "Miklós Z. Horváth",
+    "Andrew Ferraiuolo",
+    "Henryk Michalewski",
+    "Codrut Grosu",
+    "Edward Lockhart",
+    "Thomas Hubert",
+    "Matej Balog",
+    "Pushmeet Kohli",
+    "Swarat Chaudhuri"
+   ],
+   "venue": "Science",
+   "year": 2026,
+   "url": "https://doi.org/10.1126/science.aej2213",
+   "pdf": "https://arxiv.org/pdf/2605.22763",
+   "code": null,
+   "project": null,
+   "arxiv_id": "2605.22763",
+   "doi": "10.1126/science.aej2213",
+   "published": "2026-10-08",
+   "abstract": "Large language models (LLMs) increasingly excel at mathematics tasks, but their unreliability limits their utility in mathematics research. A mitigation is to use LLMs to generate formal proofs in languages such as Lean, in which the compiler verifies every proof step. We present the first demonstration of this method’s value in solving open problems at scale. We built an artificial intelligence agent for formal proof search that autonomously resolved nine of 353 open Erdős problems, proved 44/492 On-Line Encyclopedia of Integer Sequences conjectures, and is being deployed in combinatorics, optimization, graph theory, algebraic geometry, and quantum optics research. Even a basic agent alternating LLM-based generation with Lean-based verification replicated the Erdős successes. These findings demonstrate the power of formal proof search as an enabler of autonomous mathematical discovery.",
+   "categories": [
+    "cs.AI"
+   ],
+   "figure": "https://arxiv.org/html/2605.22763v2/SP_erdos_125_fixed_efw.png",
+   "arxiv_checked": true,
+   "score": 7,
+   "score_reason": "LLM agent with Lean proof search solving open Erdős problems; strong results.",
+   "source": "https://doi.org/10.1126/science.aej2213",
+   "added": "2026-12-09T11:22:14+00:00",
+   "summary": {
+    "tldr": "An LLM+Lean formal proof-search agent solved 9 of 353 open Erdős problems and 44 of 492 OEIS conjectures.",
+    "problem": "LLMs are getting good at math tasks, but they are unreliable, which limits their use in real research. Generating formal proofs that a compiler checks is a known fix, but no one had shown it could solve open problems at scale.",
+    "method": "The authors built an autonomous agent that searches for formal proofs: an LLM generates candidate proofs and the Lean compiler checks every step. They also tested a basic version that simply alternates LLM generation with Lean verification. Both were run on collections of open problems in several areas of mathematics.",
+    "results": "The agent autonomously resolved 9 of 353 open Erdős problems and proved 44 of 492 OEIS conjectures. The basic generate-and-verify agent also reproduced the Erdős results. The agent is being deployed in combinatorics, optimization, graph theory, algebraic geometry and quantum optics research.",
+    "why_it_matters": "This is a strong verified result for LLM reasoning agents: a simple generate-and-verify loop with a formal checker can produce new, machine-checked mathematical results. The success rate is still a small fraction of the problems attempted.",
+    "tags": [
+     "formal theorem proving",
+     "llm agents",
+     "lean",
+     "ai for math"
+    ],
+    "tldr_zh": "基于LLM与Lean的形式化证明搜索agent解决了9/353个Erdős开放问题和44/492个OEIS猜想。",
+    "problem_zh": "LLM做数学题越来越强，但结果不够可靠，难以直接用于数学研究。让LLM生成由编译器逐步验证的形式化证明是一种解决办法，但此前还没有人证明它能大规模解决开放问题。",
+    "method_zh": "作者构建了一个自主的形式化证明搜索agent：由LLM生成候选证明，再由Lean编译器逐步验证每一步。他们还测试了一个只是在LLM生成和Lean验证之间交替的基础版agent。两者都在多个数学领域的开放问题集上运行。",
+    "results_zh": "该agent自主解决了353个Erdős开放问题中的9个，并证明了492个OEIS猜想中的44个。基础的“生成-验证”agent同样复现了Erdős问题上的结果。该agent正被用于组合数学、优化、图论、代数几何和量子光学等领域的研究。",
+    "why_it_matters_zh": "这为LLM推理agent提供了有力的可验证成果：配合形式化验证器，简单的生成-验证循环就能产出经机器检验的新数学结果。不过成功率仍只占所尝试问题的一小部分。"
+   }
+  }
+ ],
+ "id": "science",
+ "kind": "journal",
+ "venue": "Science",
+ "title": "Science",
+ "short": "Science",
+ "field": "journal",
+ "all": false,
+ "updated": "2026-12-09T11:22:24+00:00"
+}
