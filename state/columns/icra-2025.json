@@ -457,5 +457,96 @@
    }
   ]
  },
- "drops": []
+ "drops": [
+  {
+   "column": "icra-2025",
+   "title": "Individual and Collective Behaviors in Soft Robot Worms Inspired by Living Worm Blobs",
+   "award": "IEEE ICRA Best Paper Award on Mechanisms and Design",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "In-Vivo Cable-Driven Rodent Ankle Exoskeleton System for Sensorimotor Rehabilitation",
+   "award": "IEEE ICRA Best Paper Award in Medical Robotics",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "ShadowTac: Dense Measurement of Shear and Normal Deformation of a Tactile Membrane from Colored Shadows",
+   "award": "IEEE ICRA Best Student Paper Award · IEEE ICRA Best Conference Paper Award Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "A New Stereo Fisheye Event Camera for Fast Drone Detection and Tracking",
+   "award": "IEEE ICRA Best Paper Award in Field and Service Robotics Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Learning-Based Adaptive Navigation for Scalar Field Mapping and Feature Tracking",
+   "award": "IEEE ICRA Best Paper Award in Field and Service Robotics Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Informed Repurposing of Quadruped Legs for New Tasks",
+   "award": "IEEE ICRA Best Paper Award on Mechanisms and Design Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Intelligent Self-Healing Artificial Muscle: Mechanisms for Damage Detection and Autonomous Repair of Puncture Damage in Soft Robotics",
+   "award": "IEEE ICRA Best Paper Award on Mechanisms and Design Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "TrofyBot: A Transformable Rolling and Flying Robot with High Energy Efficiency",
+   "award": "IEEE ICRA Best Paper Award in Robot Manipulation and Locomotion Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "In-Plane Manipulation of Soft Micro-Fiber with Ultrasonic Transducer Array and Microscope",
+   "award": "IEEE ICRA Best Paper Award in Automation Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Image-Based Compliance Control for Robotic Steering of a Ferromagnetic Guidewire",
+   "award": "IEEE ICRA Best Paper Award in Medical Robotics Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Multi-Nonholonomic Robot Object Transportation with Obstacle Crossing Using a Deformable Sheet",
+   "award": "IEEE ICRA Best Paper Award on Multi-Robot Systems Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "How Sound-Based Robot Communication Impacts Perceptions of Robotic Failure",
+   "award": "IEEE ICRA Best Conference Paper Award Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Bat-VUFN: Bat-Inspired Visual-and-Ultrasound Fusion Network for Robust Perception in Adverse Conditions",
+   "award": "IEEE ICRA Best Conference Paper Award Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Occlusion-Aware 6D Pose Estimation with Depth-Guided Graph Encoding and Cross-Semantic Fusion for Robotic Grasping",
+   "award": "IEEE ICRA Best Conference Paper Award Finalist",
+   "why": "no abstract found, or the summary failed"
+  },
+  {
+   "column": "icra-2025",
+   "title": "Configuration-Adaptive Visual Relative Localization for Spherical Modular Self-Reconfigurable Robots",
+   "award": "IEEE ICRA Best Conference Paper Award Finalist",
+   "why": "no abstract found, or the summary failed"
+  }
+ ]
 }
