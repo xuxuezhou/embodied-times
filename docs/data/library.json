@@ -86,7 +86,7 @@
     "cs.RO"
    ],
    "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png",
-   "note": "Humanoid WAM to compare against our latent-action baseline",
+   "note": null,
    "summary": {
     "tldr": "A 16B humanoid world-action model pretrained on 10k hours of egocentric video via latent actions beats WAM/VLA baselines by large margins.",
     "problem": "Two questions about scaling humanoid world-action models on human egocentric video: which action representation transfers best to whole-body robot control, and whether the model must generate future video at test time, which is expensive.",
@@ -186,7 +186,7 @@
     "cs.RO"
    ],
    "figure": "https://arxiv.org/html/2303.04137v5/policy_input_output.png",
-   "note": "Baseline for the bimanual project",
+   "note": null,
    "summary": {
     "tldr": "Represents visuomotor policies as conditional action diffusion, beating prior behavior cloning methods by 46.9% on average across 12 tasks.",
     "problem": "Behavior cloning must handle multimodal demonstrations, sequential correlations and high-precision requirements. Explicit policies such as GMM or discretized actions struggle with this, and implicit energy-based policies like IBC are unstable to train.",
