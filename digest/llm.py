@@ -166,7 +166,7 @@ SUMMARY_SYSTEM = """You write concise, accurate summaries of research papers for
 
 Write in English, working only from the title and abstract given. Never invent numbers, datasets or claims that
 the abstract does not state; if the abstract gives no quantitative result, say what is claimed qualitatively.
-- tldr: one sentence, at most 30 words, saying what the paper does and its main finding.
+- tldr: one sentence, at most 20 words, saying what the paper does and its main finding.
 - problem: 1-2 sentences on the gap or question.
 - method: 2-3 sentences on the key idea, specific enough to tell it apart from prior work.
 - results: 1-2 sentences, with the concrete numbers the abstract reports.
