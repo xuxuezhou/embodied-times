@@ -67,6 +67,68 @@
    }
   ]
  },
+ "sections": [
+  {
+   "name": "World action models from human video",
+   "description": "Large models that predict video and actions together, pretrained on egocentric human or cross-embodiment data, plus work to make them fast enough for edge devices.",
+   "paper_ids": [
+    "2612.10741",
+    "2612.08581",
+    "2612.09653",
+    "2612.09718",
+    "2612.10340"
+   ]
+  },
+  {
+   "name": "World models as simulators and evaluators",
+   "description": "Video and digital-twin world models used to evaluate, train or curate data for robot policies, with a focus on physical accuracy and speed.",
+   "paper_ids": [
+    "2612.08422",
+    "2612.09980",
+    "2612.10559",
+    "2612.08135",
+    "2612.08489",
+    "2612.08573",
+    "2612.08607"
+   ]
+  },
+  {
+   "name": "VLA post-training and test-time improvement",
+   "description": "RL with milestone rewards, distillation, preference alignment, likelihood-based sampling, latency-aware training and data fixes to improve existing VLA policies.",
+   "paper_ids": [
+    "2612.09185",
+    "2612.09598",
+    "2612.10013",
+    "2612.10550",
+    "2612.10781",
+    "2612.08038",
+    "2612.08129",
+    "2612.08215",
+    "2612.08595",
+    "2612.08606"
+   ]
+  },
+  {
+   "name": "Humanoid whole-body skills",
+   "description": "Humanoid control for heavy-object loco-manipulation, skateboard tricks, and transferring human-object interactions from egocentric video or mocap.",
+   "paper_ids": [
+    "2612.10181",
+    "2612.10702",
+    "2612.11084",
+    "2612.08389"
+   ]
+  },
+  {
+   "name": "RL algorithms for LLMs",
+   "description": "Learned critics, hindsight distillation, stable off-policy updates and influence analysis for on-policy RL used to post-train LLMs.",
+   "paper_ids": [
+    "2612.10058",
+    "2612.10857",
+    "2612.08251",
+    "2612.08480"
+   ]
+  }
+ ],
  "stats": {
   "total": 1332,
   "rated": 1332,
@@ -112,7 +174,8 @@
      "latent actions",
      "learning from human video"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10741v1/architecture_v32.png"
   },
   {
    "id": "2612.08422",
@@ -146,7 +209,8 @@
      "digital twin",
      "video generation"
     ]
-   }
+   },
+   "figure": null
   },
   {
    "id": "2612.08581",
@@ -188,7 +252,8 @@
      "efficient inference",
      "bimanual manipulation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08581v1/methods.png"
   },
   {
    "id": "2612.09185",
@@ -224,7 +289,8 @@
      "robot manipulation",
      "post-training"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.09185v1/figure2_method.png"
   },
   {
    "id": "2612.09598",
@@ -259,7 +325,8 @@
      "reward shaping",
      "robot manipulation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.09598v1/motivation.png"
   },
   {
    "id": "2612.09653",
@@ -303,7 +370,8 @@
      "tactile sensing",
      "cross-embodiment"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.09653v1/fig_teaser_reflex.png"
   },
   {
    "id": "2612.09718",
@@ -343,7 +411,8 @@
      "human video pretraining",
      "robot foundation models"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.09718v1/dataset.png"
   },
   {
    "id": "2612.09980",
@@ -382,7 +451,8 @@
      "vla",
      "real-to-sim"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.09980v1/pipeline_tog.png"
   },
   {
    "id": "2612.10013",
@@ -417,7 +487,8 @@
      "vision-language models",
      "benchmark"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10013v1/roboprogress_architecture_figure.png"
   },
   {
    "id": "2612.10058",
@@ -450,7 +521,8 @@
      "influence functions",
      "post-training"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10058v1/influence_timeline.png"
   },
   {
    "id": "2612.10181",
@@ -490,7 +562,8 @@
      "sim-to-real",
      "dexterous manipulation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10181v1/muscleman_pipeline_v3.png"
   },
   {
    "id": "2612.10550",
@@ -526,7 +599,8 @@
      "teleoperation",
      "vla post-training"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10550v1/teaser.png"
   },
   {
    "id": "2612.10559",
@@ -561,7 +635,8 @@
      "video generation",
      "policy learning"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10559v1/teasor.png"
   },
   {
    "id": "2612.10702",
@@ -595,7 +670,8 @@
      "trajectory optimization",
      "sim-to-real"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10702v1/teaser.png"
   },
   {
    "id": "2612.10781",
@@ -628,7 +704,8 @@
      "data curation",
      "viewpoint generalization"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10781v1/motivation_pause_visibility.png"
   },
   {
    "id": "2612.10857",
@@ -664,7 +741,8 @@
      "llm agents",
      "credit assignment"
     ]
-   }
+   },
+   "figure": null
   },
   {
    "id": "2612.11084",
@@ -697,7 +775,8 @@
      "loco-manipulation",
      "interactive perception"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.11084v1/sankey-pop-shuvit.png"
   },
   {
    "id": "2612.08251",
@@ -729,7 +808,8 @@
      "llm agents",
      "credit assignment"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08251v1/figures/method_comparison.png"
   },
   {
    "id": "2612.10340",
@@ -763,7 +843,8 @@
      "efficient inference",
      "robot manipulation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.10340v1/bridge_wam_framework.png"
   },
   {
    "id": "2612.08038",
@@ -803,7 +884,8 @@
      "robot learning",
      "sim-to-real"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08038v1/fig.png"
   },
   {
    "id": "2612.08129",
@@ -842,7 +924,8 @@
      "flow matching",
      "robot rl"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08129v1/sampling-framework.png"
   },
   {
    "id": "2612.08135",
@@ -886,7 +969,8 @@
      "efficient inference",
      "interactive generation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08135v1/Figures/wp2_teaser.png"
   },
   {
    "id": "2612.08215",
@@ -919,7 +1003,8 @@
      "active learning",
      "spatial generalization"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08215v1/method_overview.png"
   },
   {
    "id": "2612.08389",
@@ -954,7 +1039,8 @@
      "human-object interaction",
      "llm for robotics"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08389v1/pipeline.png"
   },
   {
    "id": "2612.08480",
@@ -984,7 +1070,8 @@
      "importance sampling",
      "post-training"
     ]
-   }
+   },
+   "figure": null
   },
   {
    "id": "2612.08489",
@@ -1015,7 +1102,8 @@
      "robot manipulation",
      "data curation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08489v1/figure_main_method_new.png"
   },
   {
    "id": "2612.08573",
@@ -1048,7 +1136,8 @@
      "post-training",
      "robot manipulation"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08573v1/figures/fig2_architecture.png"
   },
   {
    "id": "2612.08595",
@@ -1083,7 +1172,8 @@
      "robot manipulation",
      "procedural memory"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08595v1/framework.png"
   },
   {
    "id": "2612.08606",
@@ -1116,7 +1206,8 @@
      "post-training",
      "preference optimization"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08606v1/figures/teaser.png"
   },
   {
    "id": "2612.08607",
@@ -1148,7 +1239,8 @@
      "model-based planning",
      "sim-to-real"
     ]
-   }
+   },
+   "figure": "https://arxiv.org/html/2612.08607v1/fig1_method.png"
   }
  ]
 }
