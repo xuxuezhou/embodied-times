@@ -66,7 +66,7 @@
   .notify[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
   .notify:disabled { opacity: .5; cursor: progress; }
 
-  main { padding: 0 var(--side) 96px; }
+  main { padding: 0 var(--side) 96px; overflow-x: clip; }  /* a card dragged past the edge must not widen the page */
   .page-head { padding-top: 64px; }
   .page-head h1 { margin: 0; font: 800 clamp(48px, 8vw, 120px)/.88 var(--display); letter-spacing: -.05em; }
   .page-head .sub { margin: 22px 0 0; color: var(--ink-2); max-width: 56ch; font-size: 19px; line-height: 1.45; }
@@ -181,6 +181,78 @@
   .years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .years .chip { padding: 8px 12px; text-decoration: none; }
 
+  /* Tags: a reading state (unread, read, deep-read) and a favorite star on every paper. */
+  .tagctl { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+  .tseg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+  :is(.tseg button, .fav) { padding: 6px 8px; border-radius: 999px; font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--mute); white-space: nowrap; }
+  :is(.tseg button, .fav):hover { color: var(--ink); }
+  .tseg button[aria-pressed="true"] { color: var(--ink); }
+  .tseg button:not([data-tag="unread"])[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .tseg button[data-tag="deep"][aria-pressed="true"] { background: var(--tag); }
+  .fav { font: 400 18px/1 var(--body); padding: 2px 6px; color: var(--ink-2); }
+  .fav[aria-pressed="true"] { color: var(--tag); }
+  .chips .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--line); }
+  .tools .end { display: flex; gap: 8px; align-items: center; }
+  .syncbtn { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 12px; color: var(--ink-2); white-space: nowrap; }
+  .syncbtn:hover { color: var(--ink); border-color: var(--ink-2); }
+  .syncbtn[data-s="pending"] { color: var(--tag); border-color: var(--tag); }
+  .syncbtn[data-s="bad"] { color: #b42318; border-color: #b42318; }
+  .tagbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; }
+  .tagbar button { border: 1px solid var(--line); border-radius: 999px; padding: 11px 4px; font: 500 11px/1 var(--mono); letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .tagbar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .tagbar button[data-tag="fav"][aria-pressed="true"], .tagbar button[data-tag="deep"][aria-pressed="true"] { background: var(--tag); border-color: var(--tag); }
+  .tokenrow { display: flex; gap: 8px; margin-top: 18px; }
+  .dlg .tokenrow input { flex: 1; min-width: 0; padding: 11px 12px; font: 400 15px/1.2 var(--mono); color: var(--ink); background: var(--ground-2);
+    border: 1px solid var(--line); border-radius: 4px; }
+  .tokenrow .go { margin: 0; flex: none; }
+  .dlg .warn { color: #b42318; }
+  .dlg .fine { margin: 18px 0 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
+  .dlg .blocks a { color: var(--tag); }
+
+  /* Card mode (phones): one paper at a time. Swipe for the next, double-tap to open, hold and drag to tag. */
+  .cards-mode .page-head { padding-top: 18px; }
+  .cards-mode .page-head h1 { font-size: 30px; }
+  .cards-mode .page-head .sub { display: none; }
+  .cards-mode .page-head .headline { font-size: 16px; }
+  .cards-mode .tools { margin-top: 16px; padding-bottom: 12px; gap: 8px; }
+  .cards-mode .search { display: none; }
+  .cards-mode .chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
+  .cards-mode .chips::-webkit-scrollbar { display: none; }
+  .cards-mode .chip { flex: none; }
+  .cards-mode .tools .end { margin-left: auto; }
+  .deck { max-width: 620px; margin: 0 auto; padding-top: 14px; }
+  .deck-head { display: flex; justify-content: space-between; gap: 12px; color: var(--mute); }
+  .deck-head .secname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dcard { margin-top: 10px; padding: 14px 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+    touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .22s ease, opacity .22s ease, box-shadow .2s; }
+  .dcard.live { transition: none; }
+  .dcard.lift { box-shadow: 0 18px 50px rgba(0, 0, 0, .22); position: relative; z-index: 20; }
+  .dcard img { pointer-events: none; -webkit-user-drag: none; }
+  .dcard .media { margin-top: 12px; aspect-ratio: 16 / 9; }
+  .dcard h3 { font-size: 21px; }
+  .dcard .tldr { display: block; -webkit-line-clamp: none; line-clamp: none; font-size: 16px; color: var(--ink); }
+  .dcard .why { margin: 12px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .dcard .why .mono { display: block; margin-bottom: 4px; color: var(--tag); font-size: 10px; }
+  .badge { display: flex; gap: 8px; color: var(--mute); font-size: 10px; }
+  .badge .st-read { color: var(--ink); }
+  .badge .st-deep, .badge .favd { color: var(--tag); }
+  .deck-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; color: var(--mute); }
+  .deck-nav button { padding: 10px 0; color: var(--ink-2); }
+  .deck-nav button:disabled { opacity: .35; cursor: default; }
+  .deck-nav .hint { font-size: 10px; text-align: center; }
+  .tray { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); background: rgba(250, 250, 250, .95); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .tray div { display: grid; place-items: center; height: 84px; border: 1px dashed var(--ink-2); border-radius: 6px; color: var(--ink-2); text-align: center; }
+  .tray div.on { background: var(--ink); border: 1px solid var(--ink); color: var(--ground); }
+  .tray div.on:is([data-zone="fav"], [data-zone="deep"]) { background: var(--tag); border-color: var(--tag); }
+  .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%);
+    padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--ground); pointer-events: none; }
+  dialog.full { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  dialog.full .dlg { max-height: none; height: 100%; padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .dlg > .media { margin: 18px 0 4px; }
+
   footer { padding: 28px var(--side) 44px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; line-height: 1.5; }
 
   /* Chinese text: looser lines and no tracking. Always-English parts (titles, authors, codes) carry lang="en". */
@@ -254,6 +326,10 @@
   <div class="tools" id="tools" role="toolbar">
     <div class="chips" id="chips"></div>
     <input class="search" id="q" type="search">
+    <div class="end">
+      <div class="seg" id="layout" role="group"><button type="button" data-layout="cards"></button><button type="button" data-layout="grid"></button></div>
+      <button class="syncbtn mono" id="sync" type="button"></button>
+    </div>
   </div>
   <div id="list"></div>
 </main>
@@ -261,6 +337,8 @@
 <footer id="foot"></footer>
 
 <dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
+<div class="tray mono" id="tray" hidden></div>
+<div class="toast mono" id="toast" role="status" hidden></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -331,6 +409,32 @@ const UI = {
       how: "This opens a GitHub issue with the form filled in. To add a PDF, attach it to the link box there. Submit the issue: Claude finds the paper and summarizes it, and a notification arrives in a few minutes.",
       go: "Continue on GitHub ↗",
     },
+    tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
+    tagsLabel: "Reading state", unfav: "Not a favorite",
+    layout: { cards: "Cards", grid: "Grid" }, layoutLabel: "Layout",
+    deck: { prev: "Prev", next: "Next", hint: "Double-tap to open · hold and drag to tag", why: "Why it matters" },
+    sync: {
+      name: "Sync",
+      status: { none: "Not connected", ok: "Synced", pending: (n) => `${n} to sync`, bad: "Token rejected", noperm: "No write access",
+        offline: "Offline", error: "Sync failed" },
+      title: "Sync tags",
+      intro: "Your tags (read, deep-read, favorite) are saved to docs/data/tags.json in this site's GitHub repo, so every device sees the same tags. The repo is public, so your tags are public too.",
+      steps: (name) => [
+        "On this device, open github.com/settings/personal-access-tokens/new and sign in.",
+        "Token name: anything, e.g. Embodied Times tags. Expiration: your choice.",
+        `Repository access: Only select repositories, then pick ${name}.`,
+        "Permissions → Repository permissions → Contents: Read and write.",
+        "Tap Generate token, copy the token and paste it below.",
+      ],
+      token: "Token", connect: "Connect", disconnect: "Disconnect this device", checking: "Checking…",
+      connected: (repo) => `Connected. Tags are written to ${repo}.`,
+      errors: { bad: "GitHub rejected this token. Check that you copied all of it.",
+        noperm: "This token cannot write to the repo. Set Contents to Read and write.",
+        norepo: "This token cannot see the repo. Pick it under Repository access.",
+        offline: "Could not reach GitHub. Try again when you are online.", error: "GitHub could not save the tags. They stay on this device and are retried." },
+      readonly: "Without a token this device shows the synced tags and keeps its own changes until you connect.",
+      privacy: (host) => `The token stays in this browser (localStorage) and is sent only to api.github.com. Any page on ${host} can read it.`,
+    },
   },
   zh: {
     html: "zh-CN", locale: "zh-CN",
@@ -392,6 +496,31 @@ const UI = {
       how: "将打开一个已填好的 GitHub issue。要添加 PDF，在那里把文件附加到链接框。提交 issue 后，Claude 会找到并总结这篇论文，几分钟后发来通知。",
       go: "在 GitHub 上提交 ↗",
     },
+    tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
+    tagsLabel: "阅读状态", unfav: "取消收藏",
+    layout: { cards: "卡片", grid: "列表" }, layoutLabel: "布局",
+    deck: { prev: "上一篇", next: "下一篇", hint: "双击展开 · 长按拖动标记", why: "意义" },
+    sync: {
+      name: "同步",
+      status: { none: "未连接", ok: "已同步", pending: (n) => `待同步 ${n}`, bad: "令牌无效", noperm: "无写入权限", offline: "离线", error: "同步失败" },
+      title: "同步标记",
+      intro: "标记（已读、已精读、收藏）保存在本站 GitHub 仓库的 docs/data/tags.json，所有设备看到的都一样。仓库是公开的，所以标记也是公开的。",
+      steps: (name) => [
+        "在这台设备上打开 github.com/settings/personal-access-tokens/new 并登录。",
+        "Token name 随意填写，例如 Embodied Times tags；Expiration 按需选择。",
+        `Repository access 选 Only select repositories，再选 ${name}。`,
+        "Permissions → Repository permissions → Contents 设为 Read and write。",
+        "点 Generate token，复制令牌，粘贴到下面。",
+      ],
+      token: "令牌", connect: "连接", disconnect: "断开这台设备", checking: "正在验证…",
+      connected: (repo) => `已连接，标记写入 ${repo}。`,
+      errors: { bad: "GitHub 拒绝了这个令牌，请确认复制完整。",
+        noperm: "这个令牌不能写入仓库，请把 Contents 设为 Read and write。",
+        norepo: "这个令牌看不到这个仓库，请在 Repository access 中选中它。",
+        offline: "连不上 GitHub，联网后再试。", error: "GitHub 没能保存标记。标记仍保存在这台设备上，稍后会重试。" },
+      readonly: "没有令牌时，这台设备只显示已同步的标记，自己的改动先留在本机，连接后再写入。",
+      privacy: (host) => `令牌只保存在这台设备的浏览器里（localStorage），只发送给 api.github.com。${host} 下的任何页面都能读到它。`,
+    },
   },
 };
 
@@ -405,7 +534,7 @@ const fmtDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString(ui
 
 let index = null, day = null, lib = null, view = "daily", byId = new Map();
 let cols = null, col = null;  // the columns index, and the open column's file (null on the columns home)
-const state = { filter: "all", q: "" };
+const state = { filter: "all", tag: null, q: "" };  // tag: null or a key of TAG_FILTERS, combined with filter
 const KINDS = ["arxiv", "pdf", "doi", "url", "title"];
 const http = (u) => (/^https?:\/\//i.test(u ?? "") ? u : null);  // a link in the data that is not http(s) is dropped
 
@@ -576,6 +705,186 @@ function columnsHome() {
 }
 const repo = () => (/^[\w.-]+\/[\w.-]+$/.test(index?.repo ?? "") ? index.repo : null);
 
+// The key a paper's tags are stored under, the same in every view: its arXiv id when it has one.
+function paperKey(p) {
+  const arxiv = view === "daily" ? p.id : p.arxiv_id;
+  return arxiv ? `arxiv:${arxiv}` : `${view === "columns" ? col.id : view}:${p.id}`;
+}
+
+// Tags live in docs/data/tags.json: {"v":1,"papers":{key:{"state":"unread|read|deep","fav":bool,"t":ISO}}}, written
+// through the GitHub Contents API with the token the reader pastes once per device. Unread and not a favorite is the
+// default and has no entry. `remote` is the file as last read; `pending` holds this device's edits that are not in it
+// yet (a default entry deletes), kept in localStorage until a write lands. Per key, the later `t` wins.
+const TAG_STATES = ["unread", "read", "deep"];
+const TAG_FILE = "docs/data/tags.json";
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const sync = { remote: {}, sha: null, pending: store.get("tags.pending") ?? {}, token: store.get("tags.token"), status: "ok", busy: false, timer: 0, read: 0 };
+
+function tagOf(key) {
+  const r = sync.remote[key], p = sync.pending[key];
+  return (p && !(r && r.t > p.t) ? p : r) ?? { state: "unread", fav: false };
+}
+
+function cleanTags(json) {
+  const out = {};
+  for (const [k, e] of Object.entries(json?.papers ?? {}))
+    if (TAG_STATES.includes(e?.state) && typeof e.fav === "boolean" && typeof e.t === "string") out[k] = { state: e.state, fav: e.fav, t: e.t };
+  return out;
+}
+
+function mergeTags(base, edits) {
+  const out = { ...base };
+  for (const [k, e] of Object.entries(edits)) {
+    if (out[k] && out[k].t > e.t) continue;
+    if (e.state === "unread" && !e.fav) delete out[k];
+    else out[k] = e;
+  }
+  return out;
+}
+
+const tagFile = (papers) => JSON.stringify({ v: 1, papers: Object.fromEntries(Object.keys(papers).sort().map((k) => [k, papers[k]])) }, null, 1) + "\n";
+const toB64 = (s) => btoa(Array.from(new TextEncoder().encode(s), (b) => String.fromCharCode(b)).join(""));
+const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+
+function gh(path, token, opts = {}) {
+  return fetch(`https://api.github.com/repos/${repo()}${path}`, {
+    cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, ...opts.headers },
+  });
+}
+
+// The file and its sha. With a token, fresh from the API; without one, the Pages copy (read-only).
+async function readRemote() {
+  if (!sync.token) return { papers: cleanTags(await getJSON("data/tags.json").catch(() => null)), sha: null };
+  const r = await gh(`/contents/${TAG_FILE}`, sync.token);
+  if (r.status === 404) return { papers: {}, sha: null };
+  if (!r.ok) throw Object.assign(new Error("GET " + r.status), { status: r.status });
+  const j = await r.json();
+  return { papers: cleanTags(JSON.parse(fromB64(j.content))), sha: j.sha };
+}
+
+async function refreshTags() {
+  try {
+    const { papers, sha } = await readRemote();
+    sync.remote = papers;
+    sync.sha = sha;
+    sync.read = Date.now();
+    for (const [k, e] of Object.entries(sync.pending)) if (papers[k] && papers[k].t >= e.t) delete sync.pending[k];
+    store.set("tags.pending", sync.pending);
+  } catch (err) {
+    sync.status = err.status === 401 ? "bad" : "offline";
+  }
+  paintTags();
+  flush();
+}
+
+function setTag(key, change) {
+  const e = { ...tagOf(key), ...change, t: new Date().toISOString() };
+  sync.pending[key] = { state: e.state, fav: e.fav, t: e.t };
+  store.set("tags.pending", sync.pending);
+  paintTags();
+  clearTimeout(sync.timer);
+  sync.timer = setTimeout(flush, 2000);  // a run of taps becomes one commit
+}
+
+// Writes the pending edits: read the file, merge, PUT with its sha. A 409 means another device wrote first: read again.
+async function flush() {
+  clearTimeout(sync.timer);
+  if (sync.busy || !sync.token || !repo() || !Object.keys(sync.pending).length) return paintSync();
+  sync.busy = true;
+  try {
+    sync.status = "error";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { papers, sha } = await readRemote();
+      const sent = { ...sync.pending };
+      const merged = mergeTags(papers, sent);
+      let newSha = sha;
+      if (tagFile(merged) !== tagFile(papers)) {
+        const n = Object.keys(sent).length;
+        const r = await gh(`/contents/${TAG_FILE}`, sync.token, { method: "PUT", body: JSON.stringify({
+          message: `tags: ${n} ${n === 1 ? "paper" : "papers"}`, content: toB64(tagFile(merged)), ...(sha ? { sha } : {}) }) });
+        if (r.status === 409 || r.status === 422) continue;
+        if (!r.ok) { sync.status = r.status === 401 ? "bad" : r.status === 403 || r.status === 404 ? "noperm" : "error"; break; }
+        newSha = (await r.json()).content.sha;
+      }
+      sync.remote = merged;
+      sync.sha = newSha;
+      for (const [k, e] of Object.entries(sent)) if (sync.pending[k]?.t === e.t) delete sync.pending[k];
+      store.set("tags.pending", sync.pending);
+      sync.status = "ok";
+      break;
+    }
+  } catch (err) {
+    sync.status = err.status === 401 ? "bad" : "offline";
+  } finally {
+    sync.busy = false;
+    paintSync();
+    if (sync.status === "ok" && Object.keys(sync.pending).length) sync.timer = setTimeout(flush, 2000);  // tapped during the write
+  }
+}
+
+// One status for the sync pill: none | ok | pending | bad | noperm | offline | error.
+function syncState() {
+  const n = Object.keys(sync.pending).length;
+  if (!sync.token) return ["none", n];
+  if (sync.status === "bad" || sync.status === "noperm") return [sync.status, n];
+  return [n ? (sync.status === "ok" ? "pending" : sync.status) : "ok", n];
+}
+
+function paintSync() {
+  const [s, n] = syncState();
+  const st = ui.sync.status;
+  const text = s === "pending" ? st.pending(n) : s === "none" && n ? `${st.none} · ${st.pending(n)}` : st[s];
+  $("sync").textContent = `${ui.sync.name} · ${text}`;
+  $("sync").dataset.s = s === "bad" || s === "noperm" ? "bad" : n ? "pending" : s;
+  $("sync").hidden = !repo();
+  if ($("sync-status")) $("sync-status").textContent = text;
+}
+
+// Every piece of tag UI is rendered from the key alone, so a change repaints them all in place.
+const ZONES = ["read", "unread", "fav", "deep"];
+const TAGUI = {
+  ctl(key) {
+    const e = tagOf(key);
+    return `<span class="tseg" role="group" aria-label="${esc(ui.tagsLabel)}">${TAG_STATES.map((s) =>
+      `<button type="button" data-tag="${s}" aria-pressed="${e.state === s}">${esc(ui.tags[s])}</button>`).join("")}</span>`
+      + `<button class="fav" type="button" data-tag="fav" aria-pressed="${e.fav}" aria-label="${esc(ui.tags.fav)}" title="${esc(ui.tags.fav)}">${e.fav ? "★" : "☆"}</button>`;
+  },
+  bar(key) {
+    const e = tagOf(key);
+    return ZONES.map((z) => `<button type="button" data-tag="${z}" aria-pressed="${z === "fav" ? e.fav : e.state === z}">${z === "fav" ? (e.fav ? "★ " : "☆ ") : ""}${esc(ui.tags[z])}</button>`).join("");
+  },
+  badge(key) {
+    const e = tagOf(key);
+    return `<span class="st-${e.state}">${esc(ui.tags[e.state])}</span>${e.fav ? `<span class="favd">★ ${esc(ui.tags.fav)}</span>` : ""}`;
+  },
+};
+const tagUI = (kind, key, cls) => `<div class="${cls}" data-tagui="${kind}" data-key="${esc(key)}">${TAGUI[kind](key)}</div>`;
+
+function paintTags() {
+  for (const el of document.querySelectorAll("[data-tagui]")) el.innerHTML = TAGUI[el.dataset.tagui](el.dataset.key);
+  if (!$("tools").hidden && V().papers().length) chips();
+  paintSync();
+}
+
+// A click on any tag button, in a card, the deck or the dialog.
+function onTagClick(e) {
+  const b = e.target.closest("[data-tag]");
+  const key = b?.closest("[data-key]")?.dataset.key;
+  if (!key) return false;
+  setTag(key, b.dataset.tag === "fav" ? { fav: !tagOf(key).fav } : { state: b.dataset.tag });
+  return true;
+}
+
+const TAG_FILTERS = {
+  unread: (p) => tagOf(paperKey(p)).state === "unread",
+  read: (p) => tagOf(paperKey(p)).state === "read",
+  deep: (p) => tagOf(paperKey(p)).state === "deep",
+  fav: (p) => tagOf(paperKey(p)).fav,
+};
+
 async function getJSON(url) {
   const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(url + " " + r.status);
@@ -592,7 +901,10 @@ async function init() {
     if (b && b.dataset.view !== view) setView(b.dataset.view);
   };
   $("add").onclick = showAdd;
-  $("dlg").onclick = (e) => { if (e.target === $("dlg") || e.target.closest("[data-close]")) $("dlg").close(); };
+  $("dlg").onclick = (e) => {
+    if (onTagClick(e)) return;
+    if (e.target === $("dlg") || e.target.closest("[data-close]")) $("dlg").close();
+  };
   $("dlg").onclose = () => setURL();
   $("notify").onclick = onNotify;
   $("day").onchange = () => loadDay($("day").value);
@@ -601,9 +913,24 @@ async function init() {
   $("q").oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); render(); };
   $("chips").onclick = (e) => {
     const b = e.target.closest("[data-f]");
-    if (b) { state.filter = b.dataset.f; render(); }
+    const tf = e.target.closest("[data-tf]");
+    if (b) state.filter = b.dataset.f;
+    else if (tf) state.tag = state.tag === tf.dataset.tf ? null : tf.dataset.tf;
+    else return;
+    render();
   };
+  $("sync").onclick = showSync;
+  $("layout").onclick = (e) => {
+    const b = e.target.closest("[data-layout]");
+    if (b) { store.set("layout", b.dataset.layout); paint(); }
+  };
+  PHONE.onchange = () => paint();
+  bindDeck();
+  window.addEventListener("online", flush);
   $("list").onclick = (e) => {
+    if (onTagClick(e)) return;
+    const st = e.target.closest("[data-step]");
+    if (st) return stepCard(Number(st.dataset.step));
     const b = e.target.closest("[data-open]");
     const c = e.target.closest("[data-col]");
     if (b) openPaper(b.dataset.open);
@@ -616,13 +943,18 @@ async function init() {
   };
   // A figure that fails to load falls back to the typographic tile.
   document.addEventListener("error", (e) => {
-    const card = e.target.tagName === "IMG" && e.target.closest(".card");
-    if (card) e.target.parentElement.outerHTML = typeTile(byId.get(card.dataset.id));
+    const card = e.target.tagName === "IMG" && e.target.closest(".card, #dlg-body");
+    if (card && byId.has(card.dataset.id)) e.target.parentElement.outerHTML = typeTile(byId.get(card.dataset.id));
   }, true);
 
   try { index = await getJSON("data/index.json"); } catch { index = null; }
   refreshPush();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshPush(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return flush();
+    refreshPush();
+    if (Date.now() - sync.read > 30000) refreshTags();
+  });
+  refreshTags();
   const params = new URLSearchParams(location.search);
   const want = params.get("date");
   if (index?.days?.length) day = await getJSON(`data/${index.days.some((d) => d.date === want) ? want : index.days[0].date}.json`);
@@ -634,6 +966,7 @@ async function setView(v, colId) {
   const moved = view !== v || col?.id !== (colId || undefined);
   view = v;
   state.filter = "all";
+  state.tag = null;
   state.q = $("q").value = "";
   if (v === "library" && !lib) {
     try { lib = await getJSON("data/library.json"); } catch { lib = { papers: [] }; }
@@ -698,6 +1031,14 @@ function paint() {
   $("q").placeholder = ui.search;
   $("q").setAttribute("aria-label", ui.searchLabel);
   $("daynav").hidden = view !== "daily" || !day;
+  $("layout").hidden = !PHONE.matches;
+  $("layout").setAttribute("aria-label", ui.layoutLabel);
+  for (const b of $("layout").children) {
+    b.textContent = ui.layout[b.dataset.layout];
+    b.setAttribute("aria-pressed", b.dataset.layout === layout());
+  }
+  document.body.classList.remove("cards-mode");
+  paintSync();
   $("back").hidden = true;
   $("h1").removeAttribute("lang");
   if (day) {
@@ -716,15 +1057,29 @@ function matchesQuery(p) {
     .join(" ").toLowerCase().includes(state.q);
 }
 
-function render() {
+// The view's filter chip and the tag chip, each as a test; a paper shows when it passes both.
+function tests() {
   const filters = V().filters();
+  return [filters, (filters.find((f) => f.key === state.filter) ?? filters[0]).test, TAG_FILTERS[state.tag] ?? (() => true)];
+}
+
+function chips() {
+  const [filters, test, tagTest] = tests();
   const pool = V().papers().filter(matchesQuery);
-  $("chips").innerHTML = filters.map((f) =>
-    `<button class="chip mono" type="button" data-f="${esc(f.key)}"${f.en ? ' lang="en"' : ""} aria-pressed="${state.filter === f.key}">${esc(f.label())} · ${pool.filter(f.test).length}</button>`).join("");
-  const test = (filters.find((f) => f.key === state.filter) ?? filters[0]).test;
+  const chip = (attr, key, label, on, n, en) =>
+    `<button class="chip mono" type="button" ${attr}="${esc(key)}"${en ? ' lang="en"' : ""} aria-pressed="${on}">${esc(label)} · ${n}</button>`;
+  $("chips").innerHTML = filters.map((f) => chip("data-f", f.key, f.label(), state.filter === f.key, pool.filter((p) => f.test(p) && tagTest(p)).length, f.en)).join("")
+    + `<span class="sep" aria-hidden="true"></span>`
+    + Object.entries(TAG_FILTERS).map(([k, f]) => chip("data-tf", k, (k === "fav" ? "★ " : "") + ui.tags[k], state.tag === k, pool.filter((p) => test(p) && f(p)).length)).join("");
+}
+
+function render() {
+  chips();
+  const [, test, tagTest] = tests();
   const sections = V().sections()
-    .map((s) => ({ ...s, papers: s.papers.filter((p) => test(p) && matchesQuery(p)) }))
+    .map((s) => ({ ...s, papers: s.papers.filter((p) => test(p) && tagTest(p) && matchesQuery(p)) }))
     .filter((s) => s.papers.length);
+  if (layout() === "cards") return renderDeck(sections);
   $("list").innerHTML = sections.length ? sections.map(section).join("") : `<p class="empty">${esc(ui.empty)}</p>`;
 }
 
@@ -743,14 +1098,23 @@ const links = (p) => V().links(p).filter(([, href]) => http(href))
 
 const myNote = (p) => (p.note ? `<p class="mynote"><span class="mono">${esc(ui.myNote)}</span>${esc(p.note)}</p>` : "");
 
+const media = (p) => (http(p.figure) ? `<div class="media fig"><img src="${esc(p.figure)}" alt="" loading="lazy"></div>` : typeTile(p));
+const shortAuthors = (p) => p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? " et al." : "");
+
+function modal(label, full = false) {
+  $("dlg").classList.toggle("full", full);
+  $("dlg").setAttribute("aria-label", label);
+  if (!$("dlg").open) $("dlg").showModal();
+}
+
 function card(p) {
-  const authors = p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? " et al." : "");
-  const media = http(p.figure) ? `<div class="media fig"><img src="${esc(p.figure)}" alt="" loading="lazy"></div>` : typeTile(p);
-  return `<article class="card" data-id="${esc(p.id)}">${media}${V().meta(p)}
+  const authors = shortAuthors(p);
+  return `<article class="card" data-id="${esc(p.id)}">${media(p)}${V().meta(p)}
     <h3 lang="en"><a href="${esc(http(p.url) ?? "#")}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
     <p class="tldr">${esc(t(p.summary, "tldr") || p.score_reason)}</p>
     <p class="auth" lang="en">${esc(authors)}</p>${myNote(p)}
     <div class="plinks"><button class="open" type="button" data-open="${esc(p.id)}">${esc(ui.open)}</button>${links(p)}</div>
+    ${tagUI("ctl", paperKey(p), "tagctl")}
   </article>`;
 }
 
@@ -759,18 +1123,230 @@ function openPaper(id) {
   if (!p) return;
   const s = p.summary;
   const blocks = s ? Object.entries(ui.blocks).map(([key, label]) => [label, t(s, key)]) : [];
+  const full = layout() === "cards";  // the card, full screen, on a phone
+  $("dlg-body").dataset.id = id;
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div>${V().meta(p)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
+    ${full ? media(p) : ""}
     <h2 lang="en"><a href="${esc(http(p.url) ?? "#")}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
     <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
+    ${tagUI("bar", paperKey(p), "tagbar")}
     ${s?.tags?.length ? `<div class="tags" lang="en">${s.tags.map((tag) => `<span class="tag mono">${esc(tag)}</span>`).join("")}</div>` : ""}
     ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     <details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>
     ${myNote(p)}<div class="plinks">${links(p)}</div>`;
-  $("dlg").setAttribute("aria-label", ui.dialog);
-  $("dlg").showModal();
+  modal(ui.dialog, full);
   $("dlg-body").scrollTop = 0;
   setURL(id);
+  if (full) showCardOf(id);
+}
+
+// Card mode, the default on a phone: one paper per card. The deck is the filtered papers in page order; the card
+// shown is remembered per view, day and column.
+const PHONE = matchMedia("(max-width: 700px), (pointer: coarse)");
+const layout = () => (PHONE.matches && store.get("layout") !== "grid" ? "cards" : "grid");
+const deck = { list: [], at: 0 };
+const deckPlace = () => `${view}:${view === "daily" ? day?.date : view === "columns" ? col?.id : ""}`;
+
+function renderDeck(sections) {
+  document.body.classList.add("cards-mode");
+  deck.list = sections.flatMap((s) => s.papers.map((p) => ({ p, sec: s.name })));
+  const i = deck.list.findIndex((x) => x.p.id === store.get("deck")?.[deckPlace()]);
+  deck.at = Math.max(i, 0);
+  $("list").innerHTML = deck.list.length ? `<div class="deck" id="deck">
+      <div class="deck-head mono"><span class="secname" id="deck-sec"></span><span id="deck-n"></span></div>
+      <article class="card dcard" id="dcard"></article>
+      <div class="deck-nav mono"><button type="button" id="deck-prev" data-step="-1">← ${esc(ui.deck.prev)}</button>
+        <span class="hint">${esc(ui.deck.hint)}</span><button type="button" id="deck-next" data-step="1">${esc(ui.deck.next)} →</button></div>
+    </div>` : `<p class="empty">${esc(ui.empty)}</p>`;
+  if (deck.list.length) paintCard(0);
+}
+
+// Paints deck.at into the card; `from` is the side the new card slides in from (-1 left, 1 right, 0 none).
+function paintCard(from) {
+  const { p, sec } = deck.list[deck.at];
+  const c = $("dcard"), s = p.summary;
+  c.dataset.id = p.id;
+  c.innerHTML = `${tagUI("badge", paperKey(p), "badge mono")}${media(p)}${V().meta(p)}
+    <h3 lang="en">${esc(p.title)}</h3>
+    <p class="tldr">${esc(t(s, "tldr") || p.score_reason)}</p>
+    ${s ? `<p class="why"><span class="mono">${esc(ui.deck.why)}</span>${esc(t(s, "why_it_matters"))}</p>` : ""}
+    <p class="auth" lang="en">${esc(shortAuthors(p))}</p>${myNote(p)}`;
+  $("deck-sec").textContent = sec;
+  $("deck-n").textContent = `${deck.at + 1} / ${deck.list.length}`;
+  $("deck-prev").disabled = deck.at === 0;
+  $("deck-next").disabled = deck.at === deck.list.length - 1;
+  store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
+  if (from) {
+    c.classList.add("live");
+    c.style.transform = `translateX(${from * 40}%)`;
+    c.style.opacity = "0";
+    c.getBoundingClientRect();
+    c.classList.remove("live");
+  }
+  c.style.transform = "";
+  c.style.opacity = "";
+}
+
+function stepCard(dir) {
+  const to = deck.at + dir;
+  if (!$("dcard") || to < 0 || to >= deck.list.length) return false;
+  deck.at = to;
+  paintCard(dir);
+  return true;
+}
+
+function showCardOf(id) {
+  const i = deck.list.findIndex((x) => x.p.id === id);
+  if (i >= 0 && $("dcard")) { deck.at = i; paintCard(0); }
+}
+
+// Gestures on the card, one pointer at a time: press → swipe (moved sideways) | scroll (moved up or down, left to the
+// browser) | drag (held still for HOLD ms, then moved to a tray zone). A tap twice within TAP2 ms opens the card.
+const G = { HOLD: 350, SLOP: 10, SWIPE: 60, FLICK: 25, FLICK_MS: 250, TAP2: 300, TAP2_PX: 30 };
+let g = null, lastTap = null;
+
+function bindDeck() {
+  const list = $("list");
+  list.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".dcard");
+    if (!card || !e.isPrimary || e.button > 0 || e.target.closest("a, button")) return;
+    g = { card, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), mode: "press" };
+    g.timer = setTimeout(startDrag, G.HOLD);
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (g.mode === "press") {
+      if (Math.hypot(dx, dy) <= G.SLOP) return;
+      clearTimeout(g.timer);
+      if (Math.abs(dy) >= Math.abs(dx)) return endGesture();  // a scroll
+      g.mode = "swipe";
+      g.card.classList.add("live");
+    }
+    if (g.mode === "swipe") g.card.style.transform = `translateX(${dx}px) rotate(${dx / 60}deg)`;
+    if (g.mode === "drag") {
+      g.card.style.transform = `translate(${dx}px, ${dy}px) scale(.86)`;
+      const z = zoneAt(e.clientX, e.clientY);
+      for (const el of $("tray").children) el.classList.toggle("on", el.dataset.zone === z);
+    }
+  });
+  window.addEventListener("pointerup", (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x;
+    if (g.mode === "press") tap(e);
+    if (g.mode === "swipe") {
+      const far = Math.abs(dx) > G.SWIPE || (Math.abs(dx) > G.FLICK && Date.now() - g.t < G.FLICK_MS);
+      if (far && stepCard(dx < 0 ? 1 : -1)) g.card = null;  // the new card is already in place
+    }
+    if (g.mode === "drag") {
+      const z = zoneAt(e.clientX, e.clientY);
+      if (z) dropOn(z);
+    }
+    endGesture();
+  });
+  window.addEventListener("pointercancel", (e) => { if (g && e.pointerId === g.id) endGesture(); });
+  // Once a swipe or drag owns the touch, the page must not scroll under it.
+  list.addEventListener("touchmove", (e) => { if (g && (g.mode === "swipe" || g.mode === "drag") && e.cancelable) e.preventDefault(); }, { passive: false });
+  list.addEventListener("contextmenu", (e) => { if (e.target.closest(".dcard")) e.preventDefault(); });
+  document.addEventListener("keydown", (e) => {
+    if (!$("dcard") || $("dlg").open || e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") stepCard(1);
+    if (e.key === "ArrowLeft") stepCard(-1);
+  });
+}
+
+function tap(e) {
+  const near = lastTap && Date.now() - lastTap.t < G.TAP2 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < G.TAP2_PX;
+  lastTap = near ? null : { t: Date.now(), x: e.clientX, y: e.clientY };
+  if (near) openPaper(g.card.dataset.id);
+}
+
+function startDrag() {
+  g.mode = "drag";
+  g.card.classList.add("live", "lift");
+  $("tray").innerHTML = ZONES.map((z) => `<div data-zone="${z}">${esc(ui.tags[z])}</div>`).join("");
+  $("tray").hidden = false;
+  navigator.vibrate?.(12);
+}
+
+function zoneAt(x, y) {
+  const el = [...$("tray").children].find((z) => { const r = z.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+  return el?.dataset.zone ?? null;
+}
+
+function dropOn(zone) {
+  const key = paperKey(deck.list[deck.at].p);
+  const fav = !tagOf(key).fav;
+  setTag(key, zone === "fav" ? { fav } : { state: zone });
+  toast(zone === "fav" && !fav ? ui.unfav : `✓ ${ui.tags[zone]}`);
+}
+
+function endGesture() {
+  clearTimeout(g.timer);
+  if (g.card) {
+    g.card.classList.remove("live", "lift");
+    g.card.style.transform = "";
+  }
+  $("tray").hidden = true;
+  g = null;
+}
+
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { $("toast").hidden = true; }, 1400);
+}
+
+// The sync dialog: status, how to make a token, and the token box.
+function showSync() {
+  const m = ui.sync, name = repo().split("/")[1];
+  const steps = m.steps(name).map((s) => esc(s).replace("github.com/settings/personal-access-tokens/new",
+    '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">$&</a>'));
+  $("dlg-body").innerHTML = `
+    <div class="dlg-top"><div class="meta mono" id="sync-status"></div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
+    <h2>${esc(m.title)}</h2>
+    <p class="note">${esc(m.intro)}</p>
+    ${sync.token
+      ? `<p class="note">${esc(m.connected(repo()))}</p><button class="go" id="tok-off" type="button">${esc(m.disconnect)}</button>`
+      : `<dl class="blocks">${steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${s}</dd></div>`).join("")}</dl>
+         <div class="tokenrow"><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="${esc(m.token)}">
+           <button class="go" id="tok-go" type="button">${esc(m.connect)}</button></div>
+         <p class="note warn" id="tok-msg" role="status"></p>
+         <p class="fine">${esc(m.readonly)}</p>`}
+    <p class="fine">${esc(m.privacy(location.host))}</p>`;
+  if (sync.token) {
+    $("tok-off").onclick = () => { sync.token = null; store.set("tags.token", null); sync.status = "ok"; showSync(); refreshTags(); };
+  } else {
+    const go = async () => {
+      const token = $("tok").value.trim();
+      if (!token) return;
+      $("tok-msg").textContent = m.checking;
+      const err = await connect(token);
+      if (err) $("tok-msg").textContent = m.errors[err];
+      else showSync();
+    };
+    $("tok-go").onclick = go;
+    $("tok").onpaste = () => setTimeout(go, 0);
+    $("tok").onkeydown = (e) => { if (e.key === "Enter") go(); };
+  }
+  modal(m.title);
+  paintSync();
+}
+
+// Checks a pasted token against the repo; keeps it only if it can push. Returns null or an error key.
+async function connect(token) {
+  const r = await gh("", token).catch(() => null);
+  if (!r) return "offline";
+  if (r.status === 401) return "bad";
+  if (!r.ok) return "norepo";
+  if (!(await r.json()).permissions?.push) return "noperm";
+  sync.token = token;
+  sync.status = "ok";
+  store.set("tags.token", token);
+  await refreshTags();
+  return null;
 }
 
 // Notifications. `push` is the one state the NOTIFY button shows and acts on:
@@ -835,8 +1411,7 @@ function showPush(kind, detail) {
     <div class="dlg-top"><div class="meta mono">${esc(ui.notifications)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2>${esc(m.title)}</h2>${body}`;
   if (kind === "on") $("copy").onclick = copySubscription;
-  $("dlg").setAttribute("aria-label", m.title);
-  $("dlg").showModal();
+  modal(m.title);
 }
 
 // Adding a paper: a GitHub issue from the add-paper form, prefilled by field id. The add-paper workflow does the rest.
@@ -863,8 +1438,7 @@ function showAdd() {
   const update = () => { $("add-go").href = issueURL($("add-link").value.trim(), $("add-note").value.trim()); };
   $("add-link").oninput = $("add-note").oninput = update;
   $("add-go").onclick = () => setTimeout(() => $("dlg").close(), 0);
-  $("dlg").setAttribute("aria-label", a.title);
-  $("dlg").showModal();
+  modal(a.title);
   $("add-link").focus();
 }
 
