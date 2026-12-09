@@ -6,8 +6,11 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 
 RSS_URL = "https://rss.arxiv.org/rss/{cats}"
+HTML_URL = "https://arxiv.org/html/{id}"
 NS = {
     "arxiv": "http://arxiv.org/schemas/atom",
     "dc": "http://purl.org/dc/elements/1.1/",
@@ -55,3 +58,40 @@ def parse_feed(xml_bytes: bytes, announce_types: list[str]) -> tuple[str | None,
             "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
         }
     return date, list(papers.values())
+
+
+class _FirstFigure(HTMLParser):
+    """Finds the src of the first non-inline <img> inside a <figure class="...ltx_figure...">."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0  # how many ltx_figure elements we are inside
+        self.src: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        a = dict(attrs)
+        if tag == "figure" and "ltx_figure" in (a.get("class") or ""):
+            self.depth += 1
+        elif tag == "img" and self.depth and self.src is None:
+            src = (a.get("src") or "").strip()
+            if src and not src.startswith("data:"):
+                self.src = src
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "figure" and self.depth:
+            self.depth -= 1
+
+
+def find_figure(arxiv_id: str) -> str | None:
+    """URL of the first figure on the paper's arXiv HTML page, or None if there is none or anything fails."""
+    try:
+        req = urllib.request.Request(HTML_URL.format(id=arxiv_id), headers={"User-Agent": "paper-digest/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            final_url = resp.geturl()
+            page = resp.read(600_000).decode("utf-8", "replace")
+        parser = _FirstFigure()
+        parser.feed(page)
+        # Resolve as a browser does: the page is served at /html/<id> and its srcs start with "<id>v1/".
+        return urljoin(final_url, parser.src) if parser.src else None
+    except Exception:
+        return None

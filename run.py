@@ -15,6 +15,7 @@ import json
 import logging
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +31,21 @@ log = logging.getLogger("digest")
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
+
+
+def build_sections(papers: list[dict], overview: dict | None) -> list[dict]:
+    """Group papers under the overview's themes; a paper goes to the first theme that lists it, the rest to the end."""
+    ranked = sorted(papers, key=lambda p: p["score"], reverse=True)
+    themes = (overview or {}).get("themes", [])
+    rest = {"name": "More papers" if overview else "Today", "description": "", "paper_ids": [p["id"] for p in ranked]}
+    placed: set[str] = set()
+    sections = []
+    for g in themes + [rest]:
+        ids = [p["id"] for p in ranked if p["id"] in g["paper_ids"] and p["id"] not in placed]
+        placed.update(ids)
+        if ids:
+            sections.append({"name": g["name"], "description": g["description"], "paper_ids": ids})
+    return sections
 
 
 def write_day(day: dict, cfg: dict) -> None:
@@ -94,11 +110,16 @@ def main() -> int:
 
     llm.summarize_papers(top, cfg)
     overview = llm.write_overview(top, total, cfg)
+    with ThreadPoolExecutor(6) as pool:
+        for p, figure in zip(top, pool.map(fetch.find_figure, [p["id"] for p in top])):
+            p["figure"] = figure
+    log.info("found figures for %d of %d papers", sum(1 for p in top if p["figure"]), len(top))
 
     day = {
         "date": date,
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "overview": overview,
+        "sections": build_sections(top, overview),
         "stats": {"total": total, "rated": len(papers), "selected": len(top)},
         "papers": top,
     }
