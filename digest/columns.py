@@ -321,16 +321,30 @@ def tier_lists(venue: dict, year: int) -> tuple[dict[str, dict], list[str]]:
 # ---------------------------------------------------------------- resolving a title to a real record
 
 
-def _arxiv_query(params: dict) -> list[dict]:
-    """arXiv API entries, at most one request every 3 seconds as arXiv asks."""
+class ArxivBusy(RuntimeError):
+    """arXiv asked us to slow down; the lookup was skipped."""
+
+
+def _arxiv_query(params: dict, patient: bool) -> list[dict]:
+    """arXiv API entries, one request at a time and at most one every 3 seconds, as arXiv asks. After a rate limit
+    arXiv gets a minute's rest: a patient lookup waits it out (and tries up to three times), any other is skipped."""
     with _arxiv_lock:
-        wait = _arxiv_last[0] + 3.1 - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            body = _get(ARXIV_API + urlencode(params))
-        finally:
-            _arxiv_last[0] = time.monotonic()
+        for attempt in range(3):
+            wait = _arxiv_last[0] - time.monotonic()
+            if wait > 3.1 and not patient:
+                raise ArxivBusy("arXiv is rate limiting")
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                body = library._get(ARXIV_API + urlencode(params))[0]
+                _arxiv_last[0] = time.monotonic() + 3.1
+                break
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 503):
+                    raise
+                _arxiv_last[0] = time.monotonic() + 60
+                if not patient or attempt == 2:
+                    raise ArxivBusy(f"arXiv answered {e.code}") from None
     out = []
     for e in ET.fromstring(body).findall("a:entry", library.ATOM):
         aid = re.sub(r"v\d+$", "", e.findtext("a:id", "", library.ATOM).rsplit("/abs/", 1)[-1])
@@ -346,12 +360,12 @@ def _arxiv_query(params: dict) -> list[dict]:
 STOPWORDS = {"and", "the", "for", "via", "with", "from", "into", "onto", "are", "can", "its", "not", "but", "you", "all"}
 
 
-def arxiv_by_title(title: str) -> dict | None:
+def arxiv_by_title(title: str, patient: bool = True) -> dict | None:
     """The arXiv paper with this title, or None. Raises when arXiv cannot be asked (rate limit, network)."""
     words = [w for w in _norm(title).split() if len(w) > 2 and w not in STOPWORDS][:8]  # arXiv matches no stopword
     if not words:
         return None
-    hits = _arxiv_query({"search_query": " AND ".join(f"ti:{w}" for w in words), "max_results": 5})
+    hits = _arxiv_query({"search_query": " AND ".join(f"ti:{w}" for w in words), "max_results": 5}, patient)
     return next((h for h in hits if library.same_title(h["title"], title)), None)
 
 
@@ -547,9 +561,9 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
     hit, checked = rec.get("arxiv"), True
     if not hit:
         try:
-            hit = arxiv_by_title(rec["title"])
+            hit = arxiv_by_title(rec["title"], patient=len(rec["abstract"]) < 200)
         except Exception as e:
-            log.info("arXiv search failed for %r: %s", rec["title"][:80], e)
+            log.info("arXiv search skipped for %r: %s", rec["title"][:80], e)
             checked = False
     abstract = rec["abstract"] or (hit or {}).get("abstract", "")
     if len(abstract) < 200:
@@ -598,9 +612,9 @@ def fill_arxiv(col: dict) -> None:
         if p.get("arxiv_id") or p.get("arxiv_checked"):
             continue
         try:
-            hit = arxiv_by_title(p["title"])
+            hit = arxiv_by_title(p["title"], patient=False)
         except Exception as e:
-            log.info("arXiv search failed again for %r: %s", p["title"][:80], e)
+            log.info("arXiv search skipped again for %r: %s", p["title"][:80], e)
             continue
         p["arxiv_checked"] = True
         if hit:
