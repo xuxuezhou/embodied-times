@@ -257,6 +257,53 @@
    }
   },
   {
+   "id": "2304.10888",
+   "added": "2026-12-09",
+   "issue": 2,
+   "source": {
+    "kind": "url",
+    "input": "https://openreview.net/forum?id=b5hiuuX1sm Learning Robust, Agile, Natural Legged Locomotion Skills in the Wild"
+   },
+   "title": "Learning Robust, Agile, Natural Legged Locomotion Skills in the Wild",
+   "authors": [
+    "Yikai Wang",
+    "Zheyuan Jiang",
+    "Jianyu Chen"
+   ],
+   "venue": "RoboLetics Workshop @ CoRL 2023",
+   "year": 2023,
+   "url": "https://openreview.net/forum?id=b5hiuuX1sm",
+   "pdf": "https://openreview.net/pdf?id=b5hiuuX1sm",
+   "code": null,
+   "project": "https://sites.google.com/view/adaptive-multiskill-locomotion",
+   "arxiv_id": "2304.10888",
+   "abstract": "Recently, reinforcement learning has become a promising and polular solution for robot legged locomotion. However, the corresponding learned gaits are in general overly conservative and unatural. In this paper, we propose a new framework for learning robust, agile and natural legged locomotion skills over challenging terrain. We incorporate an adversarial training branch based on real animal locomotion data upon a teacher-student training pipeline for robust sim-to-real transfer. Empirical results on both simulation and real world of a quadruped robot demonstrate that our proposed algorithm enables robustly traversing challenging terrains such as stairs, rocky ground and slippery floor with only proprioceptive perception. Meanwhile, using diverse gait patterns, the gaits are more agile, natural, and energy efficient compared to the baselines. Both qualitative and quantitative results are presented in this paper. Videos are at: https://sites.google.com/view/adaptive-multiskill-locomotion.",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "figure": "https://arxiv.org/html/2304.10888v3/border-2.jpeg",
+   "note": null,
+   "summary": {
+    "tldr": "Adds animal-data adversarial motion priors to teacher-student RL, giving robust, natural, energy-efficient quadruped gaits on rough terrain.",
+    "problem": "RL locomotion policies are robust thanks to sim-to-real training, but their gaits tend to be overly conservative and unnatural. Motion-prior methods give natural gaits, but they had not been made robust for challenging real-world terrain.",
+    "method": "A teacher-student pipeline trains a teacher encoder with PPO. The encoder uses privileged information (terrain heights, friction, motor stiffness) to produce a latent that conditions an MLP base policy. A student 1-D CNN learns to predict this latent from proprioceptive history alone. On top of this, an adversarial motion-prior discriminator trained on real animal locomotion data shapes the policy toward natural, varied gaits.",
+    "results": "Using only proprioception, a real quadruped crossed stairs, rocky ground and slippery floors. The authors report that its varied gaits are more agile, natural and energy-efficient than the baselines, with both qualitative and quantitative comparisons. The abstract gives no specific numbers.",
+    "why_it_matters": "It is a simple, practical recipe for combining AMP-style naturalness with robust blind sim-to-real locomotion, but it is a short workshop paper with no public code.",
+    "tags": [
+     "legged locomotion",
+     "sim-to-real",
+     "adversarial motion priors",
+     "reinforcement learning"
+    ],
+    "tldr_zh": "在 teacher-student RL 中引入基于动物数据的对抗运动先验，使四足机器人的步态鲁棒、自然又节能。",
+    "problem_zh": "RL 训练的足式运动策略借助 sim-to-real 获得了鲁棒性，但步态往往过于保守、不自然。基于运动先验的方法步态自然，却很难在复杂的真实地形上保持鲁棒。",
+    "method_zh": "采用 teacher-student 框架：teacher encoder 利用特权信息（地形高度、摩擦系数、电机刚度等）生成 latent，作为 MLP base policy 的输入，二者用 PPO 联合训练；student 用 1-D CNN 仅从本体感知历史中预测该 latent。在此之上再加一个对抗分支，即基于真实动物运动数据的 AMP 判别器，引导策略学出自然且多样的步态。",
+    "results_zh": "真实四足机器人仅依靠本体感知，就能通过楼梯、碎石地面和湿滑地板。作者称其多样化步态比 baseline 更敏捷、更自然、更节能，并给出了定性和定量对比，但摘要中没有给出具体数值。",
+    "why_it_matters_zh": "它给出了一套简单实用的思路，把 AMP 式的自然步态和鲁棒的盲走 sim-to-real 结合起来；不足在于只是篇 workshop 短文，且没有开源代码。"
+   }
+  },
+  {
    "id": "2201.08117",
    "added": "2026-12-09",
    "issue": 1,
