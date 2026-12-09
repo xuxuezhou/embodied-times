@@ -6,10 +6,12 @@ in English and Simplified Chinese from the same call, and each top paper gets th
 HTML page when it has one. The page has an EN / 中文 toggle.
 The result is published as a static page on GitHub Pages that installs as an app. Each new day arrives as a push
 notification with the headline and the top picks, and a tap opens that day. Email still works and is turned off
-in `config.yaml`.
+in `config.yaml`. Any other paper, from a link, a PDF, a DOI or just its title, can be added to a **Library** view
+with the same summary; see [Add any paper](#add-any-paper).
 
 Claude runs through **your own Claude subscription** via the Claude Code CLI (`claude -p`), not the API, the same
-way [veldr](https://github.com/davidliyutong/veldr) does. Each call is isolated: no tools, no settings, MCP
+way [veldr](https://github.com/davidliyutong/veldr) does. Each call is isolated: no tools (the library call gets web
+search and fetch only), no settings, MCP
 servers, hooks or skills, no saved session, an empty scratch directory, and a JSON schema for the reply.
 `ANTHROPIC_API_KEY` is removed from the environment, so a call can never be billed to the API by accident.
 
@@ -89,6 +91,28 @@ Paste the text of `vapid-private.pem` into the `VAPID_PRIVATE_KEY` secret, and p
 `config.yaml`. The page gets the new key with the next digest. A new pair ends every existing subscription, so
 each device taps **Notify** again.
 
+## Add any paper
+
+The page has a **Library** view next to **Daily**, and an **+ Add paper** button. The button opens a short form;
+**Continue on GitHub** opens a new issue in this repo with your link and note filled in. Submit it. The *Add paper*
+workflow reads the paper, asks Claude to identify it (venue, arXiv version, code, project page) and summarize it in
+English and Chinese, adds it to `docs/data/library.json`, sends a notification ("已收录 · <title>") that opens its
+summary, replies on the issue with the link and closes it. It takes a few minutes. If it fails, the issue stays
+open with the reason; edit the issue to try again. Submitting a paper that is already there updates it in place.
+
+What you can submit in the link box: an arXiv, OpenReview, publisher or project page link, a DOI, a direct PDF
+link, the paper's title, or a PDF file. To add a file, attach it to the link box on the GitHub page (drag it in on
+a computer; on a phone, tap the bar under the box that says *Paste, drop, or click to add files*).
+
+One-time setup: create a label named `add-paper` (*Issues → Labels → New label*, or `gh label create add-paper`).
+The issue form applies it, and the workflow uses the secrets the daily digest already has. Only issues you open
+with that label run; anyone else's issue in this public repo is ignored before any step runs.
+
+The Claude call for a paper can use WebSearch and WebFetch and no other tool, in an empty scratch directory. Its
+reply is checked before anything is written: links must be http(s), an arXiv id must match the title, and the
+summary must be complete. The issue text reaches the scripts only through environment variables. Downloads go only
+to public addresses and stop at 30 MB.
+
 ## Run by hand
 
 ```bash
@@ -98,6 +122,7 @@ sh scripts/run-local.sh                         # full run, git push, then deliv
 .venv/bin/python run.py --deliver               # resend the latest digest (push, and email if enabled)
 .venv/bin/python run.py --check                 # say whether a new day is ready to build: new=true or new=false
 .venv/bin/python run.py --resummarize           # rewrite the latest day's summaries (or --resummarize DATE)
+ISSUE_NUMBER=0 ISSUE_BODY='https://arxiv.org/abs/2612.10741' .venv/bin/python run.py --add-paper  # add one paper locally
 cd docs && python3 -m http.server               # preview the site at localhost:8000
 ```
 
