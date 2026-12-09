@@ -65,11 +65,19 @@ jobs:
           python run.py $ARGS
       - name: Commit new data
         if: steps.build.outputs.built == 'true'
+        # The add-paper workflow may push docs/data/library.json meanwhile. This run never writes that file,
+        # so rebasing onto it is always clean.
         run: |
           git config user.name "embodied-times-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
-          git diff --cached --quiet || (git commit -m "digest: $(date -u +%F)" && git push)
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "digest: $(date -u +%F)"
+          for attempt in 1 2 3; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
       - name: Deliver
         # Once per day: only after this run built it, or when asked to resend. Every channel config.yaml enables:
         # push now, email again if email.enabled is set back to true. It waits until Pages serves the new day.
