@@ -3,119 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Paper Digest</title>
+<title>Paper Digest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf9f7; --surface: #ffffff; --ink: #1c1917; --muted: #78716c; --soft: #57534e;
-    --line: #e7e5e4; --chip: #f4f1ec; --accent: #c2410c; --accent-soft: #fff1e8;
-    --serif: "Source Serif 4", Georgia, serif;
-    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151311; --surface: #1d1a17; --ink: #f2efe9; --muted: #a29b93; --soft: #c9c2b9;
-      --line: #2e2a26; --chip: #2a2622; --accent: #fb8c4f; --accent-soft: #33221a; }
+    --ground: #fafafa; --ground-2: #eeeeee; --paper: #ffffff;
+    --ink: #111111; --ink-2: #474747; --mute: #8a8a8a; --tag: #1d4ed8;
+    --grid: 60, 60, 60; --line: #c9c9c9;
+    --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+    --body: "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --gutter: clamp(16px, 4vw, 48px);
+    --side: max(var(--gutter), calc((100% - 1160px) / 2));
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  [hidden] { display: none !important; }
+  html { background: var(--ground); }
+  body {
+    margin: 0; color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip;
+    background:
+      linear-gradient(rgba(var(--grid), .11) 1px, transparent 1px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(var(--grid), .11) 1px, transparent 1px) 0 0 / 120px 120px,
+      var(--ground);
+  }
+  body:has(dialog[open]) { overflow: hidden; }
   a { color: inherit; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  :focus-visible { outline: 2px solid var(--tag); outline-offset: 3px; border-radius: 2px; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  button { appearance: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
 
-  header h1 { font: 600 34px/1.15 var(--serif); margin: 0 0 6px; letter-spacing: -0.01em; }
-  header p { color: var(--muted); margin: 0; max-width: 620px; }
+  .nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px var(--side); background: rgba(250, 250, 250, .9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .brand { font: 800 15px/1 var(--display); letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+  .daynav { display: flex; align-items: center; gap: 4px; }
+  .daynav button { padding: 10px 8px; color: var(--ink-2); white-space: nowrap; }
+  .daynav button:hover:not(:disabled) { color: var(--ink); }
+  .daynav button:disabled { color: var(--mute); opacity: .45; cursor: default; }
+  .daynav select { appearance: none; font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 30px 9px 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111' stroke-width='1.3'/%3E%3C/svg%3E") right 13px center / 9px no-repeat; }
+  .daynav select:hover { border-color: var(--ink-2); }
 
-  .daybar { display: flex; align-items: center; gap: 8px; margin: 28px 0 18px; flex-wrap: wrap; }
-  .daybar button, .daybar select { font: 500 14px var(--sans); color: var(--ink); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-  .daybar button:disabled { opacity: .35; cursor: default; }
-  .daybar .meta { color: var(--muted); font-size: 13px; margin-left: auto; }
+  main { padding: 0 var(--side) 96px; }
+  .page-head { padding-top: 64px; }
+  .page-head h1 { margin: 0; font: 800 clamp(48px, 8vw, 120px)/.88 var(--display); letter-spacing: -.05em; }
+  .page-head .sub { margin: 22px 0 0; color: var(--ink-2); max-width: 56ch; font-size: 19px; line-height: 1.45; }
+  .page-head .headline { margin: 12px 0 0; font: 600 21px/1.35 var(--body); letter-spacing: -.015em; text-wrap: balance; }
 
-  .overview { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
-  .overview h2 { font: 600 22px/1.3 var(--serif); margin: 0 0 10px; }
-  .overview p { margin: 0; color: var(--soft); }
-  .themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .theme { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 8px 12px; cursor: pointer;
-    text-align: left; font: inherit; color: inherit; max-width: 100%; }
-  .theme b { display: block; font-size: 13.5px; }
-  .theme span { font-size: 12.5px; color: var(--muted); }
-  .theme.on { border-color: var(--accent); background: var(--accent-soft); }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 40px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 9px 14px; font-variant-numeric: tabular-nums; }
+  .chip:hover { color: var(--ink); border-color: var(--ink-2); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .search { margin-left: auto; flex: 1 1 220px; max-width: 340px; background: var(--ground-2); border: 1px solid var(--line); color: var(--ink);
+    border-radius: 6px; padding: 10px 12px; font: 400 15px/1.2 var(--body); }
+  .search::placeholder { color: var(--mute); }
+  .empty { color: var(--ink-2); padding: 48px 0; margin: 0; }
 
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 22px 0 6px; }
-  .chip { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--surface); color: var(--soft);
-    border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .chip small { opacity: .65; margin-left: 4px; }
-  .search { flex: 1; min-width: 180px; font: 14px var(--sans); padding: 7px 12px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-  .active-filter { font-size: 13px; color: var(--muted); margin: 6px 0 0; min-height: 20px; }
-  .active-filter button { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; }
+  .sec { padding-top: 48px; }
+  .sec-head h2 { margin: 0; font: 800 24px/1.08 var(--display); letter-spacing: -.04em; color: var(--ink-2); text-wrap: balance; }
+  .sec-head p { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; max-width: 60ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 44px 24px; margin-top: 26px; }
+  @media (min-width: 960px) {
+    .sec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-top: 72px; }
+    .sec-head { position: sticky; top: 92px; align-self: start; }
+    .sec-head h2 { font-size: 22px; }
+    .cards { margin-top: 0; }
+  }
 
-  .paper { border-top: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: 52px 1fr; gap: 0 16px; }
-  .score { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font: 600 17px var(--sans);
-    background: var(--chip); color: var(--soft); }
-  .score.hi { background: var(--accent-soft); color: var(--accent); }
-  .venue { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
-  .paper h3 { font: 600 19px/1.35 var(--serif); margin: 0 0 4px; }
-  .paper h3 a { text-decoration: none; }
-  .paper h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-  .authors { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .tldr { margin: 0 0 8px; }
-  details { margin: 4px 0 8px; }
-  summary { cursor: pointer; color: var(--accent); font-size: 13.5px; font-weight: 500; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  details[open] summary { margin-bottom: 8px; }
-  .detail p { margin: 0 0 8px; color: var(--soft); font-size: 14.5px; }
-  .detail b { color: var(--ink); font-weight: 600; }
-  .detail .abstract { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
-  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tag { font-size: 12px; background: var(--chip); color: var(--soft); border: 0; border-radius: 999px; padding: 2px 9px; cursor: pointer; }
-  .tag:hover { color: var(--accent); }
-  .links { margin-left: auto; font-size: 13px; display: flex; gap: 12px; }
-  .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 12.5px; }
+  .card { display: flex; flex-direction: column; min-width: 0; }
+  .media { position: relative; aspect-ratio: 16 / 10; border-radius: 2px; overflow: hidden; background: var(--ground-2);
+    outline: 1px solid rgba(var(--grid), .55); outline-offset: 3px; }
+  .media.fig { background: var(--paper); }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5%; }
+  .media.type { display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; }
+  .media.type .big { font: 800 56px/.8 var(--display); letter-spacing: -.05em; text-transform: uppercase; }
+  .media.type .id { margin-top: 14px; color: var(--tag); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .media img { transition: transform .6s ease; }
+    .card:hover .media img { transform: scale(1.04); }
+  }
+  .meta { margin-top: 16px; color: var(--tag); }
+  .meta .score { color: var(--mute); }
+  .award { margin-top: 2px; color: var(--tag); }
+  .award::before { content: "★ "; }
+  .card h3 { margin: 8px 0 0; font: 700 19px/1.25 var(--display); letter-spacing: -.02em; text-wrap: pretty; }
+  .card h3 a, .dlg h2 a { text-decoration: none; }
+  .card h3 a:hover, .dlg h2 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .tldr { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .auth { margin: 8px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+  .plinks :is(a, button) { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .plinks :is(a, button):hover { color: var(--ink); }
+  .plinks .open { color: var(--tag); }
+  .plinks .open:hover { color: var(--tag); text-decoration-thickness: 2px; }
+
+  dialog { width: min(640px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(0, 0, 0, .18); }
+  dialog::backdrop { background: rgba(17, 17, 17, .42); }
+  .dlg { max-height: calc(100dvh - 50px); overflow-y: auto; padding: 26px 32px 30px; }
+  .dlg-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .dlg-top .meta { margin-top: 0; }
+  .close { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--ink-2); }
+  .close:hover { color: var(--ink); border-color: var(--ink-2); }
+  .dlg h2 { margin: 16px 0 0; font: 800 28px/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+  .dlg .authors { margin: 10px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag { font-size: 11px; letter-spacing: .06em; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; }
+  .blocks { margin: 22px 0 0; border-top: 1px solid var(--line); }
+  .blocks div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .blocks dt { color: var(--tag); font-size: 11px; padding-top: 3px; }
+  .blocks dd { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .dlg details { border-bottom: 1px solid var(--line); }
+  .dlg summary { padding: 14px 0; color: var(--ink-2); font-size: 11px; cursor: pointer; list-style: none; }
+  .dlg summary::-webkit-details-marker { display: none; }
+  .dlg summary::before { content: "+ "; }
+  .dlg details[open] summary::before { content: "− "; }
+  .dlg details p { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+  .dlg .plinks { margin-top: 18px; }
   @media (max-width: 560px) {
-    .paper { grid-template-columns: 1fr; }
-    .score { width: auto; height: auto; padding: 2px 8px; display: inline-block; margin-bottom: 6px; justify-self: start; }
-    .links { margin-left: 0; width: 100%; }
+    .dlg { padding: 22px 20px 24px; }
+    .dlg h2 { font-size: 24px; }
+    .blocks div { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  footer { padding: 28px var(--side) 44px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .search { margin-left: 0; max-width: none; }
+  }
+  @media (max-width: 520px) {
+    .daynav .w { display: none; }
+    .chips { gap: 8px; }
+    .chip { padding: 8px 11px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1 id="title">Daily Paper Digest</h1>
-    <p id="subtitle"></p>
-  </header>
-
-  <div class="daybar">
-    <button id="prev" aria-label="Previous day">←</button>
+<nav class="nav" aria-label="Digest days">
+  <a class="brand" href="./">Paper Digest</a>
+  <div class="daynav" id="daynav">
+    <button class="mono" id="prev" type="button" aria-label="Previous day">← <span class="w">Prev</span></button>
     <select id="day" aria-label="Choose day"></select>
-    <button id="next" aria-label="Next day">→</button>
-    <span class="meta" id="meta"></span>
+    <button class="mono" id="next" type="button" aria-label="Next day"><span class="w">Next</span> →</button>
   </div>
+</nav>
 
-  <section class="overview" id="overview" hidden>
-    <h2 id="headline"></h2>
-    <p id="ovtext"></p>
-    <div class="themes" id="themes"></div>
-  </section>
+<main>
+  <header class="page-head">
+    <h1 id="h1">&nbsp;</h1>
+    <p class="sub" id="sub"></p>
+    <p class="headline" id="headline" hidden></p>
+  </header>
+  <div class="tools" id="tools" role="toolbar" aria-label="Filter papers">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="q" type="search" placeholder="Search title, author, TL;DR, tag" aria-label="Search papers">
+  </div>
+  <div id="list"></div>
+</main>
 
-  <div class="controls" id="cats"></div>
-  <div class="controls"><input class="search" id="q" type="search" placeholder="Search titles, authors, summaries…"></div>
-  <div class="active-filter" id="active"></div>
+<footer>Papers from the arXiv RSS feed, rated and summarized by Claude. Summaries are generated from abstracts and can be wrong: check the paper.</footer>
 
-  <main id="list"></main>
-  <footer>Papers from the arXiv RSS feed, rated and summarized by Claude. Summaries are generated from abstracts and can be wrong: check the paper.</footer>
-</div>
+<dialog id="dlg" aria-label="Paper summary"><div class="dlg" id="dlg-body"></div></dialog>
 
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", opts);
 
-let index = null, day = null;
-const state = { cat: "all", q: "", theme: null, tag: null };
+let index = null, day = null, byId = new Map(), filters = [];
+const state = { filter: "all", q: "" };
 
 async function getJSON(url) {
   const r = await fetch(url, { cache: "no-cache" });
@@ -124,114 +184,134 @@ async function getJSON(url) {
 }
 
 async function init() {
-  try { index = await getJSON("data/index.json"); }
-  catch { $("list").innerHTML = '<p class="empty">No digest yet. The first one appears after the daily job runs.</p>'; return; }
-  document.title = index.title;
-  $("title").textContent = index.title;
-  $("subtitle").textContent = index.subtitle;
-  $("day").innerHTML = index.days.map((d) => `<option value="${d.date}">${fmtDate(d.date)}</option>`).join("");
+  try { index = await getJSON("data/index.json"); } catch { index = null; }
+  if (!index?.days?.length) {
+    $("h1").textContent = "No digest yet";
+    $("sub").textContent = "The first one appears after the daily job runs.";
+    $("daynav").hidden = $("tools").hidden = true;
+    return;
+  }
+  filters = [
+    { key: "all", label: "All", test: () => true },
+    ...index.categories.map((c) => ({ key: c, label: c, test: (p) => p.categories.includes(c) })),
+    { key: "must", label: "★ Must read", test: (p) => p.score >= 8 },
+  ];
+  $("day").innerHTML = index.days.map((d) =>
+    `<option value="${esc(d.date)}">${esc(fmtDate(d.date, { month: "short", day: "numeric", year: "numeric" }).toUpperCase())}</option>`).join("");
   $("day").onchange = () => loadDay($("day").value);
   $("prev").onclick = () => step(1);
   $("next").onclick = () => step(-1);
   $("q").oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); render(); };
-  const want = new URLSearchParams(location.search).get("date");
-  loadDay(index.days.some((d) => d.date === want) ? want : index.days[0]?.date);
+  $("chips").onclick = (e) => {
+    const b = e.target.closest("[data-f]");
+    if (b) { state.filter = b.dataset.f; render(); }
+  };
+  $("list").onclick = (e) => {
+    const b = e.target.closest("[data-open]");
+    if (b) openPaper(b.dataset.open);
+  };
+  $("dlg").onclick = (e) => { if (e.target === $("dlg") || e.target.closest("[data-close]")) $("dlg").close(); };
+  $("dlg").onclose = () => setURL();
+  // A figure that fails to load falls back to the typographic tile.
+  document.addEventListener("error", (e) => {
+    const card = e.target.tagName === "IMG" && e.target.closest(".card");
+    if (card) e.target.parentElement.outerHTML = typeTile(byId.get(card.dataset.id));
+  }, true);
+
+  const params = new URLSearchParams(location.search);
+  const want = params.get("date");
+  await loadDay(index.days.some((d) => d.date === want) ? want : index.days[0].date);
+  if (params.get("open")) openPaper(params.get("open"));
 }
 
-function fmtDate(iso) {
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-}
 function step(dir) {
   const i = index.days.findIndex((d) => d.date === day.date) + dir;
   if (i >= 0 && i < index.days.length) loadDay(index.days[i].date);
 }
 
+function setURL(open) {
+  const q = new URLSearchParams({ date: day.date });
+  if (open) q.set("open", open);
+  history.replaceState(null, "", "?" + q);
+}
+
 async function loadDay(date) {
-  if (!date) return;
   day = await getJSON(`data/${date}.json`);
-  Object.assign(state, { cat: "all", theme: null, tag: null });
-  $("day").value = date;
+  byId = new Map(day.papers.map((p) => [p.id, p]));
   const i = index.days.findIndex((d) => d.date === date);
+  $("day").value = date;
   $("prev").disabled = i >= index.days.length - 1;
   $("next").disabled = i <= 0;
-  history.replaceState(null, "", "?date=" + date);
-  $("meta").textContent = `${day.stats.selected} of ${day.stats.total} papers`;
-
-  const ov = day.overview;
-  $("overview").hidden = !ov;
-  if (ov) {
-    $("headline").textContent = ov.headline;
-    $("ovtext").textContent = ov.overview;
-  }
+  setURL();
+  const short = fmtDate(date, { month: "short", day: "numeric" });
+  document.title = `${short} · Paper Digest`;
+  $("h1").textContent = short;
+  $("sub").textContent = `${day.stats.selected} of ${day.stats.total.toLocaleString("en-US")} new arXiv papers in robotics, ML, vision and language. Picked and summarized by Claude.`;
+  $("headline").textContent = day.overview?.headline || "";
+  $("headline").hidden = !day.overview?.headline;
   render();
 }
 
-function matches(p, opts = {}) {
-  if (!opts.ignoreCat && state.cat !== "all" && !p.categories.includes(state.cat)) return false;
-  if (state.theme && !state.theme.paper_ids.includes(p.id)) return false;
-  if (state.tag && !(p.summary?.tags || []).includes(state.tag)) return false;
-  if (state.q) {
-    const s = p.summary || {};
-    const hay = [p.title, p.authors.join(" "), p.abstract, s.tldr, s.method, (s.tags || []).join(" ")].join(" ").toLowerCase();
-    if (!hay.includes(state.q)) return false;
-  }
-  return true;
+function matchesQuery(p) {
+  if (!state.q) return true;
+  const s = p.summary || {};
+  return [p.title, p.authors.join(" "), s.tldr, (s.tags || []).join(" ")].join(" ").toLowerCase().includes(state.q);
 }
 
 function render() {
-  // themes
-  $("themes").innerHTML = (day.overview?.themes || []).map((t, i) =>
-    `<button class="theme ${state.theme === t ? "on" : ""}" data-i="${i}"><b>${esc(t.name)} · ${t.paper_ids.length}</b><span>${esc(t.description)}</span></button>`).join("");
-  $("themes").querySelectorAll(".theme").forEach((b) => b.onclick = () => {
-    const t = day.overview.themes[+b.dataset.i];
-    state.theme = state.theme === t ? null : t; render();
-  });
-
-  // category chips (counts reflect the other active filters)
-  const pool = day.papers.filter((p) => matches(p, { ignoreCat: true }));
-  const cats = ["all", ...index.categories];
-  $("cats").innerHTML = cats.map((c) => {
-    const n = c === "all" ? pool.length : pool.filter((p) => p.categories.includes(c)).length;
-    return `<button class="chip ${state.cat === c ? "on" : ""}" data-c="${c}">${c === "all" ? "All" : c}<small>${n}</small></button>`;
-  }).join("");
-  $("cats").querySelectorAll(".chip").forEach((b) => b.onclick = () => { state.cat = b.dataset.c; render(); });
-
-  const bits = [];
-  if (state.theme) bits.push(`theme “${esc(state.theme.name)}”`);
-  if (state.tag) bits.push(`tag “${esc(state.tag)}”`);
-  $("active").innerHTML = bits.length ? `Showing ${bits.join(" and ")} <button id="clear">clear</button>` : "";
-  if (bits.length) $("clear").onclick = () => { state.theme = null; state.tag = null; render(); };
-
-  const shown = day.papers.filter((p) => matches(p));
-  $("list").innerHTML = shown.length ? shown.map(card).join("")
+  const pool = day.papers.filter(matchesQuery);
+  $("chips").innerHTML = filters.map((f) =>
+    `<button class="chip mono" type="button" data-f="${esc(f.key)}" aria-pressed="${state.filter === f.key}">${esc(f.label)} · ${pool.filter(f.test).length}</button>`).join("");
+  const test = filters.find((f) => f.key === state.filter).test;
+  const sections = day.sections
+    .map((s) => ({ ...s, papers: s.paper_ids.map((id) => byId.get(id)).filter((p) => p && test(p) && matchesQuery(p)) }))
+    .filter((s) => s.papers.length);
+  $("list").innerHTML = sections.length ? sections.map(section).join("")
     : '<p class="empty">No papers match. Clear the search or pick another filter.</p>';
-  $("list").querySelectorAll(".tag").forEach((b) => b.onclick = () => { state.tag = b.dataset.t; render(); scrollTo({ top: 0, behavior: "smooth" }); });
 }
 
+const section = (s) => `<section class="sec" aria-label="${esc(s.name)}">
+  <header class="sec-head"><h2>${esc(s.name)}</h2>${s.description ? `<p>${esc(s.description)}</p>` : ""}</header>
+  <div class="cards">${s.papers.map(card).join("")}</div>
+</section>`;
+
+const typeTile = (p) => `<div class="media type"><div class="big">${esc(p.categories[0])}</div><div class="mono id">${esc(p.id)}</div></div>`;
+
+function meta(p) {
+  const bits = [p.categories[0], p.id, ...(p.announce_type === "cross" ? ["Cross-list"] : [])].join(" · ");
+  if (p.score >= 8) return `<div class="meta mono">${esc(bits)}</div><div class="award mono">Must read · ${p.score}/10</div>`;
+  return `<div class="meta mono">${esc(bits)}<span class="score"> · ${p.score}/10</span></div>`;
+}
+
+const links = (p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener">Abs ↗</a><a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>`;
+
 function card(p) {
-  const s = p.summary;
-  const authors = p.authors.slice(0, 6).join(", ") + (p.authors.length > 6 ? ", et al." : "");
-  const detail = s ? `
-    <p><b>Problem.</b> ${esc(s.problem)}</p>
-    <p><b>Method.</b> ${esc(s.method)}</p>
-    <p><b>Results.</b> ${esc(s.results)}</p>
-    <p><b>Why it matters.</b> ${esc(s.why_it_matters)}</p>` : "";
-  return `<article class="paper">
-    <div class="score ${p.score >= 8 ? "hi" : ""}" title="${esc(p.score_reason)}">${p.score}</div>
-    <div>
-      <div class="venue">${esc(p.categories.slice(0, 3).join(" · "))}${p.announce_type === "cross" ? " · cross-list" : ""} · ${esc(p.id)}</div>
-      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
-      <div class="authors">${esc(authors)}</div>
-      <p class="tldr">${esc(s?.tldr || p.score_reason)}</p>
-      <details><summary>Summary &amp; abstract</summary>
-        <div class="detail">${detail}<p class="abstract">${esc(p.abstract)}</p></div>
-      </details>
-      <div class="row">
-        ${(s?.tags || []).map((t) => `<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
-        <span class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">arXiv ↗</a><a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a></span>
-      </div>
-    </div>
+  const authors = p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? " et al." : "");
+  const media = p.figure ? `<div class="media fig"><img src="${esc(p.figure)}" alt="" loading="lazy"></div>` : typeTile(p);
+  return `<article class="card" data-id="${esc(p.id)}">${media}${meta(p)}
+    <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+    <p class="tldr">${esc(p.summary?.tldr || p.score_reason)}</p>
+    <p class="auth">${esc(authors)}</p>
+    <div class="plinks"><button class="open" type="button" data-open="${esc(p.id)}">Summary</button>${links(p)}</div>
   </article>`;
+}
+
+function openPaper(id) {
+  const p = byId.get(id);
+  if (!p) return;
+  const s = p.summary;
+  const blocks = s ? [["Problem", s.problem], ["Method", s.method], ["Results", s.results], ["Why it matters", s.why_it_matters]] : [];
+  $("dlg-body").innerHTML = `
+    <div class="dlg-top"><div>${meta(p)}</div><button class="close mono" type="button" data-close>Close ✕</button></div>
+    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
+    <p class="authors">${esc(p.authors.join(", "))}</p>
+    ${s?.tags?.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag mono">${esc(t)}</span>`).join("")}</div>` : ""}
+    ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+    <details${s ? "" : " open"}><summary class="mono">Abstract</summary><p>${esc(p.abstract)}</p></details>
+    <div class="plinks">${links(p)}</div>`;
+  $("dlg").showModal();
+  $("dlg-body").scrollTop = 0;
+  setURL(id);
 }
 
 init();
