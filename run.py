@@ -56,7 +56,8 @@ def pending(xml: bytes, cfg: dict, force: bool = False) -> tuple[str, list[dict]
         log.info("%s already built; nothing to do (use --force to rebuild)", date)
         return None
     if not fetch.settled(xml):
-        log.info("%s: arXiv is still filling the feed; the next check builds it", date)
+        log.info("%s: the feed is under %d minutes old and arXiv may still be filling it; a later check builds it",
+                 date, fetch.SETTLE.total_seconds() // 60)
         return None
     return date, papers
 
