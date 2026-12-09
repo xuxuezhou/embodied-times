@@ -191,7 +191,7 @@
   @media (max-width: 760px) {
     .search { margin-left: 0; max-width: none; }
   }
-  @media (max-width: 990px) {
+  @media (max-width: 1040px) {
     /* One row stops fitting here: the masthead, view and language on top, the day and actions under them. */
     .nav { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 6px 8px; padding-block: 10px 8px;
       grid-template-areas: "brand views . . lang" "day day . add notify"; }
@@ -202,15 +202,22 @@
     .notify { grid-area: notify; }
     .daynav { grid-area: day; justify-self: start; margin-left: -8px; }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     /* A phone: the masthead and language, then the view and actions, then the day. */
     .nav { grid-template-areas: "brand brand . . lang" "views views . add notify" "day day day day day"; }
     .nav:has(#daynav[hidden]) { grid-template-areas: "brand brand . . lang" "views views . add notify"; }
+  }
+  @media (max-width: 460px) {
+    /* Three view pills and two actions share the second row. */
+    .views button { padding: 7px 7px; letter-spacing: .02em; }
+    :is(.notify, .add) { padding: 9px 9px; letter-spacing: .02em; }
+    .nav { column-gap: 5px; }
   }
   @media (max-width: 420px) { .add .w { display: none; } }
   @media (max-width: 360px) {
     .nav { column-gap: 4px; }
     .add .w1 { display: none; }
+    .views button { padding: 7px 5px; }
   }
   @media (max-width: 520px) {
     .daynav .w { display: none; }
