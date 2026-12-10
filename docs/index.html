@@ -253,6 +253,24 @@
   @keyframes pop { 15% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(.95); }
     45%, 75% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
   .pop.off { color: var(--mute); }
+  .chat { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .chat h3 { margin: 0 0 10px; color: var(--tag); font-size: 11px; }
+  .chat .msgs { display: grid; gap: 10px; }
+  .chat .msg { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere;
+    user-select: text; -webkit-user-select: text; }
+  .chat .msg.me { justify-self: end; background: var(--ink); color: var(--ground); border-bottom-right-radius: 4px; }
+  .chat .msg.ai { justify-self: start; background: var(--ground-2); color: var(--ink); border-bottom-left-radius: 4px; }
+  .chat .msg p { margin: 0; } .chat .msg p + p, .chat .msg ul { margin-top: 8px; }
+  .chat .msg ul { margin-bottom: 0; padding-left: 18px; }
+  .chat .msg code { font: 400 13px/1.4 var(--mono); }
+  .chat .msg a { color: inherit; }
+  .chat .msg.wait { color: var(--mute); background: none; padding-left: 0; font-size: 13px; }
+  .chat form { display: flex; gap: 8px; align-items: end; margin-top: 12px; }
+  .chat textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 160px; padding: 11px 12px; resize: none; font: 400 16px/1.4 var(--body);
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; user-select: text; -webkit-user-select: text; }
+  .chat form .go { margin: 0; flex: none; }
+  .chat .fine { margin: 8px 0 0; color: var(--mute); font-size: 12px; }
+  .dcard:not(.full) .cbody > .chat { display: none; }
   .fav.bounce { animation: bounce .45s ease; }
   @keyframes bounce { 40% { transform: scale(1.45); } 70% { transform: scale(.9); } }
   .dcard img { pointer-events: none; -webkit-user-drag: none; }
@@ -421,6 +439,10 @@ const UI = {
     prev: "Prev", next: "Next", prevLabel: "Previous day", nextLabel: "Next day", chooseDay: "Choose day",
     all: "All", topPicks: "Top picks", topPick: "Top pick", open: "Summary", close: "Close", dialog: "Paper summary",
     blocks: { problem: "Problem", method: "Method", results: "Results", why_it_matters: "Why it matters" }, abstract: "Abstract",
+    chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", send: "Send", you: "You", claude: "Claude",
+      thinking: "Claude is reading and thinking… about a minute", notoken: "Connect a token in Settings (with Issues: Read and write) to discuss papers here.",
+      loading: "Loading the conversation…", failed: "Could not reach GitHub. Try again.", noissue: "This token cannot open issues. Add Issues: Read and write to it.",
+      slow: "No answer yet. It may still come; reopen the paper later.", public: "The conversation is saved as an issue in the public repo." },
     notifications: "Notifications",
     step: (n) => `Step ${n}`, copy: "Copy", copied: "Copied",
     push: {
@@ -535,6 +557,10 @@ const UI = {
     prev: "上一期", next: "下一期", prevLabel: "上一期", nextLabel: "下一期", chooseDay: "选择日期",
     all: "全部", topPicks: "精选", topPick: "精选", open: "总结", close: "关闭", dialog: "论文总结",
     blocks: { problem: "问题", method: "方法", results: "结果", why_it_matters: "意义" }, abstract: "摘要",
+    chat: { title: "和 Claude 讨论", placeholder: "关于这篇论文，问点什么…", send: "发送", you: "你", claude: "Claude",
+      thinking: "Claude 正在读论文、思考…约一分钟", notoken: "在设置里连接令牌（需要 Issues: Read and write）后，就能在这里讨论论文。",
+      loading: "正在加载对话…", failed: "连不上 GitHub，请重试。", noissue: "这个令牌不能创建 issue，请给它加上 Issues: Read and write。",
+      slow: "还没有回答，可能稍后才到，过会儿再打开这篇论文看看。", public: "对话以 issue 的形式保存在公开仓库里。" },
     notifications: "通知",
     step: (n) => `第 ${n} 步`, copy: "复制", copied: "已复制",
     push: {
@@ -1102,7 +1128,7 @@ const TAP = { MS: 300, PX: 40 };
 let lastTap = null;
 function cardTap(e) {
   const card = e.target.closest(".dcard");
-  if (!card || e.target.closest("a, button, input, textarea, select, summary, details, [data-topic]")) return false;
+  if (!card || e.target.closest("a, button, input, textarea, select, summary, details, [data-topic], .chat")) return false;
   const now = Date.now(), prev = lastTap;
   if (prev && now - prev.t < TAP.MS && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < TAP.PX) {
     clearTimeout(prev.timer);
@@ -1194,7 +1220,7 @@ async function init() {
   };
   $("layout").onclick = (e) => {
     const b = e.target.closest("[data-layout]");
-    if (b) { store.set("layout", b.dataset.layout); paint(); }
+    if (b) { phoneLayout = b.dataset.layout; paint(); }
   };
   PHONE.onchange = () => paint();
   bindSwipes();
@@ -1204,7 +1230,7 @@ async function init() {
     const lb = e.target.closest(".deckbar [data-lang]");
     if (lb) return setLang(lb.dataset.lang);
     if (cardTap(e)) return;
-    if (e.target.closest("[data-menu]")) { store.set("layout", "grid"); window.scrollTo(0, 0); return paint(); }
+    if (e.target.closest("[data-menu]")) { phoneLayout = "grid"; window.scrollTo(0, 0); return paint(); }
     const st = e.target.closest("[data-step]");
     if (st) return $("dcard").classList.contains("full") ? stepCard(Number(st.dataset.step)) : flyCard(Number(st.dataset.step));
     if (e.target.closest("[data-shut]")) return setFull(false);
@@ -1429,7 +1455,7 @@ function card(p) {
 function openPaper(id) {
   if (showCardOf(id)) return;  // card mode: the card already holds the whole summary
   if (PHONE.matches && byId.has(id)) {  // the phone's grid page: back to the cards, at this paper
-    store.set("layout", "cards");
+    phoneLayout = "cards";
     store.set("deck", { ...store.get("deck"), [deckPlace()]: id });
     return paint();
   }
@@ -1448,17 +1474,163 @@ function openPaper(id) {
     ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     <details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>
     ${myNote(p)}<div class="plinks">${links(p)}</div>
-    ${topicUI("rel", paperKey(p), "related")}`;
+    ${topicUI("rel", paperKey(p), "related")}
+    ${chatUI(p)}`;
   modal(ui.dialog);
+  loadChat($("dlg-body").querySelector(".chat"));
   $("dlg-body").scrollTop = 0;
   setURL(id);
 }
 
-// Card mode, the default on a phone: one paper per screen. The deck is the filtered papers in page order; the card
+// Discussing a paper with Claude. One issue per paper, label paper-chat, title "Chat: <title> [<key>]": its body is
+// the first question and the paper's details; later questions are comments. The paper-chat workflow answers each
+// as a comment by its bot, in about a minute; the page polls the comments until the answer is there.
+const CHAT = { POLL_MS: 6000, GIVE_UP_MS: 8 * 60 * 1000 };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const chats = new Map();  // key -> { issue, msgs: [{ me, text }], waiting }
+
+function chatUI(p) {
+  const c = ui.chat, key = paperKey(p);
+  return `<section class="chat" data-chatkey="${esc(key)}" data-id="${esc(p.id)}"><h3 class="mono">${esc(c.title)}</h3><div class="msgs"></div>
+    ${sync.token && repo()
+      ? `<form><textarea rows="1" placeholder="${esc(c.placeholder)}" enterkeyhint="send"></textarea><button class="go" type="submit">${esc(c.send)}</button></form>
+         <p class="fine">${esc(c.public)}</p>`
+      : `<p class="fine">${esc(c.notoken)}</p>`}</section>`;
+}
+
+// A little Markdown: paragraphs, "- " lists, **bold**, `code` and http(s) links, all escaped first.
+function md(text) {
+  const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return text.trim().split(/\n{2,}/).map((para) => {
+    const lines = para.split("\n");
+    return lines.every((l) => /^\s*[-*] /.test(l))
+      ? `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`
+      : `<p>${lines.map(inline).join("<br>")}</p>`;
+  }).join("");
+}
+
+const stripMarks = (t) => t.replace(/<!--[\s\S]*?-->/g, "").replace(/<details>[\s\S]*<\/details>/, "").trim();
+
+function paintChat(box, note) {
+  const st = chats.get(box.dataset.chatkey), c = ui.chat;
+  box.querySelector(".msgs").innerHTML = (st?.msgs ?? []).map((m) => `<div class="msg ${m.me ? "me" : "ai"}">${m.me ? esc(m.text).replace(/\n/g, "<br>") : md(m.text)}</div>`).join("")
+    + (note ? `<div class="msg wait mono">${esc(note)}</div>` : st?.waiting ? `<div class="msg wait mono">${esc(c.thinking)}</div>` : "");
+}
+
+async function findChatIssue(key) {
+  const known = store.get("chat.issues")?.[key];
+  if (known) return known;
+  for (let page = 1; page < 20; page++) {
+    const r = await gh(`/issues?labels=paper-chat&state=all&per_page=100&page=${page}`, sync.token);
+    if (!r.ok) throw new Error(r.status);
+    const list = await r.json();
+    const hit = list.find((i) => i.title.endsWith(`[${key}]`));
+    if (hit) { store.set("chat.issues", { ...store.get("chat.issues"), [key]: hit.number }); return hit.number; }
+    if (list.length < 100) return null;
+  }
+  return null;
+}
+
+async function fetchChat(key) {
+  const st = chats.get(key);
+  const [ir, cr] = await Promise.all([gh(`/issues/${st.issue}`, sync.token), gh(`/issues/${st.issue}/comments?per_page=100`, sync.token)]);
+  if (!ir.ok || !cr.ok) throw new Error(ir.status + " " + cr.status);
+  const issue = await ir.json(), comments = await cr.json();
+  st.msgs = [{ me: true, text: stripMarks(issue.body ?? "") }, ...comments.map((x) => ({ me: x.user?.type !== "Bot", text: stripMarks(x.body ?? "") }))]
+    .filter((m) => m.text);
+  st.waiting = st.msgs.length > 0 && st.msgs.at(-1).me;
+}
+
+async function loadChat(box) {
+  if (!box || !sync.token || !repo()) return;
+  const key = box.dataset.chatkey;
+  bindChat(box);
+  if (!chats.has(key)) {
+    chats.set(key, { issue: null, msgs: [], waiting: false });
+    paintChat(box, ui.chat.loading);
+    try {
+      chats.get(key).issue = await findChatIssue(key);
+      if (chats.get(key).issue) await fetchChat(key);
+    } catch { chats.delete(key); return paintChat(box, ui.chat.failed); }
+  }
+  paintChat(box);
+  if (chats.get(key).waiting) pollChat(key);
+}
+
+const liveBoxes = (key) => [...document.querySelectorAll(".chat")].filter((b) => b.dataset.chatkey === key);
+
+async function pollChat(key) {
+  const st = chats.get(key);
+  if (st.polling) return;
+  st.polling = true;
+  const start = Date.now();
+  while (st.waiting && Date.now() - start < CHAT.GIVE_UP_MS) {
+    await sleep(CHAT.POLL_MS);
+    if (!liveBoxes(key).length) break;  // the paper was closed; reopening it polls again
+    try { await fetchChat(key); } catch {}
+    liveBoxes(key).forEach((b) => paintChat(b));
+  }
+  st.polling = false;
+  if (st.waiting && liveBoxes(key).length) liveBoxes(key).forEach((b) => paintChat(b, ui.chat.slow));
+}
+
+function bindChat(box) {
+  const form = box.querySelector("form");
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = "1";
+  const ta = form.querySelector("textarea");
+  ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
+  ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !PHONE.matches) { e.preventDefault(); form.requestSubmit(); } };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = ta.value.trim(), key = box.dataset.chatkey, st = chats.get(key);
+    if (!text || !st || st.sending) return;
+    st.sending = true;
+    form.querySelector("button").disabled = true;
+    const p = byId.get(box.dataset.id);
+    let r;
+    try {
+      r = st.issue
+        ? await gh(`/issues/${st.issue}/comments`, sync.token, { method: "POST", body: JSON.stringify({ body: text }) })
+        : await gh("/issues", sync.token, { method: "POST", body: JSON.stringify({ title: chatTitle(p, key), body: chatBody(text, p, key), labels: ["paper-chat"] }) });
+    } catch { r = null; }
+    st.sending = false;
+    form.querySelector("button").disabled = false;
+    if (!r?.ok) return paintChat(box, r && (r.status === 403 || r.status === 404) ? ui.chat.noissue : ui.chat.failed);
+    if (!st.issue) {
+      st.issue = (await r.json()).number;
+      store.set("chat.issues", { ...store.get("chat.issues"), [key]: st.issue });
+    }
+    ta.value = "";
+    ta.style.height = "";
+    st.msgs.push({ me: true, text });
+    st.waiting = true;
+    liveBoxes(key).forEach((b) => paintChat(b));
+    pollChat(key);
+  };
+}
+
+function chatTitle(p, key) {
+  const title = p?.title ?? key;
+  return `Chat: ${title.length > 80 ? title.slice(0, 79) + "…" : title} [${key}]`;
+}
+
+// The first question, then the paper for Claude: what the page knows of it, in both languages where it has them.
+function chatBody(text, p, key) {
+  const s = p?.summary ?? {};
+  const rows = [["Title", p?.title], ["Authors", p?.authors?.join(", ")], ["Link", http(p?.url)], ["Venue", p?.venue],
+    ["TL;DR", s.tldr], ...Object.keys(ui.blocks).map((k) => [k, s[k]]), ["Abstract", p?.abstract]].filter(([, v]) => v);
+  return `${text}\n\n<details><summary>Paper</summary>\n\n<!-- paper:${key} -->\n${rows.map(([k, v]) => `**${k}:** ${v}`).join("\n\n")}\n</details>`;
+}
+
+// Card mode, on a phone: one paper per screen. The deck is the filtered papers in page order; the card
 // shown is remembered per view, day and column. The bar's menu is the grid page (views, day, filters, every paper);
 // a paper tapped there, or the layout switch, comes back to the cards, the filters applied.
 const PHONE = matchMedia("(max-width: 700px), (pointer: coarse)");
-const layout = () => (PHONE.matches && store.get("layout") !== "grid" ? "cards" : "grid");
+// A phone opens on the grid page (the menu); the cards are a mode it enters from there and is not remembered.
+let phoneLayout = "grid";
+const layout = () => (PHONE.matches && phoneLayout === "cards" ? "cards" : "grid");
 const deck = { list: [], at: 0 };
 const deckPlace = () => `${view}:${view === "daily" ? day?.date : view === "columns" ? col?.id : view === "topics" ? topic?.id : ""}`;
 
@@ -1498,6 +1670,7 @@ function paintCard(from) {
       <div class="plinks">${links(p)}</div>
       ${topicUI("rel", paperKey(p), "related")}
       ${p.abstract ? `<details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>` : ""}
+      ${chatUI(p)}
       <p class="hint mono">${esc(ui.deck.hint)}</p></div>
     ${tagUI("ctl", paperKey(p), "tagctl cfoot")}`;
   store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
@@ -1505,6 +1678,7 @@ function paintCard(from) {
   c.style.transform = c.style.opacity = "";
   if (from) { c.classList.remove("rise"); c.getBoundingClientRect(); c.classList.add("rise"); }
   $("dcard").querySelector(".cbody").scrollTop = 0;
+  if (c.classList.contains("full")) loadChat(c.querySelector(".chat"));
 }
 
 // The card flies off to the side it was swiped to (dir 1: left, the next card), then the next one rises from behind.
@@ -1522,7 +1696,7 @@ function flyCard(dir, dx = 0) {
 function setFull(on) {
   const c = $("dcard");
   if (!c || on === c.classList.contains("full")) return;
-  if (on) { c.classList.add("full"); c.querySelector(".cbody").scrollTop = 0; return; }
+  if (on) { c.classList.add("full"); c.querySelector(".cbody").scrollTop = 0; loadChat(c.querySelector(".chat")); return; }
   c.classList.add("closing");
   setTimeout(() => { c.classList.remove("full", "closing"); c.style.transform = ""; c.querySelector(".cbody").scrollTop = 0; }, 200);
 }

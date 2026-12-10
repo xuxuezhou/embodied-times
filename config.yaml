@@ -42,6 +42,11 @@ library:
   model: opus                     # identifies the paper with web search, then summarizes it from the paper itself
   effort: medium
 
+# Discussing a paper with Claude from the page (a paper-chat issue the paper-chat workflow answers).
+chat:
+  model: opus                     # reads the paper itself (WebFetch) when the summary is not enough
+  effort: medium
+
 # Columns: award papers, orals and spotlights of CoRL, RSS, ICRA, IROS, NeurIPS, ICML, ICLR, CVPR, ICCV and ECCV, and
 # new articles in Science Robotics, T-RO, IJRR, RA-L, Nature, Nature Machine Intelligence and Science.
 # Every award paper is kept; orals and spotlights are rated like the daily digest (ranking.model, ranking.min_score)
