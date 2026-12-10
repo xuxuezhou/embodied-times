@@ -236,8 +236,6 @@
     touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .22s ease, opacity .22s ease; }
   .dcard.live { transition: none; }
   .dcard.fly { transition: transform .26s cubic-bezier(.4, 0, .9, .6), opacity .26s ease; }
-  .dcard.rise { animation: rise .25s ease; }
-  @keyframes rise { from { transform: translateY(12px) scale(.93); } }
   .dcard:not(.full) .cbody { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 72px), transparent);
     mask-image: linear-gradient(#000 calc(100% - 72px), transparent); }
   .dcard:not(.full) .cbody > :is(.blocks, .tags, .plinks, .related, details, .hint) { display: none; }
@@ -1721,20 +1719,37 @@ function paintCard(from) {
       ${chatUI(p, false)}</div>
     <div class="cdock">${tagUI("ctl", paperKey(p), "tagctl cfoot")}${chatSrv() ? chatForm(p) : ""}</div>`;
   store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
-  c.classList.remove("fly", "live");
+  // In place at once: no transition back from where it flew, no growing. The card behind, which grew into this spot as
+  // the old one left, goes back behind without a transition and fades in.
+  c.classList.add("live");
+  c.classList.remove("fly");
   c.style.transform = c.style.opacity = "";
-  if (from) { c.classList.remove("rise"); c.getBoundingClientRect(); c.classList.add("rise"); }
+  c.getBoundingClientRect();
+  c.classList.remove("live");
+  const back = $("dback");
+  if (from && back) {
+    back.classList.add("live");
+    back.style.transform = "";
+    back.style.opacity = "0";
+    back.getBoundingClientRect();
+    back.classList.remove("live");
+    back.style.opacity = "";
+  }
   $("dcard").querySelector(".cbody").scrollTop = 0;
   paintChat(paperKey(p));
 }
 
-// The card flies off to the side it was swiped to (dir 1: left, the next card), then the next one rises from behind.
+// The card flies off to the side it was swiped to (dir 1: left, the next card) as the one behind grows into its place.
 function flyCard(dir, dx = 0) {
   const c = $("dcard");
   if (!c || deck.list.length < 2 || (dir < 0 && deck.at === 0)) return false;
   c.classList.remove("live");
   c.classList.add("fly");
   c.style.transform = `translateX(${-dir * (innerWidth + 80)}px) rotate(${-dir * 14}deg)`;
+  const back = $("dback");  // the card behind grows into place while this one flies
+  back.classList.remove("live");
+  back.style.transform = "none";
+  back.style.opacity = "1";
   setTimeout(() => stepCard(dir), 240);
   return true;
 }
@@ -1813,10 +1828,10 @@ function bindSwipes() {
       card.classList.remove("live");
       const back = $("dback");
       back.classList.remove("live");
-      back.style.transform = back.style.opacity = "";
       const far = Math.abs(dx) > DECK.SWIPE || (Math.abs(dx) > DECK.FLICK && ms < DECK.FLICK_MS);
-      if (card.classList.contains("full")) return far && dx > 0 ? setFull(false) : (card.style.transform = "");
-      if (!(far && flyCard(dx < 0 ? 1 : -1, dx))) card.style.transform = "";
+      const rest = () => { card.style.transform = ""; back.style.transform = back.style.opacity = ""; };
+      if (card.classList.contains("full")) return far && dx > 0 ? (back.style.transform = back.style.opacity = "", setFull(false)) : rest();
+      if (!(far && flyCard(dx < 0 ? 1 : -1, dx))) rest();
     });
   onSwipe($("dlg"), (e) => e.pointerType !== "mouse" && $("dlg"),
     (d, dx) => {
