@@ -7,7 +7,7 @@
 Your phone reaches it over Tailscale: `tailscale serve --bg 8791` gives it an https address on your tailnet only
 (https://<mac>.<tailnet>.ts.net). Every request needs the key (kept in ~/.config/embodied-times/chat-key, made on
 first run), and only the site's own origins may call it from a browser.
-POST /chat {"model": "opus"|"sonnet"|"haiku", "paper": "...", "messages": [{"role": "user"|"assistant", "text": "..."}]} -> text/event-stream of
+POST /chat {"model": "claude-opus-5-5", "effort": "low", "paper": "...", "messages": [{"role": "user"|"assistant", "text": "..."}]} -> text/event-stream of
 {"text"}, {"tool"}, {"done"} or {"error"}. GET /health -> {"ok": true}.
 """
 
@@ -30,7 +30,9 @@ from digest import chat  # noqa: E402
 KEY_FILE = Path.home() / ".config" / "embodied-times" / "chat-key"
 ORIGINS = re.compile(r"^(https://xuxuezhou\.github\.io|http://(127\.0\.0\.1|localhost)(:\d+)?)$")
 MAX_BODY = 400_000
-MODELS = ("opus", "sonnet", "haiku")  # the page's model menu; anything else gets config.yaml's chat.model
+# The page's model menu and effort levels; anything else gets config.yaml's chat.model and chat.effort.
+MODELS = ("claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5", "claude-sonnet-5", "claude-opus-4-8")
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
 def key() -> str:
@@ -125,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
         interests, model, effort = self.server.settings
         if body.get("model") in MODELS:
             model = body["model"]
+        if body.get("effort") in EFFORTS:
+            effort = body["effort"]
         try:
             try:
                 for ev in chat.stream(paper, turns, interests, model, effort):
