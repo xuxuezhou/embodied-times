@@ -587,10 +587,14 @@
   "calvados a dynamic wire driven robot with wheels leveraging environmental features for locomotion": [
    3,
    "Novel wire-driven robot hardware, niche."
+  ],
+  "real time model predictive control of cable driven soft robots via equation driven spectral submanifold model reduction": [
+   3,
+   "Soft robot MPC via model reduction; control-related but narrow, not learning-based, no abstract."
   ]
  },
  "awards": null,
  "drops": [],
- "checked": "2026-12-09T12:33:45+00:00",
+ "checked": "2026-12-10T08:47:43+00:00",
  "since": "2026-06-01"
 }

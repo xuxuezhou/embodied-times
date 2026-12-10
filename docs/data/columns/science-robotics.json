@@ -1,6 +1,56 @@
 {
  "papers": [
   {
+   "id": "doi-10-1126-scirobotics-aek1820",
+   "column": "science-robotics",
+   "tier": "article",
+   "award": null,
+   "evidence": null,
+   "title": "Transformative perception: Robotic interaction with liquid and granular materials with evolving properties",
+   "authors": [
+    "Hang Yin",
+    "Anastasia Varava",
+    "Alexander Kravberg",
+    "Michael Welle",
+    "Danica Kragic"
+   ],
+   "venue": "Science Robotics",
+   "year": 2026,
+   "url": "https://doi.org/10.1126/scirobotics.aek1820",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "doi": "10.1126/scirobotics.aek1820",
+   "published": "2026-12-09",
+   "abstract": "We propose the concept of transformative perception, a paradigm for modeling robotic action beyond a spatial rearrangement or a method of resolving kinematic uncertainty. Transformative perception serves as a deliberate probe of the transformation history of a physicochemical system. We illustrate the paradigm through the lens of autonomous chemical laboratories and food preparation in kitchens. In these domains, robots must manage substances like clumping powders or thickening liquids, where behavior is governed by hidden factors such as moisture or internal temperature, which are not immediately apparent to visual sensors. The robot must move beyond reasoning about an object’s current appearance and instead reason about its evolving state, accounting for substances in a constant, sometimes irreversible, process of change. Enabling such capacity is the key to an agentic loop for automated research and discovery, extending the recent success in digital space to physical laboratories.",
+   "categories": [],
+   "figure": null,
+   "arxiv_checked": true,
+   "score": null,
+   "score_reason": "",
+   "source": "https://doi.org/10.1126/scirobotics.aek1820",
+   "added": "2026-12-10T08:47:34+00:00",
+   "summary": {
+    "tldr": "Perspective paper proposing \"transformative perception\": robots act to probe the hidden, evolving states of liquids and powders.",
+    "problem": "Robot perception and action usually treat objects as rigid things to rearrange, or treat actions as a way to resolve kinematic uncertainty. Materials in chemistry labs and kitchens, such as clumping powders or thickening liquids, change over time, sometimes irreversibly. Their behavior depends on hidden factors like moisture or internal temperature that cameras cannot see.",
+    "method": "The authors propose a conceptual paradigm in which a robot's action is a deliberate probe of a physicochemical system's transformation history. The robot reasons about how the material's state is evolving, not just how it looks now. They illustrate the idea with autonomous chemistry labs and food preparation.",
+    "results": "This is a perspective paper with no quantitative results. It argues that this capability is key to closing an agentic loop for automated research and discovery in physical labs.",
+    "why_it_matters": "It sets out a research agenda for embodied agents and self-driving labs that handle deformable, changing materials, but it offers no method or experiments.",
+    "tags": [
+     "robot perception",
+     "self-driving labs",
+     "granular and liquid manipulation",
+     "position paper"
+    ],
+    "tldr_zh": "观点文章，提出\"transformative perception\"：机器人通过主动操作探测液体和粉末随时间演化的隐藏状态。",
+    "problem_zh": "机器人的感知与动作通常把物体当作可重新摆放的刚体，或者把动作当作消除运动学不确定性的手段。化学实验室和厨房里的材料却在不断变化，有时不可逆，例如结块的粉末、变稠的液体。这些材料的行为取决于湿度、内部温度等视觉无法观测的隐藏因素。",
+    "method_zh": "作者提出一个概念性范式：机器人的动作是对物理化学系统演化历史的有意探测。机器人要推理材料状态如何演化，而不只看它当前的外观。文中以自主化学实验室和厨房烹饪为例说明这一思路。",
+    "results_zh": "这是一篇观点文章，没有定量结果。作者认为，这种能力是在物理实验室中实现自动化科研发现 agentic loop 的关键。",
+    "why_it_matters_zh": "文章为处理可变形、状态持续变化材料的具身智能体和自动化实验室提出了研究方向，但没有给出具体方法或实验。"
+   }
+  },
+  {
    "id": "doi-10-1126-scirobotics-aeh6743",
    "column": "science-robotics",
    "tier": "article",
@@ -2398,5 +2448,5 @@
  "short": "SciRob",
  "field": "journal",
  "all": true,
- "updated": "2026-12-09T12:33:45+00:00"
+ "updated": "2026-12-10T08:47:43+00:00"
 }

@@ -147,10 +147,14 @@
   "a general framework for modelling realistic protein evolution in time": [
    3,
    "Deep generative protein evolution; outside core interests."
+  ],
+  "microscopic light emitting diode integration by fluidic self assembly": [
+   1,
+   "Semiconductor microLED fluidic assembly; unrelated to robotics, ML, vision, or LLMs."
   ]
  },
  "awards": null,
  "drops": [],
- "checked": "2026-12-09T12:34:22+00:00",
+ "checked": "2026-12-10T08:47:58+00:00",
  "since": "2026-06-01"
 }

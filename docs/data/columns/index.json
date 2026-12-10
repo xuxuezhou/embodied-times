@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:41:07+00:00",
+ "updated": "2026-12-10T08:47:34+00:00",
  "columns": [
   {
    "id": "corl-2026",
@@ -292,10 +292,10 @@
    "field": "journal",
    "all": true,
    "counts": {
-    "article": 42
+    "article": 43
    },
-   "total": 42,
-   "updated": "2026-12-09T11:15:09+00:00"
+   "total": 43,
+   "updated": "2026-12-10T08:47:34+00:00"
   },
   {
    "id": "t-ro",

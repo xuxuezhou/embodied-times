@@ -4359,10 +4359,122 @@
   "hybridpolicy causality adaptive state space models for unified diffusion autoregressive robot imitation learning": [
    6,
    "SSM diffusion-autoregressive imitation policy; relevant."
+  ],
+  "dexgs learning dynamic dexterous grasping via large scale reverse trajectory pre training": [
+   6,
+   "Dynamic dexterous grasping with large-scale pretraining; relevant but abstract missing."
+  ],
+  "whole body semantic to actuation grounding of elephant inspired soft trunk motion via lightweight flow matching": [
+   3,
+   "Soft trunk robot flow matching; niche application."
+  ],
+  "jar bot a pipeline robot capable of passive bend traversal and active in pipe rolling": [
+   1,
+   "Pipeline robot hardware; off-topic."
+  ],
+  "m2 uga a memory augmented understanding generation action framework for multi stage long horizon robotic manipulation": [
+   7,
+   "Memory-augmented understanding-generation-action for long-horizon manipulation; VLA-related."
+  ],
+  "glide generative learned inertial decoupled execution for multi robot motion planning": [
+   4,
+   "Generative multi-robot motion planning; moderate relevance."
+  ],
+  "readiness barrier functions forward invariant control authority for overactuated multirotor allocation": [
+   2,
+   "Multirotor control allocation; off-interest."
+  ],
+  "autointervene calibrated intervention for action chunking imitation learning policies": [
+   5,
+   "Intervention calibration for imitation policies; somewhat relevant."
+  ],
+  "prioritized initial state buffers for agile drone racing": [
+   5,
+   "RL drone racing training trick; modest relevance."
+  ],
+  "warpvox observation guided deformable voxel maps for efficient tsdf correction after loop closure": [
+   2,
+   "TSDF mapping correction; niche SLAM."
+  ],
+  "dim wam world action modeling with diverse historical event memory": [
+   7,
+   "World action model with event memory; matches world models/VLA interests."
+  ],
+  "da ha a transition state aware multi mode hybrid a planner for dual ackermann vehicles": [
+   1,
+   "Hybrid A* for dual-Ackermann vehicles; off-topic."
+  ],
+  "agilepe autonomous uav pursuit evasion via self play reinforcement learning": [
+   6,
+   "Self-play RL for UAV pursuit-evasion; moderately relevant."
+  ],
+  "generalizable robotic manipulation with spatially aware latent flow matching": [
+   7,
+   "Latent flow matching manipulation policy with spatial awareness."
+  ],
+  "efficient l2 optimal tension distribution in planar translational cable driven parallel robots with 2 degrees of redundancy": [
+   1,
+   "Cable robot tension optimization; off-topic."
+  ],
+  "design and experimental validation of a submillimeter 2 dof continuum steerable needle for retinal injection": [
+   1,
+   "Medical needle hardware; off-topic."
+  ],
+  "stabletracker learning to stably track target via differentiable simulation": [
+   5,
+   "Differentiable simulation for tracking; some relevance."
+  ],
+  "design and modeling of a torsional dexterity continuum robot for arthroscopy": [
+   1,
+   "Medical continuum robot design; off-topic."
+  ],
+  "pac dp pac bayesian diffusion policy learning": [
+   6,
+   "PAC-Bayesian diffusion policy learning; relevant method."
+  ],
+  "learning modular policy for multi floor object navigation a factorized framework for diagnostic study": [
+   4,
+   "Modular navigation policy diagnostic study; moderate."
+  ],
+  "drift drift and aggregation for motion planning": [
+   4,
+   "Motion planning learned method; moderate."
+  ],
+  "stable deformation flight of multilinked aerial robots near ceilings considering ceiling effect and rotor to rotor interference": [
+   1,
+   "Aerial robot aerodynamics; off-topic."
+  ],
+  "mango grasp mahalanobis fields over geometry oriented 3d gaussians for cross embodiment dexterous grasping": [
+   6,
+   "Cross-embodiment dexterous grasping with 3D Gaussians; relevant."
+  ],
+  "push and reach penetration bounded dual arm planning in cluttered canopies": [
+   2,
+   "Agricultural dual-arm planning; narrow."
+  ],
+  "breaking d j vu independent auditing of visual place recognition through vision language reasoning": [
+   4,
+   "VLM reasoning for place recognition auditing; niche."
+  ],
+  "fa rdp a frequency adaptive reactive diffusion policy for contact rich manipulation": [
+   7,
+   "Diffusion policy for contact-rich manipulation; relevant."
+  ],
+  "few shot adaptive grasping of multiple irregular objects via meta learning action correction": [
+   4,
+   "Meta-learning grasp correction; incremental."
+  ],
+  "learning to maneuver from simulation alone markerless autonomous auv predocking with monocular vision": [
+   3,
+   "Underwater docking sim-to-real; narrow application."
+  ],
+  "brickcraft visuomotor skill composition with situated manual guidance for long horizon interlocking brick assembly": [
+   5,
+   "Long-horizon brick assembly skill composition; moderate."
   ]
  },
  "awards": null,
  "drops": [],
- "checked": "2026-12-09T12:33:59+00:00",
+ "checked": "2026-12-10T08:47:47+00:00",
  "since": "2026-06-01"
 }
