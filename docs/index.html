@@ -193,11 +193,6 @@
   .tseg button[data-tag="deep"][aria-pressed="true"] { background: var(--tag); }
   .fav { font: 400 18px/1 var(--body); padding: 2px 6px; color: var(--ink-2); }
   .fav[aria-pressed="true"] { color: #F2B705; }
-  .burst { position: fixed; z-index: 40; pointer-events: none; color: #F2B705; font: 400 88px/1 var(--body); transform: translate(-50%, -50%) scale(.4);
-    opacity: 0; animation: burst .7s ease-out; text-shadow: 0 2px 12px rgba(0, 0, 0, .18); }
-  .burst.off { color: var(--mute); }
-  @keyframes burst { 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 60% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -60%) scale(.9); } }
   .chips .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--line); }
   .tools .end { display: flex; gap: 8px; align-items: center; }
   .dlg .tagctl { margin-top: 18px; }
@@ -240,10 +235,36 @@
   .bar .menu { flex: none; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; padding: 7px 12px; color: var(--ink); }
   .bar .menu.on::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-radius: 50%; background: var(--tag); vertical-align: 1px; }
   .deck > .empty { margin: 0 10px; padding: 32px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-  .dcard { flex: 1; min-height: 0; margin: 0 10px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; overflow: hidden;
-    background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  /* The stack: the card on top, the next one peeking out behind it, as in a dating app. A tap opens the card full screen. */
+  .stack { position: relative; flex: 1; min-height: 0; margin: 2px 14px calc(18px + env(safe-area-inset-bottom)); }
+  .dback { position: absolute; inset: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    transform: translateY(12px) scale(.93); transform-origin: 50% 100%; opacity: .75; transition: transform .25s ease, opacity .25s ease; }
+  .dback.live { transition: none; }
+  .dcard { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 32px rgba(17, 17, 17, .13);
     touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .22s ease, opacity .22s ease; }
   .dcard.live { transition: none; }
+  .dcard.fly { transition: transform .26s cubic-bezier(.4, 0, .9, .6), opacity .26s ease; }
+  .dcard.rise { animation: rise .25s ease; }
+  @keyframes rise { from { transform: translateY(12px) scale(.93); } }
+  .dcard:not(.full) .cbody { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 72px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 72px), transparent); }
+  .dcard:not(.full) .cbody > :is(.blocks, .tags, .plinks, .related, details, .hint) { display: none; }
+  .dcard:not(.full) .cbody .tldr { cursor: pointer; }
+  .dcard.full { position: fixed; z-index: 30; border: 0; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top);
+    animation: open .28s cubic-bezier(.2, .8, .2, 1); }
+  .dcard.full.closing { animation: shut .2s ease forwards; }
+  @keyframes open { from { transform: scale(.92); opacity: .4; border-radius: 18px; } }
+  @keyframes shut { to { transform: translateX(40%); opacity: 0; } }
+  .chead .shut { display: none; }
+  .full .chead .shut { display: inline-block; }
+  /* A double tap: a big star pops in the middle of the card, as Instagram's heart does, and the small one bounces. */
+  .pop { position: absolute; left: 50%; top: 42%; z-index: 5; pointer-events: none; color: #F2B705; font: 400 120px/1 var(--body);
+    transform: translate(-50%, -50%) scale(0); filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .25)); animation: pop .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+  @keyframes pop { 15% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(.95); }
+    45%, 75% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+  .fav.bounce { animation: bounce .45s ease; }
+  @keyframes bounce { 40% { transform: scale(1.45); } 70% { transform: scale(.9); } }
   .dcard img { pointer-events: none; -webkit-user-drag: none; }
   .chead { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 42px; padding: 0 4px 0 18px;
     border-bottom: 1px solid var(--line); color: var(--mute); }
@@ -487,7 +508,7 @@ const UI = {
     tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
     tagsLabel: "Reading state", unfav: "Not a favorite",
     layout: { cards: "Cards", grid: "Grid" }, layoutLabel: "Layout",
-    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", done: "Done", hint: "Swipe left or right for another paper · double-tap to favorite" },
+    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", done: "Done", hint: "Swipe right to go back · double-tap to favorite" },
     settings: { name: "Settings",
       push: { status: { hidden: "Not available in this browser.", ios: "On iPhone, notifications need the site on the Home Screen first.",
           denied: "Blocked in this browser's settings.", off: "Off on this device.", on: "On for this device." },
@@ -600,7 +621,7 @@ const UI = {
     tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
     tagsLabel: "阅读状态", unfav: "取消收藏",
     layout: { cards: "卡片", grid: "列表" }, layoutLabel: "布局",
-    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", done: "完成", hint: "左右滑动切换论文 · 双击收藏" },
+    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", done: "完成", hint: "右滑返回 · 双击收藏" },
     settings: { name: "设置",
       push: { status: { hidden: "此浏览器不支持通知。", ios: "在 iPhone 上，需先把本站添加到主屏幕才能收到通知。",
           denied: "通知已在浏览器设置中被关闭。", off: "这台设备未开启。", on: "这台设备已开启。" },
@@ -1086,27 +1107,36 @@ function paintTags() {
 }
 
 // A click on any tag button, in a card or the dialog.
-// A double tap on a card (not on its links or buttons) toggles the favorite, with a star where the finger was.
+// Taps on a card, outside its links and buttons: one opens it full screen, two (as on Instagram) make it a favorite,
+// never undo one: the star button does that. A single tap waits out the double tap's window before it opens.
+const TAP = { MS: 300, PX: 40 };
 let lastTap = null;
-function favTap(e) {
+function cardTap(e) {
   const card = e.target.closest(".dcard");
-  if (!card || e.target.closest("a, button, input, textarea, select, summary, details")) return false;
+  if (!card || e.target.closest("a, button, input, textarea, select, summary, details, [data-topic]")) return false;
   const now = Date.now(), prev = lastTap;
-  lastTap = { t: now, x: e.clientX, y: e.clientY, card };
-  if (!prev || prev.card !== card || now - prev.t > 350 || Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > 40) return false;
-  lastTap = null;
-  const key = card.querySelector("[data-key]")?.dataset.key;
-  if (!key) return false;
-  const fav = !tagOf(key).fav;
-  setTag(key, { fav });
-  const b = document.createElement("div");
-  b.className = "burst" + (fav ? "" : " off");
-  b.textContent = fav ? "★" : "☆";
-  b.style.left = e.clientX + "px";
-  b.style.top = e.clientY + "px";
-  b.onanimationend = () => b.remove();
-  document.body.append(b);
+  if (prev && now - prev.t < TAP.MS && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < TAP.PX) {
+    clearTimeout(prev.timer);
+    lastTap = null;
+    favPop(card);
+    return true;
+  }
+  lastTap = { t: now, x: e.clientX, y: e.clientY,
+    timer: card.classList.contains("full") ? 0 : setTimeout(() => { lastTap = null; setFull(true); }, TAP.MS) };
   return true;
+}
+
+function favPop(card) {
+  const key = card.querySelector("[data-key]")?.dataset.key;
+  if (!key) return;
+  if (!tagOf(key).fav) setTag(key, { fav: true });
+  const star = document.createElement("div");
+  star.className = "pop";
+  star.textContent = "★";
+  star.onanimationend = () => star.remove();
+  card.append(star);
+  const b = card.querySelector(".fav");
+  if (b) { b.classList.remove("bounce"); b.getBoundingClientRect(); b.classList.add("bounce"); }
 }
 
 function onTagClick(e) {
@@ -1183,10 +1213,11 @@ async function init() {
     if (onTagClick(e)) return;
     const lb = e.target.closest(".deckbar [data-lang]");
     if (lb) return setLang(lb.dataset.lang);
-    if (favTap(e)) return;
+    if (cardTap(e)) return;
     if (e.target.closest("[data-sheet]")) return setSheet(!document.body.classList.contains("sheet"));
     const st = e.target.closest("[data-step]");
-    if (st) return stepCard(Number(st.dataset.step));
+    if (st) return $("dcard").classList.contains("full") ? stepCard(Number(st.dataset.step)) : flyCard(Number(st.dataset.step));
+    if (e.target.closest("[data-shut]")) return setFull(false);
     const b = e.target.closest("[data-open]");
     const c = e.target.closest("[data-col]");
     if (b) openPaper(b.dataset.open);
@@ -1445,7 +1476,8 @@ function renderDeck(sections) {
   $("list").innerHTML = `<div class="deck" id="deck">
       <div class="deckbar"><button class="bar mono" id="deck-bar" type="button" data-sheet><span class="ctx">${esc(where)}</span><span class="menu${filtered ? " on" : ""}" id="deck-menu"></span></button>
         <button class="lng mono" type="button" data-lang="${lang === "zh" ? "en" : "zh"}" lang="${lang === "zh" ? "en" : "zh-CN"}">${lang === "zh" ? "EN" : "中文"}</button></div>
-      ${deck.list.length ? `<article class="card dcard" id="dcard"></article>` : `<p class="empty">${esc(ui.empty)}</p>`}
+      ${deck.list.length ? `<div class="stack"><div class="dback" id="dback"${deck.list.length < 2 ? " hidden" : ""}></div><article class="card dcard" id="dcard"></article></div>`
+        : `<p class="empty">${esc(ui.empty)}</p>`}
     </div>`;
   setSheet(document.body.classList.contains("sheet"));
   if (deck.list.length) paintCard(0);
@@ -1466,6 +1498,7 @@ function paintCard(from) {
   const blocks = s ? Object.entries(ui.blocks).map(([key, label]) => [label, t(s, key)]).filter(([, v]) => v) : [];
   c.dataset.id = p.id;
   c.innerHTML = `<header class="chead mono"><span class="secname">${esc(sec)}</span><span class="pos">
+      <button class="shut" type="button" data-shut aria-label="${esc(ui.close)}">✕</button>
       <button type="button" data-step="-1" aria-label="${esc(ui.deck.prev)}"${deck.at === 0 ? " disabled" : ""}>←</button>
       <span id="deck-n">${deck.at + 1} / ${deck.list.length}</span>
       <button type="button" data-step="1" aria-label="${esc(ui.deck.next)}"${deck.list.length < 2 ? " disabled" : ""}>→</button></span></header>
@@ -1482,15 +1515,30 @@ function paintCard(from) {
       <p class="hint mono">${esc(ui.deck.hint)}</p></div>
     ${tagUI("ctl", paperKey(p), "tagctl cfoot")}`;
   store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
-  if (from) {
-    c.classList.add("live");
-    c.style.transform = `translateX(${from * 40}%)`;
-    c.style.opacity = "0";
-    c.getBoundingClientRect();
-    c.classList.remove("live");
-  }
-  c.style.transform = "";
-  c.style.opacity = "";
+  c.classList.remove("fly", "live");
+  c.style.transform = c.style.opacity = "";
+  if (from) { c.classList.remove("rise"); c.getBoundingClientRect(); c.classList.add("rise"); }
+  $("dcard").querySelector(".cbody").scrollTop = 0;
+}
+
+// The card flies off to the side it was swiped to (dir 1: left, the next card), then the next one rises from behind.
+function flyCard(dir, dx = 0) {
+  const c = $("dcard");
+  if (!c || deck.list.length < 2 || (dir < 0 && deck.at === 0)) return false;
+  c.classList.remove("live");
+  c.classList.add("fly");
+  c.style.transform = `translateX(${-dir * (innerWidth + 80)}px) rotate(${-dir * 14}deg)`;
+  setTimeout(() => stepCard(dir), 240);
+  return true;
+}
+
+// Full screen: the card's whole summary; ✕, Escape or a swipe right brings back the stack.
+function setFull(on) {
+  const c = $("dcard");
+  if (!c || on === c.classList.contains("full")) return;
+  if (on) { c.classList.add("full"); c.querySelector(".cbody").scrollTop = 0; return; }
+  c.classList.add("closing");
+  setTimeout(() => { c.classList.remove("full", "closing"); c.style.transform = ""; c.querySelector(".cbody").scrollTop = 0; }, 200);
 }
 
 // Past the last card comes the first again.
@@ -1547,12 +1595,21 @@ function bindSwipes() {
   onSwipe($("list"), (e) => !document.body.classList.contains("sheet") && e.target.closest(".dcard"),
     (card, dx) => {
       card.classList.add("live");
-      card.style.transform = `translateX(${dx}px) rotate(${dx / 200}deg)`;
+      if (card.classList.contains("full")) { card.style.transform = `translateX(${Math.max(dx, 0)}px)`; return; }
+      card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+      const k = Math.min(Math.abs(dx) / 200, 1), back = $("dback");
+      back.classList.add("live");
+      back.style.transform = `translateY(${12 * (1 - k)}px) scale(${.93 + .07 * k})`;
+      back.style.opacity = .75 + .25 * k;
     },
     (card, dx, ms) => {
       card.classList.remove("live");
+      const back = $("dback");
+      back.classList.remove("live");
+      back.style.transform = back.style.opacity = "";
       const far = Math.abs(dx) > DECK.SWIPE || (Math.abs(dx) > DECK.FLICK && ms < DECK.FLICK_MS);
-      if (!(far && stepCard(dx < 0 ? 1 : -1))) card.style.transform = "";
+      if (card.classList.contains("full")) return far && dx > 0 ? setFull(false) : (card.style.transform = "");
+      if (!(far && flyCard(dx < 0 ? 1 : -1, dx))) card.style.transform = "";
     });
   onSwipe($("dlg"), (e) => e.pointerType !== "mouse" && $("dlg"),
     (d, dx) => {
@@ -1570,9 +1627,9 @@ function bindSwipes() {
     });
   document.addEventListener("keydown", (e) => {
     if ($("dlg").open || e.target.closest("input, textarea, select")) return;
-    if (e.key === "Escape") setSheet(false);
-    if (e.key === "ArrowRight") stepCard(1);
-    if (e.key === "ArrowLeft") stepCard(-1);
+    if (e.key === "Escape") { setFull(false); setSheet(false); }
+    if (e.key === "ArrowRight") flyCard(1);
+    if (e.key === "ArrowLeft") flyCard(-1);
   });
 }
 
