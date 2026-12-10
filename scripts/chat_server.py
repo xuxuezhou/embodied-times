@@ -9,6 +9,8 @@ Your phone reaches it over Tailscale: `tailscale serve --bg 8791` gives it an ht
 first run), and only the site's own origins may call it from a browser.
 POST /chat {"model": "claude-opus-5-5", "effort": "low", "paper": "...", "messages": [{"role": "user"|"assistant", "text": "..."}]} -> text/event-stream of
 {"text"}, {"tool"}, {"done"} or {"error"}. GET /health -> {"ok": true}.
+POST /add {"link": "..."} -> {"issue": n}: opens the add-paper issue with this Mac's `gh` login; the add-paper workflow
+adds the paper.
 """
 
 from __future__ import annotations
@@ -19,6 +21,8 @@ import json
 import os
 import re
 import secrets
+import shutil
+import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -31,6 +35,7 @@ KEY_FILE = Path.home() / ".config" / "embodied-times" / "chat-key"
 ORIGINS = re.compile(r"^(https://xuxuezhou\.github\.io|http://(127\.0\.0\.1|localhost)(:\d+)?)$")
 MAX_BODY = 400_000
 # The page's model menu and effort levels; anything else gets config.yaml's chat.model and chat.effort.
+REPO = "xuxuezhou/embodied-times"
 MODELS = ("claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5", "claude-sonnet-5", "claude-opus-4-8")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
@@ -104,7 +109,31 @@ class Handler(BaseHTTPRequestHandler):
         if self.allowed():
             self.reply(200, {"ok": True})
 
+    def add(self) -> None:
+        """Opens the add-paper issue for a link, DOI or title, in the add-paper form's shape."""
+        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            link = str(json.loads(self.rfile.read(n))["link"]).strip() if 0 < n <= 10_000 else ""
+        except (ValueError, KeyError, TypeError):
+            link = ""
+        if not link or len(link) > 2000:
+            return self.reply(400, {"error": "link"})
+        short = re.sub(r"^https?://(www\.)?", "", link.splitlines()[0]).strip()
+        title = "Add paper: " + (short[:59] + "…" if len(short) > 60 else short)
+        body = f"### Link or title\n\n{link}\n\n### My note\n\n_No response_"
+        gh = shutil.which("gh")
+        if not gh:
+            return self.reply(500, {"error": "gh not found"})
+        r = subprocess.run([gh, "issue", "create", "--repo", REPO, "--title", title, "--body", body, "--label", "add-paper"],
+                           capture_output=True, text=True, timeout=60)
+        m = re.search(r"/issues/(\d+)", r.stdout)
+        if r.returncode or not m:
+            return self.reply(502, {"error": (r.stderr or r.stdout).strip()[:200]})
+        self.reply(200, {"issue": int(m.group(1))})
+
     def do_POST(self) -> None:
+        if self.path == "/add":
+            return self.add() if self.allowed() else None
         if self.path != "/chat":
             return self.reply(404, {"error": "not found"})
         if not self.allowed():

@@ -151,7 +151,10 @@
   .dlg textarea { display: block; width: 100%; height: 9.5em; margin-top: 18px; padding: 12px; resize: vertical; word-break: break-all;
     font: 400 12px/1.5 var(--mono); color: var(--ink-2); background: var(--ground-2); border: 1px solid var(--line); border-radius: 4px; }
   .dlg .copy { margin-top: 12px; }
-  .addform { display: grid; gap: 8px; margin-top: 18px; }
+  .addform { display: grid; gap: 10px; margin-top: 16px; }
+  .addform .go { justify-self: stretch; text-align: center; }
+  .addform .go:disabled { opacity: .6; }
+  .dlg-top h2 { margin: 0; }
   .addform label { margin-top: 6px; color: var(--tag); font-size: 11px; }
   .dlg .addform :is(textarea, input) { display: block; width: 100%; height: auto; margin: 0; padding: 11px 12px; word-break: normal;
     font: 400 16px/1.45 var(--body); color: var(--ink); background: var(--ground-2); border: 1px solid var(--line); border-radius: 4px; }
@@ -536,18 +539,9 @@ const UI = {
     myNote: "My note",
     addButton: ["Add", " paper"], addLabel: "Add paper",
     add: {
-      title: "Add a paper", link: "Link, DOI or title", note: "My note (optional)",
-      placeholder: "https://arxiv.org/abs/… or the title",
-      how: "This opens a GitHub issue with the form filled in. To add a PDF, attach it to the link box there. Submit the issue: Claude finds the paper and summarizes it, and a notification arrives in a few minutes.",
-      go: "Continue on GitHub ↗",
-      direct: "Claude finds the paper and summarizes it, and a notification arrives in a few minutes.",
-      submit: "Add", sending: "Adding…",
-      sent: (n) => `Submitted (#${n}). The paper appears in the library in a few minutes, with a notification.`,
-      notoken: "Connect a token in Settings to add papers right here, without opening GitHub.",
-      pdf: "To add a PDF file, use GitHub ↗",
-      errors: { noissue: "This token cannot open issues. Add Issues: Read and write to it, or continue on GitHub ↗",
-        bad: "GitHub rejected the token. Reconnect it in Settings.", offline: "Could not reach GitHub. Try again when you are online.",
-        error: "GitHub did not accept the paper. Try again, or continue on GitHub ↗" },
+      title: "Add a paper", placeholder: "Link, DOI or title", submit: "Add", sending: "Adding…", sent: "Added",
+      errors: { setup: "Connect your Mac or a GitHub token in Settings first.", offline: "Could not reach your Mac or GitHub. Try again.",
+        failed: "Not accepted. Try again." },
     },
     tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
     tagsLabel: "Reading state", unfav: "Not a favorite",
@@ -641,18 +635,8 @@ const UI = {
     myNote: "我的笔记",
     addButton: ["添加", "论文"], addLabel: "添加论文",
     add: {
-      title: "添加论文", link: "链接、DOI 或标题", note: "我的笔记（可选）",
-      placeholder: "https://arxiv.org/abs/… 或论文标题",
-      how: "将打开一个已填好的 GitHub issue。要添加 PDF，在那里把文件附加到链接框。提交 issue 后，Claude 会找到并总结这篇论文，几分钟后发来通知。",
-      go: "在 GitHub 上提交 ↗",
-      direct: "Claude 会找到并总结这篇论文，几分钟后发来通知。",
-      submit: "添加", sending: "正在提交…",
-      sent: (n) => `已提交（#${n}）。几分钟后出现在文库，并发来通知。`,
-      notoken: "在设置里连接令牌后，就能在这里直接添加，不用打开 GitHub。",
-      pdf: "要添加 PDF 文件，请到 GitHub 提交 ↗",
-      errors: { noissue: "这个令牌不能创建 issue。请给它加上 Issues: Read and write，或到 GitHub 提交 ↗",
-        bad: "GitHub 拒绝了令牌，请在设置里重新连接。", offline: "连不上 GitHub，请联网后再试。",
-        error: "GitHub 没有接受这次提交。请重试，或到 GitHub 提交 ↗" },
+      title: "添加论文", placeholder: "链接、DOI 或标题", submit: "添加", sending: "正在提交…", sent: "已提交",
+      errors: { setup: "请先在设置里连接 Mac 或 GitHub 令牌。", offline: "连不上 Mac 或 GitHub，请重试。", failed: "提交没有成功，请重试。" },
     },
     tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
     tagsLabel: "阅读状态", unfav: "取消收藏",
@@ -2010,66 +1994,48 @@ function showPush(kind, detail) {
   modal(m.title);
 }
 
-// Adding a paper: a GitHub issue from the add-paper form, prefilled by field id. The add-paper workflow does the rest.
-function issueURL(link, note) {
-  const fields = { template: "add-paper.yml", title: issueTitle(link), link, note };
-  const q = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
-  return `https://github.com/${repo()}/issues/new?${q}`;
-}
-
-// With a token that can open issues, the page opens the issue itself, in the add-paper form's shape; without one,
-// or for a PDF (only GitHub's form takes uploads), the link opens the prefilled form on GitHub.
+// Adding a paper: one box for a link, DOI or title. The paper goes in as an add-paper issue, which the add-paper
+// workflow turns into a library entry with a notification. The issue is opened by the chat server on the reader's
+// Mac (its gh login) when one is connected, else with the GitHub token from Settings.
 function issueTitle(link) {
   const short = link.split("\n")[0].replace(/^https?:\/\/(www\.)?/, "").trim();
   return "Add paper: " + (short.length > 60 ? short.slice(0, 59) + "…" : short);
 }
 
-async function submitPaper(link, note) {
-  const body = `### Link or title\n\n${link}\n\n### My note\n\n${note || "_No response_"}`;
-  const r = await gh("/issues", sync.token, { method: "POST", body: JSON.stringify({ title: issueTitle(link), body, labels: ["add-paper"] }) })
-    .catch(() => null);
-  if (!r) return { error: "offline" };
-  if (r.status === 401) return { error: "bad" };
-  if (r.status === 403 || r.status === 404) return { error: "noissue" };
-  if (!r.ok) return { error: "error" };
-  return { number: (await r.json()).number };
+async function submitPaper(link) {
+  try {
+    const srv = chatSrv();
+    const r = srv
+      ? await fetch(srv.url.replace(/\/$/, "") + "/add", { method: "POST", headers: { Authorization: `Bearer ${srv.key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ link }) })
+      : await gh("/issues", sync.token, { method: "POST", body: JSON.stringify({ title: issueTitle(link),
+          body: `### Link or title\n\n${link}\n\n### My note\n\n_No response_`, labels: ["add-paper"] }) });
+    return r.ok ? "ok" : "failed";
+  } catch { return "offline"; }
 }
 
 function showAdd() {
-  const a = ui.add;
-  const direct = Boolean(sync.token && repo());
+  const a = ui.add, ready = chatSrv() || (sync.token && repo());
   $("dlg-body").innerHTML = `
-    <div class="dlg-top"><div class="meta mono">${esc(ui.library)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
-    <h2>${esc(a.title)}</h2>
-    <div class="addform">
-      <label class="mono" for="add-link">${esc(a.link)}</label>
-      <textarea id="add-link" rows="3" spellcheck="false" autocapitalize="off" placeholder="${esc(a.placeholder)}"></textarea>
-      <label class="mono" for="add-note">${esc(a.note)}</label>
-      <input id="add-note" type="text" autocomplete="off">
-      ${direct
-        ? `<p class="note" id="add-msg">${esc(a.direct)}</p>
-           <button class="go" id="add-send" type="button">${esc(a.submit)}</button>
-           <p class="note"><a id="add-go" target="_blank" rel="noopener" href="${esc(issueURL("", ""))}">${esc(a.pdf)}</a></p>`
-        : `<p class="note">${esc(a.how)}</p><p class="note">${esc(a.notoken)}</p>
-           <a class="go" id="add-go" target="_blank" rel="noopener" href="${esc(issueURL("", ""))}">${esc(a.go)}</a>`}
-    </div>`;
-  const update = () => { $("add-go").href = issueURL($("add-link").value.trim(), $("add-note").value.trim()); };
-  $("add-link").oninput = $("add-note").oninput = update;
-  $("add-go").onclick = () => setTimeout(() => $("dlg").close(), 0);
-  if (direct) $("add-send").onclick = async () => {
-    const link = $("add-link").value.trim(), note = $("add-note").value.trim();
-    if (!link) return $("add-link").focus();
+    <div class="dlg-top"><h2>${esc(a.title)}</h2><button class="close mono" type="button" data-close>✕</button></div>
+    <form class="addform" id="add-form">
+      <input id="add-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(a.placeholder)}">
+      <button class="go" id="add-send" type="submit">${esc(a.submit)}</button>
+      <p class="note warn" id="add-msg" role="status">${ready ? "" : esc(a.errors.setup)}</p>
+    </form>`;
+  $("add-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const link = $("add-link").value.trim();
+    if (!link || !ready) return $("add-link").focus();
     $("add-send").disabled = true;
     $("add-send").textContent = a.sending;
-    const res = await submitPaper(link, note);
-    if (res.number) {
-      $("add-msg").textContent = a.sent(res.number);
-      $("add-send").textContent = "✓";
-      $("add-link").value = $("add-note").value = "";
-      setTimeout(() => { if ($("add-msg")?.textContent === a.sent(res.number)) $("dlg").close(); }, 2500);
+    $("add-msg").textContent = "";
+    const res = await submitPaper(link);
+    if (res === "ok") {
+      $("add-send").textContent = "✓ " + a.sent;
+      setTimeout(() => $("dlg").close(), 900);
     } else {
-      $("add-msg").innerHTML = res.error === "noissue" || res.error === "error"
-        ? `<a target="_blank" rel="noopener" href="${esc(issueURL(link, note))}">${esc(a.errors[res.error])}</a>` : esc(a.errors[res.error]);
+      $("add-msg").textContent = a.errors[res];
       $("add-send").disabled = false;
       $("add-send").textContent = a.submit;
     }
