@@ -209,25 +209,14 @@
   .dlg .fine { margin: 18px 0 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
   .dlg .blocks a { color: var(--tag); }
 
-  /* Card mode (phones): one paper per screen. The card fills the viewport under a slim bar and its body scrolls. The
-     page chrome (masthead, views, day, filters) sits under the card: the bar's menu slides the card down to reveal it,
-     leaving the bar at the bottom as the way back. Swipe sideways for the next card; tap the controls at its foot to tag. */
-  html:has(> body.cards-mode:not(.sheet)), body.cards-mode:not(.sheet) { overflow: hidden; overscroll-behavior: none; }
-  .cards-mode:not(.sheet) > :is(.nav, footer), .cards-mode:not(.sheet) :is(.page-head, .survey, .tools) { display: none; }
+  /* Card mode (phones): one paper at a time on a stack of cards. The bar's menu leaves for the grid page, which has the
+     masthead, views, day and filters; a paper tapped there comes back here. */
+  html:has(> body.cards-mode), body.cards-mode { overflow: hidden; overscroll-behavior: none; }
+  .cards-mode > :is(.nav, footer), .cards-mode :is(.page-head, .survey, .tools) { display: none; }
   .cards-mode { min-height: 100dvh; }
   .cards-mode main { padding: 0; }
-  .cards-mode.sheet main { padding: 0 var(--side) calc(96px + env(safe-area-inset-bottom)); }
-  .cards-mode .page-head { padding-top: 22px; }
-  .cards-mode .page-head h1 { font-size: 34px; }
-  .cards-mode .page-head .sub { margin-top: 12px; font-size: 15px; }
-  .cards-mode .page-head .headline { font-size: 17px; }
-  .cards-mode .tools { margin-top: 20px; gap: 12px; border-bottom: 0; }
-  .cards-mode .search { flex-basis: 100%; font-size: 16px; }
-  .cards-mode .tools .end { margin-left: auto; }
   .deck { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); transition: transform .32s cubic-bezier(.2, .8, .2, 1); }
-  .sheet .deck { transform: translateY(calc(100% - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
-    background: rgba(250, 250, 250, .96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -12px 40px rgba(0, 0, 0, .12); }
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
   .deckbar { flex: none; display: flex; align-items: center; }
   .deckbar .lng { flex: none; margin-right: 10px; padding: 7px 11px; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; color: var(--ink); }
   .bar { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 16px; text-align: left; color: var(--ink-2); }
@@ -263,6 +252,7 @@
     transform: translate(-50%, -50%) scale(0); filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .25)); animation: pop .9s cubic-bezier(.2, .8, .2, 1) forwards; }
   @keyframes pop { 15% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(.95); }
     45%, 75% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+  .pop.off { color: var(--mute); }
   .fav.bounce { animation: bounce .45s ease; }
   @keyframes bounce { 40% { transform: scale(1.45); } 70% { transform: scale(.9); } }
   .dcard img { pointer-events: none; -webkit-user-drag: none; }
@@ -508,7 +498,7 @@ const UI = {
     tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
     tagsLabel: "Reading state", unfav: "Not a favorite",
     layout: { cards: "Cards", grid: "Grid" }, layoutLabel: "Layout",
-    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", done: "Done", hint: "Swipe right to go back · double-tap to favorite" },
+    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", hint: "Swipe right to go back · double-tap to favorite" },
     settings: { name: "Settings",
       push: { status: { hidden: "Not available in this browser.", ios: "On iPhone, notifications need the site on the Home Screen first.",
           denied: "Blocked in this browser's settings.", off: "Off on this device.", on: "On for this device." },
@@ -621,7 +611,7 @@ const UI = {
     tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
     tagsLabel: "阅读状态", unfav: "取消收藏",
     layout: { cards: "卡片", grid: "列表" }, layoutLabel: "布局",
-    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", done: "完成", hint: "右滑返回 · 双击收藏" },
+    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", hint: "右滑返回 · 双击收藏" },
     settings: { name: "设置",
       push: { status: { hidden: "此浏览器不支持通知。", ios: "在 iPhone 上，需先把本站添加到主屏幕才能收到通知。",
           denied: "通知已在浏览器设置中被关闭。", off: "这台设备未开启。", on: "这台设备已开启。" },
@@ -1107,8 +1097,7 @@ function paintTags() {
 }
 
 // A click on any tag button, in a card or the dialog.
-// Taps on a card, outside its links and buttons: one opens it full screen, two (as on Instagram) make it a favorite,
-// never undo one: the star button does that. A single tap waits out the double tap's window before it opens.
+// Taps on a card, outside its links and buttons: one opens it full screen, two toggle the favorite. A single tap waits out the double tap's window before it opens.
 const TAP = { MS: 300, PX: 40 };
 let lastTap = null;
 function cardTap(e) {
@@ -1129,10 +1118,11 @@ function cardTap(e) {
 function favPop(card) {
   const key = card.querySelector("[data-key]")?.dataset.key;
   if (!key) return;
-  if (!tagOf(key).fav) setTag(key, { fav: true });
+  const fav = !tagOf(key).fav;
+  setTag(key, { fav });
   const star = document.createElement("div");
-  star.className = "pop";
-  star.textContent = "★";
+  star.className = "pop" + (fav ? "" : " off");
+  star.textContent = fav ? "★" : "☆";
   star.onanimationend = () => star.remove();
   card.append(star);
   const b = card.querySelector(".fav");
@@ -1214,7 +1204,7 @@ async function init() {
     const lb = e.target.closest(".deckbar [data-lang]");
     if (lb) return setLang(lb.dataset.lang);
     if (cardTap(e)) return;
-    if (e.target.closest("[data-sheet]")) return setSheet(!document.body.classList.contains("sheet"));
+    if (e.target.closest("[data-menu]")) { store.set("layout", "grid"); window.scrollTo(0, 0); return paint(); }
     const st = e.target.closest("[data-step]");
     if (st) return $("dcard").classList.contains("full") ? stepCard(Number(st.dataset.step)) : flyCard(Number(st.dataset.step));
     if (e.target.closest("[data-shut]")) return setFull(false);
@@ -1365,7 +1355,6 @@ function paint() {
   byId = new Map(V().papers().map((p) => [p.id, p]));
   const shown = V().head();
   document.body.classList.toggle("cards-mode", shown && layout() === "cards");
-  if (!document.body.classList.contains("cards-mode")) document.body.classList.remove("sheet");
   if (shown) render();
 }
 
@@ -1439,6 +1428,11 @@ function card(p) {
 
 function openPaper(id) {
   if (showCardOf(id)) return;  // card mode: the card already holds the whole summary
+  if (PHONE.matches && byId.has(id)) {  // the phone's grid page: back to the cards, at this paper
+    store.set("layout", "cards");
+    store.set("deck", { ...store.get("deck"), [deckPlace()]: id });
+    return paint();
+  }
   const p = byId.get(id);
   if (!p) return;
   const s = p.summary;
@@ -1461,7 +1455,8 @@ function openPaper(id) {
 }
 
 // Card mode, the default on a phone: one paper per screen. The deck is the filtered papers in page order; the card
-// shown is remembered per view, day and column. The page chrome lies under the card; the bar's menu ("sheet") shows it.
+// shown is remembered per view, day and column. The bar's menu is the grid page (views, day, filters, every paper);
+// a paper tapped there, or the layout switch, comes back to the cards, the filters applied.
 const PHONE = matchMedia("(max-width: 700px), (pointer: coarse)");
 const layout = () => (PHONE.matches && store.get("layout") !== "grid" ? "cards" : "grid");
 const deck = { list: [], at: 0 };
@@ -1474,21 +1469,12 @@ function renderDeck(sections) {
   const where = [...new Set([ui.views[view], $("h1").textContent])].filter(Boolean).join(" · ");
   const filtered = state.filter !== "all" || state.tag || state.q;
   $("list").innerHTML = `<div class="deck" id="deck">
-      <div class="deckbar"><button class="bar mono" id="deck-bar" type="button" data-sheet><span class="ctx">${esc(where)}</span><span class="menu${filtered ? " on" : ""}" id="deck-menu"></span></button>
+      <div class="deckbar"><button class="bar mono" id="deck-bar" type="button" data-menu><span class="ctx">${esc(where)}</span><span class="menu${filtered ? " on" : ""}">${esc(ui.deck.menu)}</span></button>
         <button class="lng mono" type="button" data-lang="${lang === "zh" ? "en" : "zh"}" lang="${lang === "zh" ? "en" : "zh-CN"}">${lang === "zh" ? "EN" : "中文"}</button></div>
       ${deck.list.length ? `<div class="stack"><div class="dback" id="dback"${deck.list.length < 2 ? " hidden" : ""}></div><article class="card dcard" id="dcard"></article></div>`
         : `<p class="empty">${esc(ui.empty)}</p>`}
     </div>`;
-  setSheet(document.body.classList.contains("sheet"));
   if (deck.list.length) paintCard(0);
-}
-
-function setSheet(on) {
-  if (!$("deck")) return;
-  if (on !== document.body.classList.contains("sheet")) window.scrollTo(0, 0);
-  document.body.classList.toggle("sheet", on);
-  $("deck-menu").textContent = on ? ui.deck.done : ui.deck.menu;
-  $("deck-bar").setAttribute("aria-expanded", on);
 }
 
 // Paints deck.at into the card; `from` is the side the new card slides in from (-1 left, 1 right, 0 none).
@@ -1592,7 +1578,7 @@ const DECK = { SWIPE: 60, FLICK: 25, FLICK_MS: 250 };
 const CLOSE = { WIDTH: .35, SPEED: .5 };  // a share of the dialog's width, px/ms
 
 function bindSwipes() {
-  onSwipe($("list"), (e) => !document.body.classList.contains("sheet") && e.target.closest(".dcard"),
+  onSwipe($("list"), (e) => e.target.closest(".dcard"),
     (card, dx) => {
       card.classList.add("live");
       if (card.classList.contains("full")) { card.style.transform = `translateX(${Math.max(dx, 0)}px)`; return; }
@@ -1627,7 +1613,7 @@ function bindSwipes() {
     });
   document.addEventListener("keydown", (e) => {
     if ($("dlg").open || e.target.closest("input, textarea, select")) return;
-    if (e.key === "Escape") { setFull(false); setSheet(false); }
+    if (e.key === "Escape") setFull(false);
     if (e.key === "ArrowRight") flyCard(1);
     if (e.key === "ArrowLeft") flyCard(-1);
   });
