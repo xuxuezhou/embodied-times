@@ -192,7 +192,12 @@
   .tseg button:not([data-tag="unread"])[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
   .tseg button[data-tag="deep"][aria-pressed="true"] { background: var(--tag); }
   .fav { font: 400 18px/1 var(--body); padding: 2px 6px; color: var(--ink-2); }
-  .fav[aria-pressed="true"] { color: var(--tag); }
+  .fav[aria-pressed="true"] { color: #F2B705; }
+  .burst { position: fixed; z-index: 40; pointer-events: none; color: #F2B705; font: 400 88px/1 var(--body); transform: translate(-50%, -50%) scale(.4);
+    opacity: 0; animation: burst .7s ease-out; text-shadow: 0 2px 12px rgba(0, 0, 0, .18); }
+  .burst.off { color: var(--mute); }
+  @keyframes burst { 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 60% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -60%) scale(.9); } }
   .chips .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--line); }
   .tools .end { display: flex; gap: 8px; align-items: center; }
   .dlg .tagctl { margin-top: 18px; }
@@ -228,7 +233,9 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); transition: transform .32s cubic-bezier(.2, .8, .2, 1); }
   .sheet .deck { transform: translateY(calc(100% - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     background: rgba(250, 250, 250, .96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -12px 40px rgba(0, 0, 0, .12); }
-  .bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 16px; text-align: left; color: var(--ink-2); }
+  .deckbar { flex: none; display: flex; align-items: center; }
+  .deckbar .lng { flex: none; margin-right: 10px; padding: 7px 11px; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; color: var(--ink); }
+  .bar { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 16px; text-align: left; color: var(--ink-2); }
   .bar .ctx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar .menu { flex: none; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; padding: 7px 12px; color: var(--ink); }
   .bar .menu.on::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-radius: 50%; background: var(--tag); vertical-align: 1px; }
@@ -291,11 +298,10 @@
     .daynav { grid-area: day; justify-self: start; margin-left: -8px; }
   }
   @media (max-width: 700px) {
-    /* A phone: the masthead and actions, then the views, then the day. The language is in Settings. */
-    .nav { grid-template-areas: "brand brand . add settings" "views views views views views" "day day day day day"; }
-    .nav:has(#daynav[hidden]) { grid-template-areas: "brand brand . add settings" "views views views views views"; }
+    /* A phone: the masthead and actions, then the views and the language, then the day. */
+    .nav { grid-template-areas: "brand brand . add settings" "views views . . lang" "day day day day day"; }
+    .nav:has(#daynav[hidden]) { grid-template-areas: "brand brand . add settings" "views views . . lang"; }
     .views { justify-self: start; }
-    #langs { display: none; }
   }
   @media (max-width: 460px) {
     /* Four view pills share the second row. */
@@ -481,8 +487,8 @@ const UI = {
     tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
     tagsLabel: "Reading state", unfav: "Not a favorite",
     layout: { cards: "Cards", grid: "Grid" }, layoutLabel: "Layout",
-    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", done: "Done", hint: "Swipe left or right for another paper" },
-    settings: { name: "Settings", language: "Language",
+    deck: { prev: "Previous paper", next: "Next paper", menu: "Menu", done: "Done", hint: "Swipe left or right for another paper · double-tap to favorite" },
+    settings: { name: "Settings",
       push: { status: { hidden: "Not available in this browser.", ios: "On iPhone, notifications need the site on the Home Screen first.",
           denied: "Blocked in this browser's settings.", off: "Off on this device.", on: "On for this device." },
         go: { ios: "How to", denied: "How to", off: "Turn on", on: "Subscription" } } },
@@ -594,8 +600,8 @@ const UI = {
     tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
     tagsLabel: "阅读状态", unfav: "取消收藏",
     layout: { cards: "卡片", grid: "列表" }, layoutLabel: "布局",
-    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", done: "完成", hint: "左右滑动切换论文" },
-    settings: { name: "设置", language: "语言",
+    deck: { prev: "上一篇", next: "下一篇", menu: "菜单", done: "完成", hint: "左右滑动切换论文 · 双击收藏" },
+    settings: { name: "设置",
       push: { status: { hidden: "此浏览器不支持通知。", ios: "在 iPhone 上，需先把本站添加到主屏幕才能收到通知。",
           denied: "通知已在浏览器设置中被关闭。", off: "这台设备未开启。", on: "这台设备已开启。" },
         go: { ios: "查看步骤", denied: "查看步骤", off: "开启", on: "订阅信息" } } },
@@ -1080,6 +1086,29 @@ function paintTags() {
 }
 
 // A click on any tag button, in a card or the dialog.
+// A double tap on a card (not on its links or buttons) toggles the favorite, with a star where the finger was.
+let lastTap = null;
+function favTap(e) {
+  const card = e.target.closest(".dcard");
+  if (!card || e.target.closest("a, button, input, textarea, select, summary, details")) return false;
+  const now = Date.now(), prev = lastTap;
+  lastTap = { t: now, x: e.clientX, y: e.clientY, card };
+  if (!prev || prev.card !== card || now - prev.t > 350 || Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > 40) return false;
+  lastTap = null;
+  const key = card.querySelector("[data-key]")?.dataset.key;
+  if (!key) return false;
+  const fav = !tagOf(key).fav;
+  setTag(key, { fav });
+  const b = document.createElement("div");
+  b.className = "burst" + (fav ? "" : " off");
+  b.textContent = fav ? "★" : "☆";
+  b.style.left = e.clientX + "px";
+  b.style.top = e.clientY + "px";
+  b.onanimationend = () => b.remove();
+  document.body.append(b);
+  return true;
+}
+
 function onTagClick(e) {
   const b = e.target.closest("[data-tag]");
   const key = b?.closest("[data-key]")?.dataset.key;
@@ -1152,6 +1181,9 @@ async function init() {
   window.addEventListener("online", flush);
   $("list").onclick = (e) => {
     if (onTagClick(e)) return;
+    const lb = e.target.closest(".deckbar [data-lang]");
+    if (lb) return setLang(lb.dataset.lang);
+    if (favTap(e)) return;
     if (e.target.closest("[data-sheet]")) return setSheet(!document.body.classList.contains("sheet"));
     const st = e.target.closest("[data-step]");
     if (st) return stepCard(Number(st.dataset.step));
@@ -1411,7 +1443,8 @@ function renderDeck(sections) {
   const where = [...new Set([ui.views[view], $("h1").textContent])].filter(Boolean).join(" · ");
   const filtered = state.filter !== "all" || state.tag || state.q;
   $("list").innerHTML = `<div class="deck" id="deck">
-      <button class="bar mono" id="deck-bar" type="button" data-sheet><span class="ctx">${esc(where)}</span><span class="menu${filtered ? " on" : ""}" id="deck-menu"></span></button>
+      <div class="deckbar"><button class="bar mono" id="deck-bar" type="button" data-sheet><span class="ctx">${esc(where)}</span><span class="menu${filtered ? " on" : ""}" id="deck-menu"></span></button>
+        <button class="lng mono" type="button" data-lang="${lang === "zh" ? "en" : "zh"}" lang="${lang === "zh" ? "en" : "zh-CN"}">${lang === "zh" ? "EN" : "中文"}</button></div>
       ${deck.list.length ? `<article class="card dcard" id="dcard"></article>` : `<p class="empty">${esc(ui.empty)}</p>`}
     </div>`;
   setSheet(document.body.classList.contains("sheet"));
@@ -1435,7 +1468,7 @@ function paintCard(from) {
   c.innerHTML = `<header class="chead mono"><span class="secname">${esc(sec)}</span><span class="pos">
       <button type="button" data-step="-1" aria-label="${esc(ui.deck.prev)}"${deck.at === 0 ? " disabled" : ""}>←</button>
       <span id="deck-n">${deck.at + 1} / ${deck.list.length}</span>
-      <button type="button" data-step="1" aria-label="${esc(ui.deck.next)}"${deck.at === deck.list.length - 1 ? " disabled" : ""}>→</button></span></header>
+      <button type="button" data-step="1" aria-label="${esc(ui.deck.next)}"${deck.list.length < 2 ? " disabled" : ""}>→</button></span></header>
     <div class="cbody">${media(p)}${V().meta(p)}
       <h3 lang="en">${esc(p.title)}</h3>
       <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
@@ -1460,9 +1493,10 @@ function paintCard(from) {
   c.style.opacity = "";
 }
 
+// Past the last card comes the first again.
 function stepCard(dir) {
-  const to = deck.at + dir;
-  if (!$("dcard") || to < 0 || to >= deck.list.length) return false;
+  const to = deck.at + dir === deck.list.length ? 0 : deck.at + dir;
+  if (!$("dcard") || to < 0 || deck.list.length < 2) return false;
   deck.at = to;
   paintCard(dir);
   return true;
@@ -1562,16 +1596,9 @@ function showSettings() {
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div class="meta mono" lang="en">${esc(index?.title ?? "The Embodied Times")}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2>${esc(ui.settings.name)}</h2>
-    <h3 class="sect mono">${esc(ui.settings.language)}</h3>
-    <div class="setrow"><div class="seg" id="set-lang" role="group" aria-label="${esc(ui.settings.language)}">${Object.keys(UI).map((l) =>
-      `<button type="button" data-lang="${l}" lang="${UI[l].html}" aria-pressed="${l === lang}">${l === "zh" ? "中文" : "EN"}</button>`).join("")}</div></div>
     <h3 class="sect mono">${esc(ui.notifications)}</h3>
     <div class="setrow"><p id="push-status"></p><button class="go" id="push-go" type="button"></button></div>
     ${syncPart}`;
-  $("set-lang").onclick = (e) => {
-    const b = e.target.closest("[data-lang]");
-    if (b) { setLang(b.dataset.lang); showSettings(); }
-  };
   $("push-go").onclick = onNotify;
   if (sync.token) {
     $("tok-off").onclick = () => { sync.token = null; store.set("tags.token", null); sync.status = "ok"; showSettings(); refreshTags(); };
