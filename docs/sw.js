@@ -1,6 +1,6 @@
 // The Embodied Times service worker: shows the daily push notification, and keeps the last pages and data
 // so the installed app opens offline. Every same-origin GET goes to the network first; the cache is the fallback.
-const CACHE = "et-v1";
+const CACHE = "et-v2";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
@@ -26,7 +26,10 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   e.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      // Pages lets browsers keep a copy for 10 minutes (max-age=600): ask the server every time (a 304 is cheap), so
+      // a new version shows on the next open. A page load is fetched by its URL, since its request cannot be reused.
+      const res = await fetch(req.mode === "navigate" ? new Request(req.url, { credentials: "same-origin", cache: "no-cache" })
+        : new Request(req, { cache: "no-cache" }));
       if (res.ok) {
         const copy = res.clone();
         e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)));
