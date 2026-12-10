@@ -4,9 +4,9 @@
  "name_zh": "操作规划与感知",
  "description": "Task and motion planning, VLM-guided manipulation, affordances, pose estimation, articulated objects and non-prehensile manipulation.",
  "description_zh": "任务与运动规划、VLM 引导的操作、affordance、位姿估计、铰接物体以及非抓取式操作。",
- "count": 30,
- "primary": 21,
- "updated": "2026-12-09",
+ "count": 31,
+ "primary": 22,
+ "updated": "2026-12-10",
  "survey_updated": "2026-12-09",
  "survey": {
   "problems": "Manipulation outside fixed, well-modelled settings needs several hard pieces at once. Long-horizon tasks need symbolic structure, but continuous control does not break down cleanly into discrete operators. Contact-rich and non-prehensile actions such as pushing, scooping, insertion and extrinsic dexterity depend on dynamics that analytical models get only partly right and that are expensive to learn from data. Perception has to provide action-relevant structure: 6D pose under occlusion, articulation axes, affordances, spatial relations and keypoints on deformable objects. It has to do this for unseen categories and without dense human labels.\n\nThese problems are hard because errors compound over many steps and the sim-to-real gap grows with contact and deformation. Industrial users also expect close to 100% reliability, while learned policies can break under small changes in geometry. The open question is where to place structure (planners, physics, geometric priors) and where to place learning (VLMs, distilled policies, residual models).",
@@ -17,6 +17,57 @@
   "progress_zh": "已有多个混合系统报告了较强的真实世界结果。Push Anything 在 33 个物体上达到 98% 的成功率（[Push Anything](arxiv:2510.19974)）。MCFR 的连接器插接成功率达到 99.25%（[MCFR](arxiv:2610.09327)）。分层 bin-picking 将清箱率从 50.9% 提升到 100%（[bin-picking](arxiv:2608.28175)）。Fabrica 零样本迁移到真实多零件装配，成功率为 80%（[Fabrica](arxiv:2506.05168)），Neural MP 比基于采样的规划器高出 23%（[Neural MP](arxiv:2409.05864)）。FetchBot 在 1M 个仿真场景上训练，成功率达到 89.95%（[FetchBot](arxiv:2502.17894)）。规划方面，SLING 在 OGBench Scene 上把冻结 world model 的成功率从 3.7% 提升到 57.8%（[SLING](arxiv:2612.12812)）。Kinex 的 Code-as-Skill 将 RoboCasa 上的成功率从 41% 提高到 82%，翻了一倍（[Kinex](arxiv:2612.12448)）。\n\n总体趋势是把规划器、物理模型或几何提供的结构与学习模块结合起来，而可靠性最高的结果集中在范围较窄的工业任务上。仍有几处明显不足。杂乱场景中的 extrinsic dexterity 在真实世界的成功率只有约 50%（[DAPL](arxiv:2603.09882)）。几何红队测试把真实成功率从 90% 压到 22.5%（[Red-Teaming](arxiv:2509.12379)），说明策略对物体形状非常敏感。OmniManip、ComPose、ScrewSplat 等许多 VLM 和感知方向的工作在摘要中没有给出数字，难以相互比较。尚待解决的问题包括长时程接触丰富任务的稳健执行、无监督的符号学习，以及统一的基准。"
  },
  "papers": [
+  {
+   "id": "science-robotics:doi-10-1126-scirobotics-aek1820",
+   "src": "columns",
+   "home": "view=columns&col=science-robotics&open=doi-10-1126-scirobotics-aek1820",
+   "date": "2026-12-09",
+   "title": "Transformative perception: Robotic interaction with liquid and granular materials with evolving properties",
+   "authors": [
+    "Hang Yin",
+    "Anastasia Varava",
+    "Alexander Kravberg",
+    "Michael Welle",
+    "Danica Kragic"
+   ],
+   "abstract": "We propose the concept of transformative perception, a paradigm for modeling robotic action beyond a spatial rearrangement or a method of resolving kinematic uncertainty. Transformative perception serves as a deliberate probe of the transformation history of a physicochemical system. We illustrate the paradigm through the lens of autonomous chemical laboratories and food preparation in kitchens. In these domains, robots must manage substances like clumping powders or thickening liquids, where behavior is governed by hidden factors such as moisture or internal temperature, which are not immediately apparent to visual sensors. The robot must move beyond reasoning about an object’s current appearance and instead reason about its evolving state, accounting for substances in a constant, sometimes irreversible, process of change. Enabling such capacity is the key to an agentic loop for automated research and discovery, extending the recent success in digital space to physical laboratories.",
+   "summary": {
+    "tldr": "Perspective paper proposing \"transformative perception\": robots act to probe the hidden, evolving states of liquids and powders.",
+    "problem": "Robot perception and action usually treat objects as rigid things to rearrange, or treat actions as a way to resolve kinematic uncertainty. Materials in chemistry labs and kitchens, such as clumping powders or thickening liquids, change over time, sometimes irreversibly. Their behavior depends on hidden factors like moisture or internal temperature that cameras cannot see.",
+    "method": "The authors propose a conceptual paradigm in which a robot's action is a deliberate probe of a physicochemical system's transformation history. The robot reasons about how the material's state is evolving, not just how it looks now. They illustrate the idea with autonomous chemistry labs and food preparation.",
+    "results": "This is a perspective paper with no quantitative results. It argues that this capability is key to closing an agentic loop for automated research and discovery in physical labs.",
+    "why_it_matters": "It sets out a research agenda for embodied agents and self-driving labs that handle deformable, changing materials, but it offers no method or experiments.",
+    "tags": [
+     "robot perception",
+     "self-driving labs",
+     "granular and liquid manipulation",
+     "position paper"
+    ],
+    "tldr_zh": "观点文章，提出\"transformative perception\"：机器人通过主动操作探测液体和粉末随时间演化的隐藏状态。",
+    "problem_zh": "机器人的感知与动作通常把物体当作可重新摆放的刚体，或者把动作当作消除运动学不确定性的手段。化学实验室和厨房里的材料却在不断变化，有时不可逆，例如结块的粉末、变稠的液体。这些材料的行为取决于湿度、内部温度等视觉无法观测的隐藏因素。",
+    "method_zh": "作者提出一个概念性范式：机器人的动作是对物理化学系统演化历史的有意探测。机器人要推理材料状态如何演化，而不只看它当前的外观。文中以自主化学实验室和厨房烹饪为例说明这一思路。",
+    "results_zh": "这是一篇观点文章，没有定量结果。作者认为，这种能力是在物理实验室中实现自动化科研发现 agentic loop 的关键。",
+    "why_it_matters_zh": "文章为处理可变形、状态持续变化材料的具身智能体和自动化实验室提出了研究方向，但没有给出具体方法或实验。"
+   },
+   "figure": null,
+   "url": "https://doi.org/10.1126/scirobotics.aek1820",
+   "pdf": null,
+   "code": null,
+   "project": null,
+   "arxiv_id": null,
+   "venue": "Science Robotics",
+   "short": "SciRob",
+   "col": "science-robotics",
+   "tier": "article",
+   "tier_name": null,
+   "award": null,
+   "evidence": null,
+   "score": null,
+   "year": 2026,
+   "topics": [
+    "manipulation-planning-perception"
+   ]
+  },
   {
    "id": "arxiv:2612.12448",
    "src": "daily",

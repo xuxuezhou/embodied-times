@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T13:36:05+00:00",
- "papers": 641,
+ "updated": "2026-12-10T09:13:50+00:00",
+ "papers": 643,
  "topics": [
   {
    "id": "vla-foundation-policies",
@@ -91,6 +91,17 @@
    "survey_updated": "2026-12-09"
   },
   {
+   "id": "neural-rendering-3d-generation",
+   "name": "Neural Rendering & 3D Generation",
+   "name_zh": "神经渲染与三维生成",
+   "description": "Gaussian splatting, NeRF, inverse rendering, novel view synthesis, 3D scene understanding and generative 3D assets.",
+   "description_zh": "Gaussian splatting、NeRF、逆渲染、新视角合成、3D 场景理解与 3D 资产生成。",
+   "count": 32,
+   "primary": 25,
+   "updated": "2026-12-10",
+   "survey_updated": "2026-12-09"
+  },
+  {
    "id": "deep-rl-algorithms",
    "name": "Deep RL Algorithms",
    "name_zh": "深度强化学习算法",
@@ -102,25 +113,14 @@
    "survey_updated": "2026-12-09"
   },
   {
-   "id": "neural-rendering-3d-generation",
-   "name": "Neural Rendering & 3D Generation",
-   "name_zh": "神经渲染与三维生成",
-   "description": "Gaussian splatting, NeRF, inverse rendering, novel view synthesis, 3D scene understanding and generative 3D assets.",
-   "description_zh": "Gaussian splatting、NeRF、逆渲染、新视角合成、3D 场景理解与 3D 资产生成。",
-   "count": 31,
-   "primary": 25,
-   "updated": "2026-12-09",
-   "survey_updated": "2026-12-09"
-  },
-  {
    "id": "manipulation-planning-perception",
    "name": "Manipulation Planning & Perception",
    "name_zh": "操作规划与感知",
    "description": "Task and motion planning, VLM-guided manipulation, affordances, pose estimation, articulated objects and non-prehensile manipulation.",
    "description_zh": "任务与运动规划、VLM 引导的操作、affordance、位姿估计、铰接物体以及非抓取式操作。",
-   "count": 30,
-   "primary": 21,
-   "updated": "2026-12-09",
+   "count": 31,
+   "primary": 22,
+   "updated": "2026-12-10",
    "survey_updated": "2026-12-09"
   },
   {
@@ -371,9 +371,9 @@
    "name_zh": "生成式世界模拟",
    "description": "General-purpose video world models and physically grounded video generation for interactive, egocentric, driving or navigation simulation.",
    "description_zh": "通用视频世界模型与物理一致的视频生成，用于交互式、第一视角、自动驾驶或导航场景模拟。",
-   "count": 9,
-   "primary": 8,
-   "updated": "2026-12-09",
+   "count": 10,
+   "primary": 9,
+   "updated": "2026-12-10",
    "survey_updated": "2026-12-09"
   }
  ],

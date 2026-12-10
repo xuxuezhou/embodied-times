@@ -4693,6 +4693,19 @@
     "soft-bioinspired-robotics"
    ],
    "seen": "2026-12-09"
+  },
+  "arxiv:2612.12474": {
+   "topics": [
+    "generative-world-simulation",
+    "neural-rendering-3d-generation"
+   ],
+   "seen": "2026-12-10"
+  },
+  "science-robotics:doi-10-1126-scirobotics-aek1820": {
+   "topics": [
+    "manipulation-planning-perception"
+   ],
+   "seen": "2026-12-10"
   }
  },
  "taxonomy_date": "2026-12-09"
