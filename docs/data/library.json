@@ -1,6 +1,52 @@
 {
  "papers": [
   {
+   "id": "2456090f7f",
+   "added": "2026-12-10",
+   "issue": 5,
+   "source": {
+    "kind": "url",
+    "input": "https://zhoujingyu.com/nedo/#manipulation"
+   },
+   "title": "Neural Deformable Optimizer",
+   "authors": [
+    "Jingyu Zhou",
+    "Chenyang Zhou",
+    "Junjie Cao",
+    "Miles Macklin",
+    "Anka He Chen"
+   ],
+   "venue": null,
+   "year": 2026,
+   "url": "https://zhoujingyu.com/nedo/",
+   "pdf": "https://zhoujingyu.com/nedo.pdf",
+   "code": "https://github.com/zhojyu/nedo",
+   "project": "https://zhoujingyu.com/nedo/",
+   "arxiv_id": null,
+   "abstract": "We introduce Neural Deformable Optimizer (NeDO), a learned iterative solver for cloth simulation. It is capable of iteratively minimizing the incremental potential of implicit Euler, so numerical techniques such as penetration truncation can be interleaved with the learned iterations to achieve robust and penetration-free simulation. NeDO is trained fully unsupervised, without a teacher solver or simulation data: the incremental potential itself is the training loss. Compared with traditional numerical solvers, NeDO reaches a residual two orders of magnitude lower than VBD and four orders lower than Newton in the same wall-clock time, and runs faster than real-time on a two-layer outfit with 45K triangles on a single commodity GPU. In our tests, NeDO is also far less sensitive than traditional solvers to high mesh resolution, stiffness ratio, and mass ratio, and is stable under extreme deformation. Unlike learned one-shot simulators, which cannot be iterated to convergence and accumulate hundreds to thousands of intersections per frame, NeDO completes the same sequences with zero intersections. Since every iterate is an ordinary optimization state, more iterations buy more accuracy: a small budget runs fast, and a sufficient budget reaches numerical convergence. With only around 110K parameters, NeDO is trained only on a small amount of single-layer garment data, and takes less than 2 hours on a single commodity GPU to converge. NeDO generalizes to multi-layer garments and diverse unseen scenarios, including new energy formulations, volumetric objects and robotic manipulation tasks, while remaining penetration-free.",
+   "categories": [],
+   "figure": null,
+   "note": null,
+   "summary": {
+    "tldr": "A 110K-parameter learned iterative solver for cloth simulation. It converges far faster than VBD and Newton and has zero intersections.",
+    "problem": "Classical implicit cloth solvers (Newton, VBD) converge slowly on high-resolution, stiff or heterogeneous meshes. Learned one-shot simulators are fast but cannot be iterated to convergence, so they accumulate hundreds to thousands of intersections per frame.",
+    "method": "NeDO is a small GNN that acts as a learned optimizer. Each step takes the gradient of the implicit-Euler incremental potential (plus a short history of past gradients and updates) and outputs per-vertex position updates. Because every iterate is an ordinary optimization state, penetration truncation from classical contact handling can be interleaved with the learned steps. Training is fully unsupervised, with the incremental potential itself as the loss, so no teacher solver or simulation data is needed.",
+    "results": "In equal wall-clock time, NeDO reaches a residual two orders of magnitude lower than VBD and four orders lower than Newton. On a two-layer 45.4K-triangle outfit it runs at 64.98 effective FPS (5 iterations) with zero self, layer and body intersections; ContourCraft, SENC and ClothTransformer accumulate many intersections, and GIPC runs at only 0.28 FPS. It trains in 98 minutes on one RTX 4090 with 0.11M parameters, versus ≥24 h for HOOD and other learned baselines, and it generalizes to Franka shirt folding (134 FPS), volumetric bodies, plasticity, stitching and tearing.",
+    "why_it_matters": "It offers a fast, penetration-free deformable simulator that generalizes to robot cloth manipulation, with open code. It is useful for sim-to-real deformable manipulation, though fast motions with too few iterations can still diverge.",
+    "tags": [
+     "physics simulation",
+     "learned optimizer",
+     "deformable manipulation",
+     "graph neural networks"
+    ],
+    "tldr_zh": "11万参数的学习型迭代布料求解器，收敛远快于VBD与Newton，且零穿透",
+    "problem_zh": "传统隐式布料求解器（Newton、VBD）在高分辨率、高刚度比或质量比场景下收敛很慢。学习型one-shot模拟器虽然快，但不能迭代到收敛，每帧会累积成百上千个穿透。",
+    "method_zh": "NeDO用一个小型GNN充当学习型优化器：输入implicit Euler增量势能的梯度，以及历史梯度和更新量，输出逐顶点的位置更新。每个迭代结果都是普通的优化状态，因此可以在学习步骤之间穿插penetration truncation等经典接触处理。训练完全无监督，直接把增量势能当作loss，不需要教师求解器或仿真数据。",
+    "results_zh": "相同wall-clock时间内，NeDO的残差比VBD低两个数量级，比Newton低四个数量级。在45.4K三角形的双层服装上，5次迭代可达64.98有效FPS，自身、层间和人体穿透均为零；ContourCraft、SENC、ClothTransformer会出现大量穿透，GIPC只有0.28 FPS。模型仅0.11M参数，在单张RTX 4090上训练98分钟（HOOD等方法需≥24 h），并能泛化到Franka叠衣（134 FPS）、体积弹性体、塑性、缝合和撕裂等场景。",
+    "why_it_matters_zh": "它提供了快速、无穿透且代码开源的可变形体仿真器，并能直接用于机器人布料操作，对可变形物体操作的sim-to-real很有价值；需要注意的是，剧烈运动时如果迭代次数太少，仍可能发散。"
+   }
+  },
+  {
    "id": "2612.12474",
    "added": "2026-12-10",
    "issue": 4,
