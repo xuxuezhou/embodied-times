@@ -9,8 +9,15 @@
  ],
  "vapid_public_key": "BPArl5PZ2R9-sGbUH_imO2qktZW0I5gByNPpmjTxXZ-WwWzhAyXh3bL7EQQTn5NXp-jvUidfqxK1DFc4m-wzF6A",
  "repo": "xuxuezhou/embodied-times",
- "updated": "2026-12-09T06:07:00+00:00",
+ "updated": "2026-12-10T13:16:28+00:00",
  "days": [
+  {
+   "date": "2026-12-10",
+   "headline": "World models and fast simulators lead a robotics-heavy day",
+   "headline_zh": "World model 与高速仿真器领衔，今日以机器人论文为主",
+   "selected": 30,
+   "total": 574
+  },
   {
    "date": "2026-12-09",
    "headline": "World action models get persistent state, touch and better action following",
