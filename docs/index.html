@@ -265,10 +265,20 @@
   .chat .msg code { font: 400 13px/1.4 var(--mono); }
   .chat .msg a { color: inherit; }
   .chat .msg.wait { color: var(--mute); background: none; padding-left: 0; font-size: 13px; }
-  .chat form { display: flex; gap: 8px; align-items: end; margin-top: 12px; }
-  .chat textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 160px; padding: 11px 12px; resize: none; font: 400 16px/1.4 var(--body);
-    color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; user-select: text; -webkit-user-select: text; }
-  .chat form .go { margin: 0; flex: none; }
+  .chat-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .chat .chat-top h3 { margin: 0 0 10px; font: 500 11px/1.2 var(--mono); letter-spacing: .06em; color: var(--tag); text-transform: uppercase; }
+  .chat .chat-top .linkish { font-size: 11px; }
+  .chatform { display: flex; gap: 6px; align-items: end; margin-top: 12px; }
+  .chatform select { flex: none; height: 40px; padding: 0 8px; font: 500 12px/1 var(--mono); color: var(--ink); background: var(--ground-2);
+    border: 1px solid var(--line); border-radius: 10px; }
+  .chatform textarea { flex: 1; min-width: 0; height: 40px; max-height: 120px; padding: 9px 11px; resize: none; font: 400 16px/1.35 var(--body);
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; user-select: text; -webkit-user-select: text; }
+  .chatform .go { margin: 0; flex: none; height: 40px; padding: 0 14px; }
+  /* A card's foot: the tags, then the chat input; it stays put while the content scrolls. */
+  .cdock { flex: none; border-top: 1px solid var(--line); }
+  .cdock .cfoot { border-top: 0; }
+  .cdock .chatform { margin: 0; padding: 0 10px calc(8px + env(safe-area-inset-bottom)) 12px; }
+  .dcard:not(.full) .cdock .chatform { padding-bottom: 10px; }
   .chat .fine { margin: 8px 0 0; color: var(--mute); font-size: 12px; }
   .dcard:not(.full) .cbody > .chat { display: none; }
   .chat .linkish { padding: 0; color: var(--mute); text-decoration: underline; font: inherit; }
@@ -440,7 +450,7 @@ const UI = {
     prev: "Prev", next: "Next", prevLabel: "Previous day", nextLabel: "Next day", chooseDay: "Choose day",
     all: "All", topPicks: "Top picks", topPick: "Top pick", open: "Summary", close: "Close", dialog: "Paper summary",
     blocks: { problem: "Problem", method: "Method", results: "Results", why_it_matters: "Why it matters" }, abstract: "Abstract",
-    chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", send: "Send", stop: "Stop", clear: "Clear",
+    chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", model: "Model", send: "Send", stop: "Stop", clear: "Clear",
       reading: (tool) => (tool === "WebSearch" ? "Searching the web…" : "Reading the paper…"), thinking: "Thinking…",
       nosrv: "Connect your Mac's chat server in Settings to discuss papers here.",
       failed: "Your Mac did not answer. Is the chat server running and Tailscale on?", badkey: "The chat server rejected the key. Reconnect it in Settings.",
@@ -564,7 +574,7 @@ const UI = {
     prev: "上一期", next: "下一期", prevLabel: "上一期", nextLabel: "下一期", chooseDay: "选择日期",
     all: "全部", topPicks: "精选", topPick: "精选", open: "总结", close: "关闭", dialog: "论文总结",
     blocks: { problem: "问题", method: "方法", results: "结果", why_it_matters: "意义" }, abstract: "摘要",
-    chat: { title: "和 Claude 讨论", placeholder: "关于这篇论文，问点什么…", send: "发送", stop: "停止", clear: "清空",
+    chat: { title: "和 Claude 讨论", placeholder: "问问这篇论文…", model: "模型", send: "发送", stop: "停止", clear: "清空",
       reading: (tool) => (tool === "WebSearch" ? "正在搜索…" : "正在读论文…"), thinking: "正在思考…",
       nosrv: "在设置里连接你 Mac 上的聊天服务后，就能在这里讨论论文。",
       failed: "Mac 没有响应。聊天服务在运行吗？Tailscale 开着吗？", badkey: "聊天服务拒绝了这个密钥，请在设置里重新连接。",
@@ -1237,6 +1247,7 @@ async function init() {
   };
   PHONE.onchange = () => paint();
   bindSwipes();
+  bindChats();
   window.addEventListener("online", flush);
   $("list").onclick = (e) => {
     if (onTagClick(e)) return;
@@ -1488,9 +1499,9 @@ function openPaper(id) {
     <details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>
     ${myNote(p)}<div class="plinks">${links(p)}</div>
     ${topicUI("rel", paperKey(p), "related")}
-    ${chatUI(p)}`;
+    ${chatUI(p, true)}`;
   modal(ui.dialog);
-  loadChat($("dlg-body").querySelector(".chat"));
+  paintChat(paperKey(p));
   $("dlg-body").scrollTop = 0;
   setURL(id);
 }
@@ -1504,13 +1515,27 @@ const chatLog = (key) => store.get("chat.log")?.[key] ?? [];
 const saveLog = (key, msgs) => store.set("chat.log", { ...store.get("chat.log"), [key]: msgs.slice(-60) });
 const live = new Map();  // key -> { msgs, note, ctl } while an answer streams
 
-function chatUI(p) {
+const MODELS = [["opus", "Opus"], ["sonnet", "Sonnet"], ["haiku", "Haiku"]];
+const chatModel = () => (MODELS.some(([m]) => m === store.get("chat.model")) ? store.get("chat.model") : "opus");
+const chatErr = new Map();  // key -> the last error shown under the conversation
+
+// The input: the model, the question and Send (Stop while an answer streams). On a card it sits in the card's foot
+// under the tags, so it stays put while the card scrolls or changes; in the desktop dialog, under the conversation.
+function chatForm(p) {
   const c = ui.chat, key = paperKey(p);
-  return `<section class="chat" data-chatkey="${esc(key)}" data-id="${esc(p.id)}"><h3 class="mono">${esc(c.title)}</h3><div class="msgs"></div>
-    ${chatSrv()
-      ? `<form><textarea rows="1" placeholder="${esc(c.placeholder)}" enterkeyhint="send"></textarea><button class="go" type="submit">${esc(c.send)}</button></form>
-         <p class="fine">${esc(c.private)} <button class="linkish" type="button" data-chatclear>${esc(c.clear)}</button></p>`
-      : `<p class="fine">${esc(c.nosrv)}</p>`}</section>`;
+  return `<form class="chatform" data-chatkey="${esc(key)}" data-id="${esc(p.id)}">
+    <select data-chatmodel aria-label="${esc(c.model)}">${MODELS.map(([m, label]) => `<option value="${m}"${m === chatModel() ? " selected" : ""}>${label}</option>`).join("")}</select>
+    <textarea rows="1" placeholder="${esc(c.placeholder)}" enterkeyhint="send" aria-label="${esc(c.placeholder)}"></textarea>
+    <button class="go" type="submit">${esc(live.has(key) ? c.stop : c.send)}</button></form>`;
+}
+
+// The conversation, at the end of the paper's content.
+function chatUI(p, withForm) {
+  const c = ui.chat, key = paperKey(p);
+  return `<section class="chat" data-chatkey="${esc(key)}"><div class="chat-top"><h3 class="mono">${esc(c.title)}</h3>
+      ${chatSrv() ? `<button class="linkish mono" type="button" data-chatclear="${esc(key)}">${esc(c.clear)}</button>` : ""}</div>
+    <div class="msgs"></div>
+    ${chatSrv() ? `${withForm ? chatForm(p) : ""}<p class="fine">${esc(c.private)}</p>` : `<p class="fine">${esc(c.nosrv)}</p>`}</section>`;
 }
 
 // A little Markdown: paragraphs, "- " lists, **bold**, `code` and http(s) links, all escaped first.
@@ -1527,19 +1552,19 @@ function md(text) {
 
 const chatBoxes = (key) => [...document.querySelectorAll(".chat")].filter((b) => b.dataset.chatkey === key);
 
-function paintChat(box) {
-  const key = box.dataset.chatkey, l = live.get(key), msgs = l?.msgs ?? chatLog(key);
-  box.querySelector(".msgs").innerHTML = msgs.filter((m) => m.text).map((m) =>
+// Paints the conversation of `key` wherever it is shown, and the Send/Stop of its inputs. While an answer streams
+// into a full-screen card, the card follows it down.
+function paintChat(key) {
+  const l = live.get(key), msgs = l?.msgs ?? chatLog(key), note = l?.note || chatErr.get(key);
+  const html = msgs.filter((m) => m.text).map((m) =>
     `<div class="msg ${m.me ? "me" : "ai"}">${m.me ? esc(m.text).replace(/\n/g, "<br>") : md(m.text)}</div>`).join("")
-    + (l?.note || box.dataset.err ? `<div class="msg wait mono">${esc(l?.note || box.dataset.err)}</div>` : "");
-  const btn = box.querySelector("form .go");
-  if (btn) btn.textContent = l ? ui.chat.stop : ui.chat.send;
-}
-
-function loadChat(box) {
-  if (!box) return;
-  bindChat(box);
-  paintChat(box);
+    + (note ? `<div class="msg wait mono">${esc(note)}</div>` : "");
+  for (const box of chatBoxes(key)) {
+    box.querySelector(".msgs").innerHTML = html;
+    const body = box.closest(".dcard.full .cbody");
+    if (l && body) body.scrollTop = body.scrollHeight;
+  }
+  for (const f of document.querySelectorAll(".chatform")) if (f.dataset.chatkey === key) f.querySelector(".go").textContent = l ? ui.chat.stop : ui.chat.send;
 }
 
 // The paper for Claude: what the page knows of it, in both languages where it has them.
@@ -1555,14 +1580,14 @@ async function ask(key, p, text) {
   const l = { msgs: [...msgs, ans], note: ui.chat.thinking, ctl: new AbortController() };
   live.set(key, l);
   saveLog(key, msgs);
-  const paint = () => chatBoxes(key).forEach(paintChat);
-  chatBoxes(key).forEach((b) => delete b.dataset.err);
+  const paint = () => paintChat(key);
+  chatErr.delete(key);
   paint();
   let err = null;
   try {
     const r = await fetch(srv.url.replace(/\/$/, "") + "/chat", { method: "POST", signal: l.ctl.signal,
       headers: { Authorization: `Bearer ${srv.key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ paper: chatPaper(p), messages: msgs.map((m) => ({ role: m.me ? "user" : "assistant", text: m.text })) }) });
+      body: JSON.stringify({ model: chatModel(), paper: chatPaper(p), messages: msgs.map((m) => ({ role: m.me ? "user" : "assistant", text: m.text })) }) });
     if (r.status === 401) throw new Error(ui.chat.badkey);
     if (!r.ok || !r.body) throw new Error(ui.chat.failed);
     const reader = r.body.getReader(), dec = new TextDecoder();
@@ -1588,33 +1613,49 @@ async function ask(key, p, text) {
   }
   live.delete(key);
   if (ans.text) saveLog(key, [...msgs, ans]);
-  chatBoxes(key).forEach((b) => { if (err) b.dataset.err = err; else delete b.dataset.err; paintChat(b); });
+  if (err) chatErr.set(key, err);
+  paintChat(key);
 }
 
-function bindChat(box) {
-  const form = box.querySelector("form");
-  if (!form || form.dataset.bound) return;
-  form.dataset.bound = "1";
-  const ta = form.querySelector("textarea"), key = box.dataset.chatkey;
-  ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
-  ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !PHONE.matches) { e.preventDefault(); form.requestSubmit(); } };
-  form.onsubmit = (e) => {
+// Every chat input and Clear, wherever they are (cards and dialogs are painted again often): one set of listeners.
+function bindChats() {
+  document.addEventListener("submit", (e) => {
+    const form = e.target.closest(".chatform");
+    if (!form) return;
     e.preventDefault();
+    const key = form.dataset.chatkey, ta = form.querySelector("textarea");
     if (live.has(key)) return live.get(key).ctl.abort();
     const text = ta.value.trim();
     if (!text) return;
     ta.value = "";
     ta.style.height = "";
-    ask(key, byId.get(box.dataset.id), text);
-  };
-  box.querySelector("[data-chatclear]").onclick = () => {
-    if (live.has(key)) return;
+    ta.blur();
+    if (form.closest(".dcard")) setFull(true);  // the answer shows in the card's full view
+    ask(key, byId.get(form.dataset.id), text);
+  });
+  document.addEventListener("input", (e) => {
+    const ta = e.target.closest(".chatform textarea");
+    if (ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; }
+  });
+  document.addEventListener("keydown", (e) => {
+    const ta = e.target.closest?.(".chatform textarea");
+    if (ta && e.key === "Enter" && !e.shiftKey && !e.isComposing && !PHONE.matches) { e.preventDefault(); ta.form.requestSubmit(); }
+  });
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-chatmodel]");
+    if (!sel) return;
+    store.set("chat.model", sel.value);
+    document.querySelectorAll("[data-chatmodel]").forEach((x) => { x.value = sel.value; });
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-chatclear]");
+    if (!b || live.has(b.dataset.chatclear)) return;
     const log = { ...store.get("chat.log") };
-    delete log[key];
+    delete log[b.dataset.chatclear];
     store.set("chat.log", log);
-    delete box.dataset.err;
-    chatBoxes(key).forEach(paintChat);
-  };
+    chatErr.delete(b.dataset.chatclear);
+    paintChat(b.dataset.chatclear);
+  });
 }
 
 // Card mode, on a phone: one paper per screen. The deck is the filtered papers in page order; the card
@@ -1663,15 +1704,15 @@ function paintCard(from) {
       <div class="plinks">${links(p)}</div>
       ${topicUI("rel", paperKey(p), "related")}
       ${p.abstract ? `<details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>` : ""}
-      ${chatUI(p)}
+      ${chatUI(p, false)}
       <p class="hint mono">${esc(ui.deck.hint)}</p></div>
-    ${tagUI("ctl", paperKey(p), "tagctl cfoot")}`;
+    <div class="cdock">${tagUI("ctl", paperKey(p), "tagctl cfoot")}${chatSrv() ? chatForm(p) : ""}</div>`;
   store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
   c.classList.remove("fly", "live");
   c.style.transform = c.style.opacity = "";
   if (from) { c.classList.remove("rise"); c.getBoundingClientRect(); c.classList.add("rise"); }
   $("dcard").querySelector(".cbody").scrollTop = 0;
-  if (c.classList.contains("full")) loadChat(c.querySelector(".chat"));
+  paintChat(paperKey(p));
 }
 
 // The card flies off to the side it was swiped to (dir 1: left, the next card), then the next one rises from behind.
@@ -1689,7 +1730,7 @@ function flyCard(dir, dx = 0) {
 function setFull(on) {
   const c = $("dcard");
   if (!c || on === c.classList.contains("full")) return;
-  if (on) { c.classList.add("full"); c.querySelector(".cbody").scrollTop = 0; loadChat(c.querySelector(".chat")); return; }
+  if (on) { c.classList.add("full"); c.querySelector(".cbody").scrollTop = 0; return; }
   c.classList.add("closing");
   setTimeout(() => { c.classList.remove("full", "closing"); c.style.transform = ""; c.querySelector(".cbody").scrollTop = 0; }, 200);
 }
