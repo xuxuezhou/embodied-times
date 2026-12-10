@@ -12,7 +12,6 @@ Usage:
   python run.py --add-paper        # add the paper a GitHub issue submits (ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY) to the library
   python run.py --upsert FILE      # write a saved library entry (from --add-paper's ENTRY_FILE) into docs/data/library.json
   python run.py --deliver-paper ID # push the library paper ID, once the published site lists it
-  python run.py --chat             # answer the newest question of the paper-chat issue ISSUE_NUMBER into $REPLY_FILE
   python run.py --columns          # update the columns due today: journals, and conference editions in their windows
   python run.py --columns --backfill [--only corl-2025,science-robotics]  # every edition since 2025; resumable
   python run.py --columns-deliver  # one notification for the column papers added since the last one, then mark them
@@ -36,7 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from digest import chat, columns, fetch, library, llm, mailer, notify, topics
+from digest import columns, fetch, library, llm, mailer, notify, topics
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "docs" / "data"
@@ -152,17 +151,6 @@ def deliver(day: dict, cfg: dict) -> None:
     if cfg["email"]["enabled"]:
         mailer.send_email(*mailer.render_email(day, cfg))
         log.info("email sent")
-
-
-def chat_reply(cfg: dict) -> int:
-    """Answer the newest question of the paper-chat issue ISSUE_NUMBER in GITHUB_REPOSITORY; the answer goes to $REPLY_FILE."""
-    try:
-        text = chat.answer_issue(os.environ["GITHUB_REPOSITORY"], int(os.environ["ISSUE_NUMBER"]), cfg)
-    except (chat.ChatError, llm.ClaudeError) as e:
-        log.error("no answer: %s", e)
-        return 1
-    Path(os.environ["REPLY_FILE"]).write_text(text + "\n\n<!-- paper-chat -->\n")
-    return 0
 
 
 def add_paper(cfg: dict) -> int:
@@ -300,7 +288,6 @@ def main() -> int:
                     help="add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY submits to the library")
     ap.add_argument("--upsert", type=Path, metavar="FILE", help="write a saved library entry into docs/data/library.json")
     ap.add_argument("--deliver-paper", metavar="ID", help="push the library paper ID, once the published site lists it")
-    ap.add_argument("--chat", action="store_true", help="answer the newest question of the paper-chat issue ISSUE_NUMBER into $REPLY_FILE")
     ap.add_argument("--columns", action="store_true", help="update the columns due today")
     ap.add_argument("--backfill", action="store_true", help="with --columns: every edition since 2025 and journals since the start date")
     ap.add_argument("--only", default="", metavar="IDS", help="with --columns: only these columns or venues, comma-separated")
@@ -330,8 +317,6 @@ def main() -> int:
         log.info("delivered %s", args.deliver_paper)
         return 0
 
-    if args.chat:
-        return chat_reply(cfg)
     if args.columns:
         return update_columns(cfg, args.backfill, args.only)
     if args.columns_deliver:

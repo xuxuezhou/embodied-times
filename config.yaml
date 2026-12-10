@@ -42,10 +42,10 @@ library:
   model: opus                     # identifies the paper with web search, then summarizes it from the paper itself
   effort: medium
 
-# Discussing a paper with Claude from the page (a paper-chat issue the paper-chat workflow answers).
+# Discussing a paper with Claude from the page's chat box, through scripts/chat_server.py on your Mac.
 chat:
   model: opus                     # reads the paper itself (WebFetch) when the summary is not enough
-  effort: medium
+  effort: low                     # low answers in seconds; medium thinks longer
 
 # Columns: award papers, orals and spotlights of CoRL, RSS, ICRA, IROS, NeurIPS, ICML, ICLR, CVPR, ICCV and ECCV, and
 # new articles in Science Robotics, T-RO, IJRR, RA-L, Nature, Nature Machine Intelligence and Science.

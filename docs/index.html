@@ -271,6 +271,7 @@
   .chat form .go { margin: 0; flex: none; }
   .chat .fine { margin: 8px 0 0; color: var(--mute); font-size: 12px; }
   .dcard:not(.full) .cbody > .chat { display: none; }
+  .chat .linkish { padding: 0; color: var(--mute); text-decoration: underline; font: inherit; }
   .fav.bounce { animation: bounce .45s ease; }
   @keyframes bounce { 40% { transform: scale(1.45); } 70% { transform: scale(.9); } }
   .dcard img { pointer-events: none; -webkit-user-drag: none; }
@@ -439,10 +440,16 @@ const UI = {
     prev: "Prev", next: "Next", prevLabel: "Previous day", nextLabel: "Next day", chooseDay: "Choose day",
     all: "All", topPicks: "Top picks", topPick: "Top pick", open: "Summary", close: "Close", dialog: "Paper summary",
     blocks: { problem: "Problem", method: "Method", results: "Results", why_it_matters: "Why it matters" }, abstract: "Abstract",
-    chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", send: "Send", you: "You", claude: "Claude",
-      thinking: "Claude is reading and thinking… about a minute", notoken: "Connect a token in Settings (with Issues: Read and write) to discuss papers here.",
-      loading: "Loading the conversation…", failed: "Could not reach GitHub. Try again.", noissue: "This token cannot open issues. Add Issues: Read and write to it.",
-      slow: "No answer yet. It may still come; reopen the paper later.", public: "The conversation is saved as an issue in the public repo." },
+    chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", send: "Send", stop: "Stop", clear: "Clear",
+      reading: (tool) => (tool === "WebSearch" ? "Searching the web…" : "Reading the paper…"), thinking: "Thinking…",
+      nosrv: "Connect your Mac's chat server in Settings to discuss papers here.",
+      failed: "Your Mac did not answer. Is the chat server running and Tailscale on?", badkey: "The chat server rejected the key. Reconnect it in Settings.",
+      private: "Answered by Claude on your Mac with your subscription. The conversation stays on this device.",
+      set: { title: "Claude chat", none: "Not connected", ok: "Connected", url: "Server address", key: "Key", connect: "Connect", disconnect: "Disconnect",
+        checking: "Checking…", intro: "The chat box under each paper talks to Claude through scripts/chat_server.py on your Mac, on your subscription, over Tailscale.",
+        steps: ["On the Mac: python3 scripts/chat_server.py, then tailscale serve --bg 8791.", "Address: the https://….ts.net address tailscale serve prints.",
+          "Key: the output of python3 scripts/chat_server.py --show-key."],
+        bad: "Could not reach the server, or the key is wrong." } },
     notifications: "Notifications",
     step: (n) => `Step ${n}`, copy: "Copy", copied: "Copied",
     push: {
@@ -557,10 +564,16 @@ const UI = {
     prev: "上一期", next: "下一期", prevLabel: "上一期", nextLabel: "下一期", chooseDay: "选择日期",
     all: "全部", topPicks: "精选", topPick: "精选", open: "总结", close: "关闭", dialog: "论文总结",
     blocks: { problem: "问题", method: "方法", results: "结果", why_it_matters: "意义" }, abstract: "摘要",
-    chat: { title: "和 Claude 讨论", placeholder: "关于这篇论文，问点什么…", send: "发送", you: "你", claude: "Claude",
-      thinking: "Claude 正在读论文、思考…约一分钟", notoken: "在设置里连接令牌（需要 Issues: Read and write）后，就能在这里讨论论文。",
-      loading: "正在加载对话…", failed: "连不上 GitHub，请重试。", noissue: "这个令牌不能创建 issue，请给它加上 Issues: Read and write。",
-      slow: "还没有回答，可能稍后才到，过会儿再打开这篇论文看看。", public: "对话以 issue 的形式保存在公开仓库里。" },
+    chat: { title: "和 Claude 讨论", placeholder: "关于这篇论文，问点什么…", send: "发送", stop: "停止", clear: "清空",
+      reading: (tool) => (tool === "WebSearch" ? "正在搜索…" : "正在读论文…"), thinking: "正在思考…",
+      nosrv: "在设置里连接你 Mac 上的聊天服务后，就能在这里讨论论文。",
+      failed: "Mac 没有响应。聊天服务在运行吗？Tailscale 开着吗？", badkey: "聊天服务拒绝了这个密钥，请在设置里重新连接。",
+      private: "由你 Mac 上的 Claude 用你的订阅回答，对话只保存在这台设备上。",
+      set: { title: "Claude 聊天", none: "未连接", ok: "已连接", url: "服务地址", key: "密钥", connect: "连接", disconnect: "断开",
+        checking: "正在验证…", intro: "每篇论文下的聊天框通过 Tailscale 连到你 Mac 上的 scripts/chat_server.py，用你的订阅调用 Claude。",
+        steps: ["在 Mac 上运行 python3 scripts/chat_server.py，再运行 tailscale serve --bg 8791。", "服务地址：tailscale serve 打印的 https://….ts.net 地址。",
+          "密钥：python3 scripts/chat_server.py --show-key 的输出。"],
+        bad: "连不上服务，或者密钥不对。" } },
     notifications: "通知",
     step: (n) => `第 ${n} 步`, copy: "复制", copied: "已复制",
     push: {
@@ -1482,20 +1495,22 @@ function openPaper(id) {
   setURL(id);
 }
 
-// Discussing a paper with Claude. One issue per paper, label paper-chat, title "Chat: <title> [<key>]": its body is
-// the first question and the paper's details; later questions are comments. The paper-chat workflow answers each
-// as a comment by its bot, in about a minute; the page polls the comments until the answer is there.
-const CHAT = { POLL_MS: 6000, GIVE_UP_MS: 8 * 60 * 1000 };
+// Discussing a paper with Claude: the chat server on the reader's Mac (scripts/chat_server.py, reached over
+// Tailscale) runs claude on their subscription and streams the answer. The conversation lives in this browser,
+// per paper, and goes whole to the server with each question, with the paper's details.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const chats = new Map();  // key -> { issue, msgs: [{ me, text }], waiting }
+const chatSrv = () => store.get("chat.server");  // { url, key } or null
+const chatLog = (key) => store.get("chat.log")?.[key] ?? [];
+const saveLog = (key, msgs) => store.set("chat.log", { ...store.get("chat.log"), [key]: msgs.slice(-60) });
+const live = new Map();  // key -> { msgs, note, ctl } while an answer streams
 
 function chatUI(p) {
   const c = ui.chat, key = paperKey(p);
   return `<section class="chat" data-chatkey="${esc(key)}" data-id="${esc(p.id)}"><h3 class="mono">${esc(c.title)}</h3><div class="msgs"></div>
-    ${sync.token && repo()
+    ${chatSrv()
       ? `<form><textarea rows="1" placeholder="${esc(c.placeholder)}" enterkeyhint="send"></textarea><button class="go" type="submit">${esc(c.send)}</button></form>
-         <p class="fine">${esc(c.public)}</p>`
-      : `<p class="fine">${esc(c.notoken)}</p>`}</section>`;
+         <p class="fine">${esc(c.private)} <button class="linkish" type="button" data-chatclear>${esc(c.clear)}</button></p>`
+      : `<p class="fine">${esc(c.nosrv)}</p>`}</section>`;
 }
 
 // A little Markdown: paragraphs, "- " lists, **bold**, `code` and http(s) links, all escaped first.
@@ -1510,118 +1525,96 @@ function md(text) {
   }).join("");
 }
 
-const stripMarks = (t) => t.replace(/<!--[\s\S]*?-->/g, "").replace(/<details>[\s\S]*<\/details>/, "").trim();
+const chatBoxes = (key) => [...document.querySelectorAll(".chat")].filter((b) => b.dataset.chatkey === key);
 
-function paintChat(box, note) {
-  const st = chats.get(box.dataset.chatkey), c = ui.chat;
-  box.querySelector(".msgs").innerHTML = (st?.msgs ?? []).map((m) => `<div class="msg ${m.me ? "me" : "ai"}">${m.me ? esc(m.text).replace(/\n/g, "<br>") : md(m.text)}</div>`).join("")
-    + (note ? `<div class="msg wait mono">${esc(note)}</div>` : st?.waiting ? `<div class="msg wait mono">${esc(c.thinking)}</div>` : "");
+function paintChat(box) {
+  const key = box.dataset.chatkey, l = live.get(key), msgs = l?.msgs ?? chatLog(key);
+  box.querySelector(".msgs").innerHTML = msgs.filter((m) => m.text).map((m) =>
+    `<div class="msg ${m.me ? "me" : "ai"}">${m.me ? esc(m.text).replace(/\n/g, "<br>") : md(m.text)}</div>`).join("")
+    + (l?.note || box.dataset.err ? `<div class="msg wait mono">${esc(l?.note || box.dataset.err)}</div>` : "");
+  const btn = box.querySelector("form .go");
+  if (btn) btn.textContent = l ? ui.chat.stop : ui.chat.send;
 }
 
-async function findChatIssue(key) {
-  const known = store.get("chat.issues")?.[key];
-  if (known) return known;
-  for (let page = 1; page < 20; page++) {
-    const r = await gh(`/issues?labels=paper-chat&state=all&per_page=100&page=${page}`, sync.token);
-    if (!r.ok) throw new Error(r.status);
-    const list = await r.json();
-    const hit = list.find((i) => i.title.endsWith(`[${key}]`));
-    if (hit) { store.set("chat.issues", { ...store.get("chat.issues"), [key]: hit.number }); return hit.number; }
-    if (list.length < 100) return null;
-  }
-  return null;
-}
-
-async function fetchChat(key) {
-  const st = chats.get(key);
-  const [ir, cr] = await Promise.all([gh(`/issues/${st.issue}`, sync.token), gh(`/issues/${st.issue}/comments?per_page=100`, sync.token)]);
-  if (!ir.ok || !cr.ok) throw new Error(ir.status + " " + cr.status);
-  const issue = await ir.json(), comments = await cr.json();
-  st.msgs = [{ me: true, text: stripMarks(issue.body ?? "") }, ...comments.map((x) => ({ me: x.user?.type !== "Bot", text: stripMarks(x.body ?? "") }))]
-    .filter((m) => m.text);
-  st.waiting = st.msgs.length > 0 && st.msgs.at(-1).me;
-}
-
-async function loadChat(box) {
-  if (!box || !sync.token || !repo()) return;
-  const key = box.dataset.chatkey;
+function loadChat(box) {
+  if (!box) return;
   bindChat(box);
-  if (!chats.has(key)) {
-    chats.set(key, { issue: null, msgs: [], waiting: false });
-    paintChat(box, ui.chat.loading);
-    try {
-      chats.get(key).issue = await findChatIssue(key);
-      if (chats.get(key).issue) await fetchChat(key);
-    } catch { chats.delete(key); return paintChat(box, ui.chat.failed); }
-  }
   paintChat(box);
-  if (chats.get(key).waiting) pollChat(key);
 }
 
-const liveBoxes = (key) => [...document.querySelectorAll(".chat")].filter((b) => b.dataset.chatkey === key);
+// The paper for Claude: what the page knows of it, in both languages where it has them.
+function chatPaper(p) {
+  const s = p?.summary ?? {};
+  return [["Title", p?.title], ["Authors", p?.authors?.join(", ")], ["Link", http(p?.url)], ["Venue", p?.venue], ["TL;DR", s.tldr],
+    ["TL;DR (zh)", s.tldr_zh], ...Object.keys(ui.blocks).map((k) => [k, s[k]]), ["Abstract", p?.abstract]]
+    .filter(([, v]) => v).map(([k, v]) => `**${k}:** ${v}`).join("\n\n");
+}
 
-async function pollChat(key) {
-  const st = chats.get(key);
-  if (st.polling) return;
-  st.polling = true;
-  const start = Date.now();
-  while (st.waiting && Date.now() - start < CHAT.GIVE_UP_MS) {
-    await sleep(CHAT.POLL_MS);
-    if (!liveBoxes(key).length) break;  // the paper was closed; reopening it polls again
-    try { await fetchChat(key); } catch {}
-    liveBoxes(key).forEach((b) => paintChat(b));
+async function ask(key, p, text) {
+  const srv = chatSrv(), msgs = [...chatLog(key), { me: true, text }], ans = { me: false, text: "" };
+  const l = { msgs: [...msgs, ans], note: ui.chat.thinking, ctl: new AbortController() };
+  live.set(key, l);
+  saveLog(key, msgs);
+  const paint = () => chatBoxes(key).forEach(paintChat);
+  chatBoxes(key).forEach((b) => delete b.dataset.err);
+  paint();
+  let err = null;
+  try {
+    const r = await fetch(srv.url.replace(/\/$/, "") + "/chat", { method: "POST", signal: l.ctl.signal,
+      headers: { Authorization: `Bearer ${srv.key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ paper: chatPaper(p), messages: msgs.map((m) => ({ role: m.me ? "user" : "assistant", text: m.text })) }) });
+    if (r.status === 401) throw new Error(ui.chat.badkey);
+    if (!r.ok || !r.body) throw new Error(ui.chat.failed);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, i).replace(/^data: /, "");
+        buf = buf.slice(i + 2);
+        let ev;
+        try { ev = JSON.parse(line); } catch { continue; }
+        if (ev.text) { ans.text += ev.text; l.note = ""; }
+        if (ev.tool) l.note = ui.chat.reading(ev.tool);
+        if (ev.error) err = ev.error;
+      }
+      paint();
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") err = e.message && e.message !== "Failed to fetch" && e.message !== "Load failed" ? e.message : ui.chat.failed;
   }
-  st.polling = false;
-  if (st.waiting && liveBoxes(key).length) liveBoxes(key).forEach((b) => paintChat(b, ui.chat.slow));
+  live.delete(key);
+  if (ans.text) saveLog(key, [...msgs, ans]);
+  chatBoxes(key).forEach((b) => { if (err) b.dataset.err = err; else delete b.dataset.err; paintChat(b); });
 }
 
 function bindChat(box) {
   const form = box.querySelector("form");
   if (!form || form.dataset.bound) return;
   form.dataset.bound = "1";
-  const ta = form.querySelector("textarea");
+  const ta = form.querySelector("textarea"), key = box.dataset.chatkey;
   ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
   ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !PHONE.matches) { e.preventDefault(); form.requestSubmit(); } };
-  form.onsubmit = async (e) => {
+  form.onsubmit = (e) => {
     e.preventDefault();
-    const text = ta.value.trim(), key = box.dataset.chatkey, st = chats.get(key);
-    if (!text || !st || st.sending) return;
-    st.sending = true;
-    form.querySelector("button").disabled = true;
-    const p = byId.get(box.dataset.id);
-    let r;
-    try {
-      r = st.issue
-        ? await gh(`/issues/${st.issue}/comments`, sync.token, { method: "POST", body: JSON.stringify({ body: text }) })
-        : await gh("/issues", sync.token, { method: "POST", body: JSON.stringify({ title: chatTitle(p, key), body: chatBody(text, p, key), labels: ["paper-chat"] }) });
-    } catch { r = null; }
-    st.sending = false;
-    form.querySelector("button").disabled = false;
-    if (!r?.ok) return paintChat(box, r && (r.status === 403 || r.status === 404) ? ui.chat.noissue : ui.chat.failed);
-    if (!st.issue) {
-      st.issue = (await r.json()).number;
-      store.set("chat.issues", { ...store.get("chat.issues"), [key]: st.issue });
-    }
+    if (live.has(key)) return live.get(key).ctl.abort();
+    const text = ta.value.trim();
+    if (!text) return;
     ta.value = "";
     ta.style.height = "";
-    st.msgs.push({ me: true, text });
-    st.waiting = true;
-    liveBoxes(key).forEach((b) => paintChat(b));
-    pollChat(key);
+    ask(key, byId.get(box.dataset.id), text);
   };
-}
-
-function chatTitle(p, key) {
-  const title = p?.title ?? key;
-  return `Chat: ${title.length > 80 ? title.slice(0, 79) + "…" : title} [${key}]`;
-}
-
-// The first question, then the paper for Claude: what the page knows of it, in both languages where it has them.
-function chatBody(text, p, key) {
-  const s = p?.summary ?? {};
-  const rows = [["Title", p?.title], ["Authors", p?.authors?.join(", ")], ["Link", http(p?.url)], ["Venue", p?.venue],
-    ["TL;DR", s.tldr], ...Object.keys(ui.blocks).map((k) => [k, s[k]]), ["Abstract", p?.abstract]].filter(([, v]) => v);
-  return `${text}\n\n<details><summary>Paper</summary>\n\n<!-- paper:${key} -->\n${rows.map(([k, v]) => `**${k}:** ${v}`).join("\n\n")}\n</details>`;
+  box.querySelector("[data-chatclear]").onclick = () => {
+    if (live.has(key)) return;
+    const log = { ...store.get("chat.log") };
+    delete log[key];
+    store.set("chat.log", log);
+    delete box.dataset.err;
+    chatBoxes(key).forEach(paintChat);
+  };
 }
 
 // Card mode, on a phone: one paper per screen. The deck is the filtered papers in page order; the card
@@ -1813,10 +1806,12 @@ function showSettings() {
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div class="meta mono" lang="en">${esc(index?.title ?? "The Embodied Times")}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2>${esc(ui.settings.name)}</h2>
+    ${chatSettings()}
     <h3 class="sect mono">${esc(ui.notifications)}</h3>
     <div class="setrow"><p id="push-status"></p><button class="go" id="push-go" type="button"></button></div>
     ${syncPart}`;
   $("push-go").onclick = onNotify;
+  bindChatSettings();
   if (sync.token) {
     $("tok-off").onclick = () => { sync.token = null; store.set("tags.token", null); sync.status = "ok"; showSettings(); refreshTags(); };
   } else if (repo()) {
@@ -1835,6 +1830,33 @@ function showSettings() {
   modal(ui.settings.name);
   paintSync();
   paintPush();
+}
+
+function chatSettings() {
+  const m = ui.chat.set, srv = chatSrv();
+  return `<h3 class="sect mono">${esc(m.title)}</h3>
+    <p class="note">${esc(m.intro)}</p>
+    ${srv
+      ? `<div class="setrow"><p>${esc(m.ok)} · <span class="mono">${esc(srv.url)}</span></p><button class="go" id="chat-off" type="button">${esc(m.disconnect)}</button></div>`
+      : `<dl class="blocks">${m.steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${esc(s)}</dd></div>`).join("")}</dl>
+         <div class="tokenrow"><input id="chat-url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://….ts.net" aria-label="${esc(m.url)}"></div>
+         <div class="tokenrow"><input id="chat-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(m.key)}" aria-label="${esc(m.key)}">
+           <button class="go" id="chat-go" type="button">${esc(m.connect)}</button></div>
+         <p class="note warn" id="chat-msg" role="status"></p>`}`;
+}
+
+function bindChatSettings() {
+  if (chatSrv()) { $("chat-off").onclick = () => { store.set("chat.server", null); showSettings(); paint(); }; return; }
+  $("chat-go").onclick = async () => {
+    const url = $("chat-url").value.trim().replace(/\/$/, ""), key = $("chat-key").value.trim();
+    if (!/^https?:\/\//.test(url) || !key) return;
+    $("chat-msg").textContent = ui.chat.set.checking;
+    const r = await fetch(url + "/health", { headers: { Authorization: `Bearer ${key}` } }).catch(() => null);
+    if (!r?.ok) { $("chat-msg").textContent = ui.chat.set.bad; return; }
+    store.set("chat.server", { url, key });
+    showSettings();
+    paint();
+  };
 }
 
 // Checks a pasted token against the repo; keeps it only if it can push. Returns null or an error key.
