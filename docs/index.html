@@ -69,7 +69,6 @@
   .page-head { padding-top: 64px; }
   .page-head h1 { margin: 0; font: 800 clamp(48px, 8vw, 120px)/.88 var(--display); letter-spacing: -.05em; }
   .page-head .sub { margin: 22px 0 0; color: var(--ink-2); max-width: 56ch; font-size: 19px; line-height: 1.45; }
-  .page-head .headline { margin: 12px 0 0; font: 600 21px/1.35 var(--body); letter-spacing: -.015em; text-wrap: balance; }
 
   .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 40px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -339,7 +338,7 @@
 
   /* Chinese text: looser lines and no tracking. Always-English parts (titles, authors, codes) carry lang="en". */
   :is(.sub, .sec-head p, .tldr, .blocks dd, .empty, footer, .dlg .note, .mynote, .venue .note, .cbody details p, .setrow p):lang(zh) { line-height: 1.7; letter-spacing: 0; }
-  :is(.headline, .sec-head h2):lang(zh) { letter-spacing: 0; }
+  .sec-head h2:lang(zh) { letter-spacing: 0; }
   .page-head h1:lang(zh) { letter-spacing: -.02em; text-autospace: no-autospace; }
   :is(.mono, .plinks .open, .daynav select, .settings, .add, .seg button, .go):lang(zh) { letter-spacing: .02em; }
   @media (max-width: 760px) {
@@ -370,7 +369,6 @@
     .page-head { padding-top: 14px; }
     .page-head h1 { font-size: 30px; }
     .page-head .sub:empty { display: none; }
-    .page-head .headline { margin-top: 6px; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .tools { margin-top: 12px; padding-bottom: 10px; gap: 8px; }
     .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); width: calc(100% + 2 * var(--side)); }
     .chips::-webkit-scrollbar { display: none; }
@@ -453,7 +451,6 @@
     <nav class="back mono" id="back" hidden></nav>
     <h1 id="h1">&nbsp;</h1>
     <p class="sub" id="sub"></p>
-    <p class="headline" id="headline" hidden></p>
   </header>
   <div class="survey" id="survey" hidden></div>
   <div class="tools" id="tools" role="toolbar">
@@ -717,7 +714,6 @@ const VIEWS = {
         document.title = index?.title ?? "The Embodied Times";
         $("h1").textContent = ui.none;
         $("sub").textContent = ui.noneSub;
-        $("headline").hidden = true;
         return false;
       }
       $("day").innerHTML = index.days.map((d) =>
@@ -728,8 +724,6 @@ const VIEWS = {
       $("brand").textContent = index.title;
       $("h1").textContent = short;
       $("sub").textContent = "";
-      $("headline").textContent = t(day.overview, "headline");
-      $("headline").hidden = !$("headline").textContent;
       return true;
     },
     filters: () => [
@@ -756,7 +750,6 @@ const VIEWS = {
       document.title = `${ui.library} · ${index?.title ?? "The Embodied Times"}`;
       $("h1").textContent = ui.library;
       $("sub").textContent = n ? "" : ui.libNone;
-      $("headline").hidden = true;
       $("tools").hidden = !n;
       if (!n) {
         $("list").innerHTML = `<div class="empty"><p>${esc(ui.libEmpty)}</p>${repo() ? `<button class="go" type="button" data-add>+ ${esc(ui.addLabel)}</button>` : ""}</div>`;
@@ -790,7 +783,6 @@ const VIEWS = {
     head() {
       const c = ui.columns;
       $("foot").textContent = "";
-      $("headline").hidden = true;
       $("tools").hidden = !col;
       $("back").hidden = !col;
       if (!col) {
@@ -841,7 +833,6 @@ const VIEWS = {
     head() {
       const c = ui.topics;
       $("foot").textContent = "";
-      $("headline").hidden = true;
       $("tools").hidden = !topic;
       $("back").hidden = !topic;
       if (!topic) {
