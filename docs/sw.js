@@ -1,6 +1,6 @@
 // The Embodied Times service worker: shows the daily push notification, and keeps the last pages and data
 // so the installed app opens offline. Every same-origin GET goes to the network first; the cache is the fallback.
-const CACHE = "et-v2";
+const CACHE = "et-v3";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

@@ -63,7 +63,6 @@
   :is(.settings, .add) { flex: none; border: 1px solid rgba(17, 17, 17, .22); border-radius: 999px; padding: 9px 12px;
     font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
   :is(.settings, .add):hover { color: var(--ink); border-color: var(--ink-2); }
-  .settings[data-s="bad"] { color: #b42318; border-color: #b42318; }
 
   main { padding: 0 var(--side) calc(96px + env(safe-area-inset-bottom)); overflow-x: clip; }  /* a card dragged past the edge must not widen the page */
   .page-head { padding-top: 64px; }
@@ -130,8 +129,8 @@
   .dlg { max-height: calc(100dvh - 50px); overflow-y: auto; padding: 26px 32px 30px; }
   .dlg-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
   .dlg-top .meta { margin-top: 0; }
-  :is(.close, .copy) { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--ink-2); }
-  :is(.close, .copy):hover { color: var(--ink); border-color: var(--ink-2); }
+  .close { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--ink-2); }
+  .close:hover { color: var(--ink); border-color: var(--ink-2); }
   .dlg h2 { margin: 16px 0 0; font: 800 28px/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
   .dlg .authors { margin: 10px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -150,7 +149,6 @@
   .dlg .note { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
   .dlg textarea { display: block; width: 100%; height: 9.5em; margin-top: 18px; padding: 12px; resize: vertical; word-break: break-all;
     font: 400 12px/1.5 var(--mono); color: var(--ink-2); background: var(--ground-2); border: 1px solid var(--line); border-radius: 4px; }
-  .dlg .copy { margin-top: 12px; }
   .addform { display: grid; gap: 10px; margin-top: 16px; }
   .addform .go { justify-self: stretch; text-align: center; }
   .addform .go:disabled { opacity: .6; }
@@ -203,12 +201,7 @@
   .setrow p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
   .setrow .go { flex: none; margin: 0; }
   .setrow .go:disabled { opacity: .5; cursor: progress; }
-  .tokenrow { display: flex; gap: 8px; margin-top: 18px; }
-  .dlg .tokenrow input { flex: 1; min-width: 0; padding: 11px 12px; font: 400 15px/1.2 var(--mono); color: var(--ink); background: var(--ground-2);
-    border: 1px solid var(--line); border-radius: 4px; }
-  .tokenrow .go { margin: 0; flex: none; }
   .dlg .warn { color: #b42318; }
-  .dlg .fine { margin: 18px 0 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
   .dlg .blocks a { color: var(--tag); }
 
   /* Card mode (phones): one paper at a time on a stack of cards. The bar's menu leaves for the grid page, which has the
@@ -296,7 +289,6 @@
   .cdock .chatform { margin: 0; padding: 0 10px calc(8px + env(safe-area-inset-bottom)) 10px; }
   .dcard:not(.full) .cdock .chatform { padding-bottom: 10px; }
   .cdock .cfoot { padding-block: 6px; }
-  .chat .fine { margin: 8px 0 0; color: var(--mute); font-size: 12px; }
   .dcard:not(.full) .cbody > .chat { display: none; }
   .chat .linkish { padding: 0; color: var(--mute); text-decoration: underline; font: inherit; }
   .fav.bounce { animation: bounce .45s ease; }
@@ -439,7 +431,7 @@
     <select id="day"></select>
     <button class="mono" id="next" type="button"><span class="w"></span> →</button>
   </div>
-  <button class="add" id="add" type="button" hidden></button>
+  <button class="add" id="add" type="button"></button>
   <button class="settings" id="settings" type="button"></button>
   <div class="seg" id="langs" role="group" aria-label="Language">
     <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
@@ -486,22 +478,14 @@ const UI = {
     chat: { title: "Discuss with Claude", placeholder: "Ask about this paper…", model: "Model", more: "More models", effort: "Effort",
       efforts: { low: "Low", medium: "Medium", high: "High", xhigh: "Extra high", max: "Max" }, send: "Send", stop: "Stop", clear: "Clear",
       reading: (tool) => (tool === "WebSearch" ? "Searching the web…" : "Reading the paper…"), thinking: "Thinking…",
-      nosrv: "Connect your Mac's chat server in Settings to discuss papers here.",
-      failed: "Your Mac did not answer. Is the chat server running and Tailscale on?", badkey: "The chat server rejected the key. Reconnect it in Settings.",
-      set: { title: "Claude chat", none: "Not connected", ok: "Connected", url: "Server address", key: "Key", connect: "Connect", disconnect: "Disconnect",
-        checking: "Checking…", intro: "The chat box under each paper talks to Claude through scripts/chat_server.py on your Mac, on your subscription, over Tailscale.",
-        steps: ["On the Mac: python3 scripts/chat_server.py, then tailscale serve --bg 8791.", "Address: the https://….ts.net address tailscale serve prints.",
-          "Key: the output of python3 scripts/chat_server.py --show-key."],
-        bad: "Could not reach the server, or the key is wrong." } },
+      failed: "Your Mac did not answer." },
     notifications: "Notifications",
-    step: (n) => `Step ${n}`, copy: "Copy", copied: "Copied",
+    step: (n) => `Step ${n}`,
     push: {
       ios: { title: "Add to Home Screen first",
         steps: ["In Safari, tap Share.", "Choose Add to Home Screen.", "Open The Embodied Times from the new icon on your Home Screen, then tap Settings and Turn on."] },
       denied: { title: "Notifications are blocked",
         text: "This browser blocks notifications from this site. Allow them in the site settings (on iPhone: Settings → Notifications → Embodied Times), then come back." },
-      on: { title: "Notifications are on",
-        text: "To get the digest on this device, add this subscription to the PUSH_SUBSCRIPTIONS secret, or send it to the site owner." },
       error: { title: "Could not turn on notifications", text: "The browser reported:" },
     },
     views: { daily: "Daily", library: "Library", columns: "Columns", topics: "Topics" }, viewsLabel: "View",
@@ -537,8 +521,7 @@ const UI = {
     addButton: ["Add", " paper"], addLabel: "Add paper",
     add: {
       title: "Add a paper", placeholder: "Link, DOI or title", submit: "Add", sending: "Adding…", sent: "Added",
-      errors: { setup: "Connect your Mac or a GitHub token in Settings first.", offline: "Could not reach your Mac or GitHub. Try again.",
-        failed: "Not accepted. Try again." },
+      errors: { offline: "Could not reach your Mac. Try again.", failed: "Not accepted. Try again." },
     },
     tags: { unread: "Unread", read: "Read", deep: "Deep-read", fav: "Favorite" },
     tagsLabel: "Reading state", unfav: "Not a favorite",
@@ -547,28 +530,11 @@ const UI = {
     settings: { name: "Settings",
       push: { status: { hidden: "Not available in this browser.", ios: "On iPhone, notifications need the site on the Home Screen first.",
           denied: "Blocked in this browser's settings.", off: "Off on this device.", on: "On for this device." },
-        go: { ios: "How to", denied: "How to", off: "Turn on", on: "Subscription" } } },
+        go: { ios: "How to", denied: "How to", off: "Turn on", on: "Turn off" } } },
     sync: {
       name: "Sync",
-      status: { none: "Not connected", ok: "Synced", pending: (n) => `${n} to sync`, bad: "Token rejected", noperm: "No write access",
-        offline: "Offline", error: "Sync failed" },
-      title: "Sync tags",
-      intro: "Your tags (read, deep-read, favorite) are saved to docs/data/tags.json in this site's GitHub repo, so every device sees the same tags. The repo is public, so your tags are public too.",
-      steps: (name) => [
-        "On this device, open github.com/settings/personal-access-tokens/new and sign in.",
-        "Token name: anything, e.g. Embodied Times tags. Expiration: your choice.",
-        `Repository access: Only select repositories, then pick ${name}.`,
-        "Permissions → Repository permissions → Contents: Read and write, and Issues: Read and write (to add papers from this page).",
-        "Tap Generate token, copy the token and paste it below.",
-      ],
-      token: "Token", connect: "Connect", disconnect: "Disconnect this device", checking: "Checking…",
-      connected: (repo) => `Connected. Tags are written to ${repo}.`,
-      errors: { bad: "GitHub rejected this token. Check that you copied all of it.",
-        noperm: "This token cannot write to the repo. Set Contents to Read and write.",
-        norepo: "This token cannot see the repo. Pick it under Repository access.",
-        offline: "Could not reach GitHub. Try again when you are online.", error: "GitHub could not save the tags. They stay on this device and are retried." },
-      readonly: "Without a token this device shows the synced tags and keeps its own changes until you connect.",
-      privacy: (host) => `The token stays in this browser (localStorage) and is sent only to api.github.com. Any page on ${host} can read it.`,
+      status: { ok: "Synced", pending: (n) => `${n} to sync`, offline: "Offline", error: "Sync failed" },
+      title: "Tags",
     },
   },
   zh: {
@@ -582,22 +548,14 @@ const UI = {
     chat: { title: "和 Claude 讨论", placeholder: "问问这篇论文…", model: "模型", more: "更多模型", effort: "思考强度",
       efforts: { low: "低", medium: "中", high: "高", xhigh: "超高", max: "最大" }, send: "发送", stop: "停止", clear: "清空",
       reading: (tool) => (tool === "WebSearch" ? "正在搜索…" : "正在读论文…"), thinking: "正在思考…",
-      nosrv: "在设置里连接你 Mac 上的聊天服务后，就能在这里讨论论文。",
-      failed: "Mac 没有响应。聊天服务在运行吗？Tailscale 开着吗？", badkey: "聊天服务拒绝了这个密钥，请在设置里重新连接。",
-      set: { title: "Claude 聊天", none: "未连接", ok: "已连接", url: "服务地址", key: "密钥", connect: "连接", disconnect: "断开",
-        checking: "正在验证…", intro: "每篇论文下的聊天框通过 Tailscale 连到你 Mac 上的 scripts/chat_server.py，用你的订阅调用 Claude。",
-        steps: ["在 Mac 上运行 python3 scripts/chat_server.py，再运行 tailscale serve --bg 8791。", "服务地址：tailscale serve 打印的 https://….ts.net 地址。",
-          "密钥：python3 scripts/chat_server.py --show-key 的输出。"],
-        bad: "连不上服务，或者密钥不对。" } },
+      failed: "Mac 没有响应。" },
     notifications: "通知",
-    step: (n) => `第 ${n} 步`, copy: "复制", copied: "已复制",
+    step: (n) => `第 ${n} 步`,
     push: {
       ios: { title: "请先添加到主屏幕",
         steps: ["在 Safari 中点「分享」。", "选择「添加到主屏幕」。", "从主屏幕上的新图标打开 The Embodied Times，再点「设置」中的「开启」。"] },
       denied: { title: "通知已被关闭",
         text: "浏览器禁止了本站的通知。请在网站设置中允许通知（iPhone：设置 → 通知 → Embodied Times），然后回到这里。" },
-      on: { title: "通知已开启",
-        text: "要在这台设备上收到日报，请把下面这段订阅信息加入 PUSH_SUBSCRIPTIONS secret，或发给网站维护者。" },
       error: { title: "无法开启通知", text: "浏览器返回：" },
     },
     views: { daily: "每日", library: "文库", columns: "专栏", topics: "方向" }, viewsLabel: "视图",
@@ -633,7 +591,7 @@ const UI = {
     addButton: ["添加", "论文"], addLabel: "添加论文",
     add: {
       title: "添加论文", placeholder: "链接、DOI 或标题", submit: "添加", sending: "正在提交…", sent: "已提交",
-      errors: { setup: "请先在设置里连接 Mac 或 GitHub 令牌。", offline: "连不上 Mac 或 GitHub，请重试。", failed: "提交没有成功，请重试。" },
+      errors: { offline: "连不上 Mac，请重试。", failed: "提交没有成功，请重试。" },
     },
     tags: { unread: "未读", read: "已读", deep: "已精读", fav: "收藏" },
     tagsLabel: "阅读状态", unfav: "取消收藏",
@@ -642,27 +600,11 @@ const UI = {
     settings: { name: "设置",
       push: { status: { hidden: "此浏览器不支持通知。", ios: "在 iPhone 上，需先把本站添加到主屏幕才能收到通知。",
           denied: "通知已在浏览器设置中被关闭。", off: "这台设备未开启。", on: "这台设备已开启。" },
-        go: { ios: "查看步骤", denied: "查看步骤", off: "开启", on: "订阅信息" } } },
+        go: { ios: "查看步骤", denied: "查看步骤", off: "开启", on: "关闭" } } },
     sync: {
       name: "同步",
-      status: { none: "未连接", ok: "已同步", pending: (n) => `待同步 ${n}`, bad: "令牌无效", noperm: "无写入权限", offline: "离线", error: "同步失败" },
-      title: "同步标记",
-      intro: "标记（已读、已精读、收藏）保存在本站 GitHub 仓库的 docs/data/tags.json，所有设备看到的都一样。仓库是公开的，所以标记也是公开的。",
-      steps: (name) => [
-        "在这台设备上打开 github.com/settings/personal-access-tokens/new 并登录。",
-        "Token name 随意填写，例如 Embodied Times tags；Expiration 按需选择。",
-        `Repository access 选 Only select repositories，再选 ${name}。`,
-        "Permissions → Repository permissions → Contents 和 Issues 都设为 Read and write（Issues 用于在本页直接添加论文）。",
-        "点 Generate token，复制令牌，粘贴到下面。",
-      ],
-      token: "令牌", connect: "连接", disconnect: "断开这台设备", checking: "正在验证…",
-      connected: (repo) => `已连接，标记写入 ${repo}。`,
-      errors: { bad: "GitHub 拒绝了这个令牌，请确认复制完整。",
-        noperm: "这个令牌不能写入仓库，请把 Contents 设为 Read and write。",
-        norepo: "这个令牌看不到这个仓库，请在 Repository access 中选中它。",
-        offline: "连不上 GitHub，联网后再试。", error: "GitHub 没能保存标记。标记仍保存在这台设备上，稍后会重试。" },
-      readonly: "没有令牌时，这台设备只显示已同步的标记，自己的改动先留在本机，连接后再写入。",
-      privacy: (host) => `令牌只保存在这台设备的浏览器里（localStorage），只发送给 api.github.com。${host} 下的任何页面都能读到它。`,
+      status: { ok: "已同步", pending: (n) => `待同步 ${n}`, offline: "离线", error: "同步失败" },
+      title: "标记",
     },
   },
 };
@@ -733,7 +675,7 @@ const VIEWS = {
       $("sub").textContent = n ? "" : ui.libNone;
       $("tools").hidden = !n;
       if (!n) {
-        $("list").innerHTML = `<div class="empty"><p>${esc(ui.libEmpty)}</p>${repo() ? `<button class="go" type="button" data-add>+ ${esc(ui.addLabel)}</button>` : ""}</div>`;
+        $("list").innerHTML = `<div class="empty"><p>${esc(ui.libEmpty)}</p><button class="go" type="button" data-add>+ ${esc(ui.addLabel)}</button></div>`;
       }
       return n > 0;
     },
@@ -954,7 +896,6 @@ async function go(h) {
   await route(new URLSearchParams(h));
 }
 
-const repo = () => (/^[\w.-]+\/[\w.-]+$/.test(index?.repo ?? "") ? index.repo : null);
 
 // The key a paper's tags are stored under, the same in every view: its arXiv id when it has one.
 function paperKey(p) {
@@ -963,17 +904,16 @@ function paperKey(p) {
   return arxiv ? `arxiv:${arxiv}` : `${view === "columns" ? col.id : view}:${p.id}`;
 }
 
-// Tags live in docs/data/tags.json: {"v":1,"papers":{key:{"state":"unread|read|deep","fav":bool,"t":ISO}}}, written
-// through the GitHub Contents API with the token the reader pastes once per device. Unread and not a favorite is the
+// Tags live in docs/data/tags.json on the Mac: {"v":1,"papers":{key:{"state":"unread|read|deep","fav":bool,"t":ISO}}},
+// read and written through /api/tags with its version (sha). Unread and not a favorite is the
 // default and has no entry. `remote` is the file as last read; `pending` holds this device's edits that are not in it
 // yet (a default entry deletes), kept in localStorage until a write lands. Per key, the later `t` wins.
 const TAG_STATES = ["unread", "read", "deep"];
-const TAG_FILE = "docs/data/tags.json";
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
-const sync = { remote: {}, sha: null, pending: store.get("tags.pending") ?? {}, token: store.get("tags.token"), status: "ok", busy: false, timer: 0, read: 0 };
+const sync = { remote: {}, sha: null, pending: store.get("tags.pending") ?? {}, status: "ok", busy: false, timer: 0, read: 0 };
 
 function tagOf(key) {
   const r = sync.remote[key], p = sync.pending[key];
@@ -998,23 +938,10 @@ function mergeTags(base, edits) {
 }
 
 const tagFile = (papers) => JSON.stringify({ v: 1, papers: Object.fromEntries(Object.keys(papers).sort().map((k) => [k, papers[k]])) }, null, 1) + "\n";
-const toB64 = (s) => btoa(Array.from(new TextEncoder().encode(s), (b) => String.fromCharCode(b)).join(""));
-const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
-
-function gh(path, token, opts = {}) {
-  return fetch(`https://api.github.com/repos/${repo()}${path}`, {
-    cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, ...opts.headers },
-  });
-}
-
-// The file and its sha. With a token, fresh from the API; without one, the Pages copy (read-only).
+// The file and its version.
 async function readRemote() {
-  if (!sync.token) return { papers: cleanTags(await getJSON("data/tags.json").catch(() => null)), sha: null };
-  const r = await gh(`/contents/${TAG_FILE}`, sync.token);
-  if (r.status === 404) return { papers: {}, sha: null };
-  if (!r.ok) throw Object.assign(new Error("GET " + r.status), { status: r.status });
-  const j = await r.json();
-  return { papers: cleanTags(JSON.parse(fromB64(j.content))), sha: j.sha };
+  const j = await getJSON("api/tags");
+  return { papers: cleanTags(j), sha: j.sha };
 }
 
 async function refreshTags() {
@@ -1026,7 +953,7 @@ async function refreshTags() {
     for (const [k, e] of Object.entries(sync.pending)) if (papers[k] && papers[k].t >= e.t) delete sync.pending[k];
     store.set("tags.pending", sync.pending);
   } catch (err) {
-    sync.status = err.status === 401 ? "bad" : "offline";
+    sync.status = "offline";
   }
   paintTags();
   flush();
@@ -1041,10 +968,10 @@ function setTag(key, change) {
   sync.timer = setTimeout(flush, 2000);  // a run of taps becomes one commit
 }
 
-// Writes the pending edits: read the file, merge, PUT with its sha. A 409 means another device wrote first: read again.
+// Writes the pending edits: read the file, merge, PUT with its version. A 409 means another device wrote first: read again.
 async function flush() {
   clearTimeout(sync.timer);
-  if (sync.busy || !sync.token || !repo() || !Object.keys(sync.pending).length) return paintSync();
+  if (sync.busy || !Object.keys(sync.pending).length) return paintSync();
   sync.busy = true;
   try {
     sync.status = "error";
@@ -1054,12 +981,11 @@ async function flush() {
       const merged = mergeTags(papers, sent);
       let newSha = sha;
       if (tagFile(merged) !== tagFile(papers)) {
-        const n = Object.keys(sent).length;
-        const r = await gh(`/contents/${TAG_FILE}`, sync.token, { method: "PUT", body: JSON.stringify({
-          message: `tags: ${n} ${n === 1 ? "paper" : "papers"}`, content: toB64(tagFile(merged)), ...(sha ? { sha } : {}) }) });
-        if (r.status === 409 || r.status === 422) continue;
-        if (!r.ok) { sync.status = r.status === 401 ? "bad" : r.status === 403 || r.status === 404 ? "noperm" : "error"; break; }
-        newSha = (await r.json()).content.sha;
+        const r = await fetch("api/tags", { method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ papers: merged, sha }) });
+        if (r.status === 409) continue;
+        if (!r.ok) break;
+        newSha = (await r.json()).sha;
       }
       sync.remote = merged;
       sync.sha = newSha;
@@ -1068,8 +994,8 @@ async function flush() {
       sync.status = "ok";
       break;
     }
-  } catch (err) {
-    sync.status = err.status === 401 ? "bad" : "offline";
+  } catch {
+    sync.status = "offline";
   } finally {
     sync.busy = false;
     paintSync();
@@ -1077,19 +1003,16 @@ async function flush() {
   }
 }
 
-// One status for the sync pill: none | ok | pending | bad | noperm | offline | error.
+// One status for the sync line: ok | pending | offline | error.
 function syncState() {
   const n = Object.keys(sync.pending).length;
-  if (!sync.token) return ["none", n];
-  if (sync.status === "bad" || sync.status === "noperm") return [sync.status, n];
   return [n ? (sync.status === "ok" ? "pending" : sync.status) : "ok", n];
 }
 
 function paintSync() {
   const [s, n] = syncState();
   const st = ui.sync.status;
-  const text = s === "pending" ? st.pending(n) : s === "none" && n ? `${st.none} · ${st.pending(n)}` : st[s];
-  $("settings").dataset.s = s === "bad" || s === "noperm" ? "bad" : "";
+  const text = s === "pending" ? st.pending(n) : st[s];
   if ($("sync-status")) $("sync-status").textContent = text;
 }
 
@@ -1342,7 +1265,6 @@ function paint() {
   $("survey").hidden = true;
   $("add").innerHTML = `+ <span class="w1">${esc(ui.addButton[0])}</span><span class="w">${esc(ui.addButton[1])}</span>`;
   $("add").setAttribute("aria-label", ui.addLabel);
-  $("add").hidden = !repo();
   $("settings").textContent = ui.settings.name;
   $("prev").querySelector(".w").textContent = ui.prev;
   $("next").querySelector(".w").textContent = ui.next;
@@ -1471,11 +1393,10 @@ function openPaper(id) {
   setURL(id);
 }
 
-// Discussing a paper with Claude: the chat server on the reader's Mac (scripts/chat_server.py, reached over
-// Tailscale) runs claude on their subscription and streams the answer. The conversation lives in this browser,
+// Discussing a paper with Claude: the Mac that serves this page runs claude on the reader's subscription and streams
+// the answer. The conversation lives in this browser,
 // per paper, and goes whole to the server with each question, with the paper's details.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const chatSrv = () => store.get("chat.server");  // { url, key } or null
 const chatLog = (key) => store.get("chat.log")?.[key] ?? [];
 const saveLog = (key, msgs) => store.set("chat.log", { ...store.get("chat.log"), [key]: msgs.slice(-60) });
 const live = new Map();  // key -> { msgs, note, ctl } while an answer streams
@@ -1531,9 +1452,9 @@ function repaintPickers() {
 function chatUI(p, withForm) {
   const c = ui.chat, key = paperKey(p);
   return `<section class="chat" data-chatkey="${esc(key)}"><div class="chat-top"><h3 class="mono">${esc(c.title)}</h3>
-      ${chatSrv() ? `<button class="linkish mono" type="button" data-chatclear="${esc(key)}">${esc(c.clear)}</button>` : ""}</div>
+      <button class="linkish mono" type="button" data-chatclear="${esc(key)}">${esc(c.clear)}</button></div>
     <div class="msgs"></div>
-    ${chatSrv() ? (withForm ? chatForm(p) : "") : `<p class="fine">${esc(c.nosrv)}</p>`}</section>`;
+    ${withForm ? chatForm(p) : ""}</section>`;
 }
 
 // A little Markdown: paragraphs, "- " lists, **bold**, `code` and http(s) links, all escaped first.
@@ -1580,7 +1501,7 @@ function chatPaper(p) {
 }
 
 async function ask(key, p, text) {
-  const srv = chatSrv(), msgs = [...chatLog(key), { me: true, text }], ans = { me: false, text: "" };
+  const msgs = [...chatLog(key), { me: true, text }], ans = { me: false, text: "" };
   const l = { msgs: [...msgs, ans], note: ui.chat.thinking, ctl: new AbortController() };
   live.set(key, l);
   saveLog(key, msgs);
@@ -1589,10 +1510,8 @@ async function ask(key, p, text) {
   paint();
   let err = null;
   try {
-    const r = await fetch(srv.url.replace(/\/$/, "") + "/chat", { method: "POST", signal: l.ctl.signal,
-      headers: { Authorization: `Bearer ${srv.key}`, "Content-Type": "application/json" },
+    const r = await fetch("api/chat", { method: "POST", signal: l.ctl.signal, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ model: chatModel(), effort: chatEffort(), paper: chatPaper(p), messages: msgs.map((m) => ({ role: m.me ? "user" : "assistant", text: m.text })) }) });
-    if (r.status === 401) throw new Error(ui.chat.badkey);
     if (!r.ok || !r.body) throw new Error(ui.chat.failed);
     const reader = r.body.getReader(), dec = new TextDecoder();
     let buf = "";
@@ -1716,7 +1635,7 @@ function paintCard(from) {
       ${topicUI("rel", paperKey(p), "related")}
       ${p.abstract ? `<details${s ? "" : " open"}><summary class="mono">${esc(ui.abstract)}</summary><p lang="en">${esc(p.abstract)}</p></details>` : ""}
       ${chatUI(p, false)}</div>
-    <div class="cdock">${tagUI("ctl", paperKey(p), "tagctl cfoot")}${chatSrv() ? chatForm(p) : ""}</div>`;
+    <div class="cdock">${tagUI("ctl", paperKey(p), "tagctl cfoot")}${chatForm(p)}</div>`;
   store.set("deck", { ...store.get("deck"), [deckPlace()]: p.id });
   // In place at once: no transition back from where it flew, no growing. The card behind, which grew into this spot as
   // the old one left, goes back behind without a transition and fades in.
@@ -1865,113 +1784,47 @@ function bindSwipes() {
   });
 }
 
-// Settings: language, notifications and tag sync (status, how to make a token, and the token box).
+// Settings: notifications and the tag status.
 function showSettings() {
-  const m = ui.sync;
-  const steps = repo() ? m.steps(repo().split("/")[1]).map((s) => esc(s).replace("github.com/settings/personal-access-tokens/new",
-    '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">$&</a>')) : [];
-  const syncPart = !repo() ? "" : `
-    <h3 class="sect mono">${esc(m.title)}</h3>
-    <div class="setrow"><p id="sync-status"></p></div>
-    <p class="note">${esc(m.intro)}</p>
-    ${sync.token
-      ? `<p class="note">${esc(m.connected(repo()))}</p><button class="go" id="tok-off" type="button">${esc(m.disconnect)}</button>`
-      : `<dl class="blocks">${steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${s}</dd></div>`).join("")}</dl>
-         <div class="tokenrow"><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="${esc(m.token)}">
-           <button class="go" id="tok-go" type="button">${esc(m.connect)}</button></div>
-         <p class="note warn" id="tok-msg" role="status"></p>
-         <p class="fine">${esc(m.readonly)}</p>`}
-    <p class="fine">${esc(m.privacy(location.host))}</p>`;
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div class="meta mono" lang="en">${esc(index?.title ?? "The Embodied Times")}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2>${esc(ui.settings.name)}</h2>
-    ${chatSettings()}
     <h3 class="sect mono">${esc(ui.notifications)}</h3>
     <div class="setrow"><p id="push-status"></p><button class="go" id="push-go" type="button"></button></div>
-    ${syncPart}`;
+    <h3 class="sect mono">${esc(ui.sync.title)}</h3>
+    <div class="setrow"><p id="sync-status"></p></div>`;
   $("push-go").onclick = onNotify;
-  bindChatSettings();
-  if (sync.token) {
-    $("tok-off").onclick = () => { sync.token = null; store.set("tags.token", null); sync.status = "ok"; showSettings(); refreshTags(); };
-  } else if (repo()) {
-    const go = async () => {
-      const token = $("tok").value.trim();
-      if (!token) return;
-      $("tok-msg").textContent = m.checking;
-      const err = await connect(token);
-      if (err) $("tok-msg").textContent = m.errors[err];
-      else showSettings();
-    };
-    $("tok-go").onclick = go;
-    $("tok").onpaste = () => setTimeout(go, 0);
-    $("tok").onkeydown = (e) => { if (e.key === "Enter") go(); };
-  }
   modal(ui.settings.name);
   paintSync();
   paintPush();
 }
 
-function chatSettings() {
-  const m = ui.chat.set, srv = chatSrv();
-  return `<h3 class="sect mono">${esc(m.title)}</h3>
-    <p class="note">${esc(m.intro)}</p>
-    ${srv
-      ? `<div class="setrow"><p>${esc(m.ok)} · <span class="mono">${esc(srv.url)}</span></p><button class="go" id="chat-off" type="button">${esc(m.disconnect)}</button></div>`
-      : `<dl class="blocks">${m.steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${esc(s)}</dd></div>`).join("")}</dl>
-         <div class="tokenrow"><input id="chat-url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://….ts.net" aria-label="${esc(m.url)}"></div>
-         <div class="tokenrow"><input id="chat-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(m.key)}" aria-label="${esc(m.key)}">
-           <button class="go" id="chat-go" type="button">${esc(m.connect)}</button></div>
-         <p class="note warn" id="chat-msg" role="status"></p>`}`;
-}
-
-function bindChatSettings() {
-  if (chatSrv()) { $("chat-off").onclick = () => { store.set("chat.server", null); showSettings(); paint(); }; return; }
-  $("chat-go").onclick = async () => {
-    const url = $("chat-url").value.trim().replace(/\/$/, ""), key = $("chat-key").value.trim();
-    if (!/^https?:\/\//.test(url) || !key) return;
-    $("chat-msg").textContent = ui.chat.set.checking;
-    const r = await fetch(url + "/health", { headers: { Authorization: `Bearer ${key}` } }).catch(() => null);
-    if (!r?.ok) { $("chat-msg").textContent = ui.chat.set.bad; return; }
-    store.set("chat.server", { url, key });
-    showSettings();
-    paint();
-  };
-}
-
-// Checks a pasted token against the repo; keeps it only if it can push. Returns null or an error key.
-async function connect(token) {
-  const r = await gh("", token).catch(() => null);
-  if (!r) return "offline";
-  if (r.status === 401) return "bad";
-  if (!r.ok) return "norepo";
-  if (!(await r.json()).permissions?.push) return "noperm";
-  sync.token = token;
-  sync.status = "ok";
-  store.set("tags.token", token);
-  await refreshTags();
-  return null;
-}
-
-// Notifications. `push` is the one state the NOTIFY button shows and acts on:
+// Notifications: the Mac's VAPID key comes from /api/health, and the device's subscription goes to /api/subscribe.
+// `push` is the one state the Notify button shows and acts on:
 // hidden (no push here) | ios (Safari tab: must be on the Home Screen first) | denied | off | on.
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const worker = navigator.serviceWorker?.register("sw.js").then(() => navigator.serviceWorker.ready).catch(() => null);
 let push = "hidden";
+let vapid = null;
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
 async function pushState() {
-  if (!index?.vapid_public_key) return "hidden";
+  vapid ??= (await getJSON("api/health").catch(() => null))?.vapid ?? null;
+  if (!vapid) return "hidden";
   if (ios && !navigator.standalone) return "ios";
   const reg = await worker;
   if (!reg?.pushManager || !("Notification" in window)) return "hidden";
   if (Notification.permission === "denied") return "denied";
   const sub = await reg.pushManager.getSubscription();
-  if (sub && String(new Uint8Array(sub.options.applicationServerKey)) !== String(b64url(index.vapid_public_key))) {
+  if (sub && String(new Uint8Array(sub.options.applicationServerKey)) !== String(b64url(vapid))) {
     await sub.unsubscribe();  // made with a VAPID key that was since replaced, so no push can reach it
     return "off";
   }
+  if (sub) postJSON("api/subscribe", { sub: sub.toJSON() }).catch(() => {});  // idempotent: the Mac may have lost it
   return sub ? "on" : "off";
 }
+
+const postJSON = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 async function refreshPush() {
   push = await pushState();
@@ -1987,14 +1840,22 @@ function paintPush() {
 }
 
 async function onNotify() {
-  if (push !== "off") return showPush(push, push === "on" ? await (await worker).pushManager.getSubscription() : null);
+  if (push === "ios" || push === "denied") return showPush(push);
   $("push-go").disabled = true;  // subscribing can take a few seconds
   try {
+    const reg = await worker;
+    if (push === "on") {
+      const sub = await reg.pushManager.getSubscription();
+      await postJSON("api/unsubscribe", { endpoint: sub.endpoint }).catch(() => {});
+      await sub.unsubscribe();
+      return await refreshPush();
+    }
     const permission = await Notification.requestPermission();
     if (permission !== "granted") return refreshPush().then(() => push === "denied" && showPush("denied"));
-    const sub = await (await worker).pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64url(index.vapid_public_key) });
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64url(vapid) });
+    const r = await postJSON("api/subscribe", { sub: sub.toJSON() });
+    if (!r.ok) throw new Error(`api/subscribe ${r.status}`);
     await refreshPush();
-    showPush("on", sub);
   } catch (err) {
     showPush("error", err);
   } finally {
@@ -2006,52 +1867,36 @@ function showPush(kind, detail) {
   const m = ui.push[kind];
   const body = kind === "ios"
     ? `<dl class="blocks">${m.steps.map((s, i) => `<div><dt class="mono">${esc(ui.step(i + 1))}</dt><dd>${esc(s)}</dd></div>`).join("")}</dl>`
-    : kind === "on"
-    ? `<p class="note">${esc(m.text)}</p><textarea id="sub-json" readonly lang="en" spellcheck="false">${esc(JSON.stringify(detail))}</textarea>
-       <button class="copy mono" id="copy" type="button">${esc(ui.copy)}</button>`
     : kind === "error"
     ? `<p class="note">${esc(m.text)}</p><textarea readonly lang="en">${esc(String(detail))}</textarea>`
     : `<p class="note">${esc(m.text)}</p>`;
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div class="meta mono">${esc(ui.notifications)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2>${esc(m.title)}</h2>${body}`;
-  if (kind === "on") $("copy").onclick = copySubscription;
   modal(m.title);
 }
 
-// Adding a paper: one box for a link, DOI or title. The paper goes in as an add-paper issue, which the add-paper
-// workflow turns into a library entry with a notification. The issue is opened by the chat server on the reader's
-// Mac (its gh login) when one is connected, else with the GitHub token from Settings.
-function issueTitle(link) {
-  const short = link.split("\n")[0].replace(/^https?:\/\/(www\.)?/, "").trim();
-  return "Add paper: " + (short.length > 60 ? short.slice(0, 59) + "…" : short);
-}
-
+// Adding a paper: one box for a link, DOI or title. The Mac adds it in the background and sends a notification when
+// it is in the library, or why it could not be added.
 async function submitPaper(link) {
   try {
-    const srv = chatSrv();
-    const r = srv
-      ? await fetch(srv.url.replace(/\/$/, "") + "/add", { method: "POST", headers: { Authorization: `Bearer ${srv.key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ link }) })
-      : await gh("/issues", sync.token, { method: "POST", body: JSON.stringify({ title: issueTitle(link),
-          body: `### Link or title\n\n${link}\n\n### My note\n\n_No response_`, labels: ["add-paper"] }) });
-    return r.ok ? "ok" : "failed";
+    return (await postJSON("api/add", { link })).ok ? "ok" : "failed";
   } catch { return "offline"; }
 }
 
 function showAdd() {
-  const a = ui.add, ready = chatSrv() || (sync.token && repo());
+  const a = ui.add;
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><h2>${esc(a.title)}</h2><button class="close mono" type="button" data-close>✕</button></div>
     <form class="addform" id="add-form">
       <input id="add-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(a.placeholder)}">
       <button class="go" id="add-send" type="submit">${esc(a.submit)}</button>
-      <p class="note warn" id="add-msg" role="status">${ready ? "" : esc(a.errors.setup)}</p>
+      <p class="note warn" id="add-msg" role="status"></p>
     </form>`;
   $("add-form").onsubmit = async (e) => {
     e.preventDefault();
     const link = $("add-link").value.trim();
-    if (!link || !ready) return $("add-link").focus();
+    if (!link) return $("add-link").focus();
     $("add-send").disabled = true;
     $("add-send").textContent = a.sending;
     $("add-msg").textContent = "";
@@ -2067,17 +1912,6 @@ function showAdd() {
   };
   modal(a.title);
   $("add-link").focus();
-}
-
-async function copySubscription() {
-  try {
-    await navigator.clipboard.writeText($("sub-json").value);
-  } catch {
-    $("sub-json").select();
-    document.execCommand("copy");
-  }
-  $("copy").textContent = ui.copied;
-  setTimeout(() => { if ($("copy")) $("copy").textContent = ui.copy; }, 1500);
 }
 
 init();
