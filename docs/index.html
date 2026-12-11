@@ -242,7 +242,7 @@
     animation: open .28s cubic-bezier(.2, .8, .2, 1); }
   .dcard.full.closing { animation: shut .2s ease forwards; }
   @keyframes open { from { transform: scale(.92); opacity: .4; border-radius: 18px; } }
-  @keyframes shut { to { transform: translateX(40%); opacity: 0; } }
+  @keyframes shut { to { transform: translateX(-40%); opacity: 0; } }
   .chead .shut { display: none; }
   .full .chead .shut { display: inline-block; }
   /* A double tap: a big star pops in the middle of the card, as Instagram's heart does, and the small one bounces. */
@@ -358,10 +358,11 @@
     /* A phone: two slim rows (masthead, language and actions; views and day), then a short page head, so the first
        papers show on the first screen. */
     .nav { grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 6px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 6px;
-      grid-template-areas: "brand . lang add settings" "views views . day day"; }
+      grid-template-areas: "brand . lang add settings" "views views day day day"; }
     .nav:has(#daynav[hidden]) { grid-template-areas: "brand . lang add settings" "views views . . ."; }
     .views { justify-self: start; }
-    .daynav { justify-self: end; margin: 0; }
+    .daynav { justify-self: end; min-width: 0; margin: 0; }
+    .daynav select { max-width: 100%; padding: 8px 26px 8px 11px; background-position: right 10px center; }
     .daynav #prev, .daynav #next { display: none; }
     .add .w, .add .w1 { display: none; }
     #langs button, .views button { padding: 6px 8px; }
@@ -1752,7 +1753,7 @@ function flyCard(dir, dx = 0) {
   return true;
 }
 
-// Full screen: the card's whole summary; ✕, Escape or a swipe right brings back the stack.
+// Full screen: the card's whole summary; ✕, Escape or a swipe left brings back the stack.
 function setFull(on) {
   const c = $("dcard");
   if (!c || on === c.classList.contains("full")) return;
@@ -1826,7 +1827,7 @@ function bindSwipes() {
   onSwipe($("list"), (e) => e.target.closest(".dcard"),
     (card, dx) => {
       card.classList.add("live");
-      if (card.classList.contains("full")) { card.style.transform = `translateX(${Math.max(dx, 0)}px)`; return; }
+      if (card.classList.contains("full")) { card.style.transform = `translateX(${Math.min(dx, 0)}px)`; return; }
       card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
       const k = Math.min(Math.abs(dx) / 200, 1), back = $("dback");
       back.classList.add("live");
@@ -1839,7 +1840,7 @@ function bindSwipes() {
       back.classList.remove("live");
       const far = Math.abs(dx) > DECK.SWIPE || (Math.abs(dx) > DECK.FLICK && ms < DECK.FLICK_MS);
       const rest = () => { card.style.transform = ""; back.style.transform = back.style.opacity = ""; };
-      if (card.classList.contains("full")) return far && dx > 0 ? (back.style.transform = back.style.opacity = "", setFull(false)) : rest();
+      if (card.classList.contains("full")) return far && dx < 0 ? (back.style.transform = back.style.opacity = "", setFull(false)) : rest();
       if (!(far && flyCard(dx < 0 ? 1 : -1, dx))) rest();
     });
   onSwipe($("dlg"), (e) => e.pointerType !== "mouse" && $("dlg"),
