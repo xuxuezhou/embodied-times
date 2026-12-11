@@ -1,6 +1,6 @@
-"""The library: papers added one at a time through a GitHub issue, kept newest first in docs/data/library.json.
+"""The library: papers added one at a time from the page's Add box, kept newest first in docs/data/library.json.
 
-The issue form gives a link, DOI, title or PDF. Plain HTTP gathers what it can (arXiv metadata, PDF text, DOI
+The box takes a link, DOI or title. Plain HTTP gathers what it can (arXiv metadata, PDF text, DOI
 metadata, page text), one Claude call with web search and fetch identifies and summarizes the paper, and every
 field is checked before it is written. Everything fetched and everything Claude returns is untrusted data.
 """
@@ -22,21 +22,17 @@ from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
-from zoneinfo import ZoneInfo
 
-from digest import fetch, llm, notify
+from digest import fetch, llm
 
 log = logging.getLogger(__name__)
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # it warns about every malformed number in a PDF
 
 LIBRARY = Path(__file__).parent.parent / "docs" / "data" / "library.json"
-TZ = ZoneInfo("Asia/Singapore")  # the day a paper counts as added
 UA = {"User-Agent": "embodied-times/1.0"}
 MAX_FETCH = 30 * 1024 * 1024
 PDF_PAGES = 25
 MAX_TEXT = 60_000
-
-LINK_FIELD, NOTE_FIELD = "link or title", "my note"  # the issue form's labels, lowercased; each heads a "###" section
 
 NEW_ID = r"\d{4}\.\d{4,5}"
 OLD_ID = r"[a-z][a-z\-]*(?:\.[A-Z]{2})?/\d{7}"
@@ -54,37 +50,10 @@ KEPT = ("note", "figure", "code", "project")  # a resubmission without these kee
 
 
 class LibraryError(RuntimeError):
-    """A submission that cannot become a library entry; the message is shown on the issue."""
+    """A submission that cannot become a library entry; the message goes out as a notification."""
 
 
-# ---------------------------------------------------------------- the issue
-
-
-def parse_issue(title: str, body: str) -> tuple[str, str]:
-    """(link or title text, note) from an issue form's body; without the form, the whole body, else the title."""
-    sections: dict[str, list[str]] = {}
-    key = None
-    for line in (body or "").splitlines():
-        if line.startswith("### "):
-            key = line[4:].strip().lower()
-            sections[key] = []
-        elif key is not None:
-            sections[key].append(line)
-    answer = {k: "\n".join(v).strip() for k, v in sections.items()}
-    answer = {k: "" if v == "_No response_" else v for k, v in answer.items()}
-    text = answer.get(LINK_FIELD, "") if sections else (body or "").strip()
-    if not text:  # the form left empty, the paper named in the issue title
-        text = re.sub(r"^\s*add paper\s*:?", "", title or "", flags=re.I).strip()
-    return text, answer.get(NOTE_FIELD, "")
-
-
-def is_attachment(url: str) -> bool:
-    """A file dropped into the issue: github.com/user-attachments/..., <owner>/<repo>/files/..., *.githubusercontent.com."""
-    u = urlparse(url)
-    host = (u.hostname or "").lower()
-    if host == "github.com":
-        return u.path.startswith("/user-attachments/") or re.match(r"^/[^/]+/[^/]+/files/\d+/", u.path) is not None
-    return host.endswith(".githubusercontent.com")
+# ---------------------------------------------------------------- the submission
 
 
 def find_arxiv_id(text: str) -> str | None:
@@ -296,15 +265,13 @@ def _squeeze(s: str, keep_lines: bool = False) -> str:
 def gather(text: str) -> dict:
     """What plain HTTP finds for a submission: its kind, an arXiv record, a DOI, and material for the Claude prompt.
     A fetch that fails is noted in the material and skipped; Claude can still search."""
-    urls = [u.rstrip(".,;") for u in URL.findall(text)]
-    attachments = [u for u in urls if is_attachment(u)]
-    links = [u for u in urls if u not in attachments]
+    links = [u.rstrip(".,;") for u in URL.findall(text)]
     arxiv_id = find_arxiv_id(text)
     doi = None if arxiv_id else find_doi(text)
     host = (urlparse(links[0]).hostname or "").lower() if links else ""
     if arxiv_id:
         kind = "arxiv"
-    elif attachments or (links and urlparse(links[0]).path.lower().endswith(".pdf")):
+    elif links and urlparse(links[0]).path.lower().endswith(".pdf"):
         kind = "pdf"
     elif doi and (not links or host.endswith("doi.org")):
         kind = "doi"
@@ -340,12 +307,11 @@ def gather(text: str) -> dict:
             problems.append(f"OpenReview search for {forum}: {e}")
         if record:
             material.append(("OpenReview record", record))
-        elif not hint and len(links) == 1 and not attachments:
-            raise LibraryError("OpenReview blocks automated access, so a bare OpenReview link cannot be looked up. "
-                               "Edit the issue and add the paper's title after the link · OpenReview 拦截自动访问，"
-                               "请编辑 Issue，在链接后面加上论文标题")
+        elif not hint and len(links) == 1:
+            raise LibraryError("OpenReview blocks automated access: add the paper again with its title after the link · "
+                               "OpenReview 拦截自动访问，请重新添加，在链接后面加上论文标题")
     pdf = None  # the submitted PDF, when the paper has no better link to one
-    for url in [f"https://arxiv.org/pdf/{arxiv['id']}"] if arxiv else [u for u in attachments + links if not openreview_id(u)]:
+    for url in [f"https://arxiv.org/pdf/{arxiv['id']}"] if arxiv else [u for u in links if not openreview_id(u)]:
         try:
             heading, body, is_pdf = document(url)
         except Exception as e:
@@ -362,7 +328,7 @@ def gather(text: str) -> dict:
     if problems:
         material.append(("Fetch problems", "\n".join(problems)))
     log.info("submission kind %s; material: %s", kind, ", ".join(h for h, _ in material) or "none")
-    return {"kind": kind, "input": text, "links": links + attachments, "pdf": pdf, "arxiv": arxiv, "doi": doi, "material": material}
+    return {"kind": kind, "input": text, "links": links, "pdf": pdf, "arxiv": arxiv, "doi": doi, "material": material}
 
 
 def _fence(s: str) -> str:
@@ -396,7 +362,7 @@ def same_title(a: str, b: str) -> bool:
                               or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8)
 
 
-def build_entry(out: dict, found: dict, issue: int, note: str) -> dict:
+def build_entry(out: dict, found: dict) -> dict:
     """A library entry from Claude's reply and what was gathered, with every field checked."""
     title = _text(out.get("title"), 500)
     if not title:
@@ -421,7 +387,7 @@ def build_entry(out: dict, found: dict, issue: int, note: str) -> dict:
             arxiv = None
 
     year = out.get("year") if isinstance(out.get("year"), int) else 0
-    year = year if 1900 <= year <= datetime.now(TZ).year + 1 else (arxiv or {}).get("year")
+    year = year if 1900 <= year <= datetime.now().year + 1 else (arxiv or {}).get("year")
     authors = [a for a in (_text(x, 200) for x in (out.get("authors") or [])[:100]) if a]
     url = (_link(out.get("url")) or (arxiv and f"https://arxiv.org/abs/{arxiv['id']}")
            or (found["doi"] and f"https://doi.org/{found['doi']}") or (found["links"] or [None])[0])
@@ -435,8 +401,7 @@ def build_entry(out: dict, found: dict, issue: int, note: str) -> dict:
         pid = hashlib.sha1(_norm(title).encode()).hexdigest()[:10]
     return {
         "id": pid,
-        "added": datetime.now(TZ).date().isoformat(),
-        "issue": issue,
+        "added": datetime.now().date().isoformat(),
         "source": {"kind": found["kind"], "input": _text(found["input"], 500)},
         "title": given["title"] if given else title,
         "authors": given["authors"] if given else authors or (arxiv or {}).get("authors", []),
@@ -450,7 +415,6 @@ def build_entry(out: dict, found: dict, issue: int, note: str) -> dict:
         "abstract": given["abstract"] if given else _text(out.get("abstract"), 5000) or (arxiv or {}).get("abstract", ""),
         "categories": arxiv["categories"] if arxiv else [],
         "figure": fetch.find_figure(arxiv["id"]) if arxiv else None,
-        "note": _text(note, 1000) or None,
         "summary": summary,
     }
 
@@ -471,9 +435,9 @@ def upsert(entry: dict) -> tuple[dict, bool]:
     old = next((p for p in papers if p["id"] == entry["id"] or _norm(p["title"]) == _norm(entry["title"])
                 or (entry["arxiv_id"] and p.get("arxiv_id") == entry["arxiv_id"])), None)
     if old:
-        entry = {**entry, "id": old["id"], "added": old["added"], **{k: entry[k] or old.get(k) for k in KEPT}}
+        entry = {**entry, "id": old["id"], "added": old["added"], **{k: entry.get(k) or old.get(k) for k in KEPT}}
     papers = [entry] + [p for p in papers if p is not old]
-    papers.sort(key=lambda p: (p["added"], p["issue"]), reverse=True)
+    papers.sort(key=lambda p: p["added"], reverse=True)  # stable: a paper added today goes before today's others
     LIBRARY.parent.mkdir(parents=True, exist_ok=True)
     tmp = LIBRARY.with_suffix(".json.tmp")
     tmp.write_text(json.dumps({"papers": papers}, ensure_ascii=False, indent=1))
@@ -481,36 +445,10 @@ def upsert(entry: dict) -> tuple[dict, bool]:
     return entry, old is None
 
 
-def add_from_issue(issue: int, title: str, body: str, cfg: dict) -> tuple[dict, bool]:
-    """Gather, describe with Claude, check and upsert the paper an issue submits. Returns (entry, is new)."""
-    text, note = parse_issue(title, body)
-    if not text:
-        raise LibraryError("the issue has no link, DOI, title or PDF")
+def add(text: str, cfg: dict) -> tuple[dict, bool]:
+    """Gather, describe with Claude, check and upsert the paper a link, DOI or title names. Returns (entry, is new)."""
     found = gather(text)
     out = llm.describe_paper(prompt(found), cfg)
     if not out:
-        raise LibraryError("Claude did not answer; see the run log")
-    return upsert(build_entry(out, found, issue, note))
-
-
-# ---------------------------------------------------------------- the reply on the issue
-
-
-def _md(s: str) -> str:
-    return re.sub(r"([\\`*_{}\[\]()#+!<>|~])", r"\\\1", s)
-
-
-def reply(entry: dict, new: bool, cfg: dict) -> str:
-    s = entry["summary"]
-    where = entry["venue"] or (str(entry["year"]) if entry["year"] else "")
-    head = "已收录 · Added" if new else f"已更新 · Updated (first added {entry['added']})"
-    return (f"{head}: **{_md(entry['title'])}**{f' ({_md(where)})' if where else ''}\n\n"
-            f"> {_md(s['tldr_zh'])}\n>\n> {_md(s['tldr'])}\n\n{notify.render_library_push(entry, cfg)['url']}\n")
-
-
-def failure_reply(error: str) -> str:
-    env = os.environ
-    log_link = (f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
-                if env.get("GITHUB_RUN_ID") else "")
-    return (f"没能收录 · Could not add this paper: {_md(error[:500])}\n\n"
-            f"Edit this issue to try again.{f' Run log: {log_link}' if log_link else ''}\n")
+        raise LibraryError("Claude did not answer; see the log")
+    return upsert(build_entry(out, found))

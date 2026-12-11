@@ -5,13 +5,10 @@ Usage:
   python run.py --no-deliver       # build the site data only
   python run.py --limit 80         # rate only the first 80 papers (cheap test)
   python run.py --feed feed.xml    # use a saved RSS file instead of downloading
-  python run.py --check [FILE]     # only say whether a new day is ready to build (new=true|false); save the feed to FILE
-  python run.py --deliver          # deliver the latest saved day now through every enabled channel, once the site lists it
+  python run.py --deliver          # deliver the latest saved day now through every enabled channel
   python run.py --deliver-pending  # deliver the latest day if it has not been delivered yet (the 08:00 run), else nothing
   python run.py --resummarize      # rewrite summaries and overview of the latest saved day (or --resummarize DATE)
-  python run.py --add-paper        # add the paper a GitHub issue submits (ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY) to the library
-  python run.py --upsert FILE      # write a saved library entry (from --add-paper's ENTRY_FILE) into docs/data/library.json
-  python run.py --deliver-paper ID # push the library paper ID, once the published site lists it
+  python run.py --add LINK         # add a paper (link, DOI or title) to the library and push it; the page's Add box does this
   python run.py --columns          # update the columns due today: journals, and conference editions in their windows
   python run.py --columns --backfill [--only corl-2025,science-robotics]  # every edition since 2025; resumable
   python run.py --columns-deliver  # one notification for the column papers added since the last one, then mark them
@@ -25,10 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import os
 import sys
-import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,13 +41,6 @@ TOP_PICKS = 3
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
-
-
-def set_output(key: str, value: str) -> None:
-    """Hand a value to later GitHub Actions steps; does nothing outside Actions."""
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-            f.write(f"{key}={value}\n")
 
 
 def pending(xml: bytes, cfg: dict, force: bool = False) -> tuple[str, list[dict]] | None:
@@ -113,8 +100,6 @@ def write_day(day: dict, cfg: dict) -> None:
         "title": cfg["site"]["title"],
         "subtitle": cfg["site"]["subtitle"],
         "categories": cfg["arxiv"]["categories"],
-        **({"vapid_public_key": cfg["push"]["vapid_public_key"]} if cfg["push"]["enabled"] else {}),
-        "repo": cfg["site"]["repo"],
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "days": sorted(days, key=lambda d: d["date"], reverse=True),
     }
@@ -126,61 +111,28 @@ def latest_day() -> dict:
     return json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
 
 
-def wait_for_site(cfg: dict, path: str, listed, what: str, timeout: int = 600) -> None:
-    """Wait until the published site's data file `path` passes `listed`, so a tap on the notification opens the new
-    content and not what was there before."""
-    url = cfg["site"]["url"].rstrip("/") + "/" + path
-    deadline = time.monotonic() + timeout
-    while True:
-        try:
-            with urllib.request.urlopen(f"{url}?t={time.time():.0f}", timeout=20) as r:  # the query skips the CDN cache
-                if listed(json.load(r)):
-                    return
-        except Exception as e:
-            log.info("waiting for %s: %s", url, e)
-        if time.monotonic() > deadline:
-            log.warning("%s still does not list %s after %d s; delivering anyway", url, what, timeout)
-            return
-        time.sleep(15)
-
-
 def deliver(day: dict, cfg: dict) -> None:
     """Send the day through every channel config.yaml enables."""
     if cfg["push"]["enabled"]:
-        notify.send_push(notify.render_push(day, cfg), cfg["push"]["subject"])
+        notify.send_push(notify.render_push(day, cfg))
     if cfg["email"]["enabled"]:
         mailer.send_email(*mailer.render_email(day, cfg))
         log.info("email sent")
 
 
-def add_paper(cfg: dict) -> int:
-    """Add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE and ISSUE_BODY submits. Writes the entry to
-    $ENTRY_FILE and the reply for the issue to $REPLY_FILE when they are set, and the id and status to $GITHUB_OUTPUT."""
-    env = os.environ
+def add_paper(text: str, cfg: dict) -> dict:
+    """Add a paper to the library and push it; a failure is pushed too, so the reader learns either way."""
     try:
-        entry, new = library.add_from_issue(int(env["ISSUE_NUMBER"]), env.get("ISSUE_TITLE", ""), env.get("ISSUE_BODY", ""), cfg)
+        entry, new = library.add(text, cfg)
     except (library.LibraryError, llm.ClaudeError) as e:
-        log.error("could not add the paper: %s", e)
-        if env.get("REPLY_FILE"):
-            Path(env["REPLY_FILE"]).write_text(library.failure_reply(str(e)))
-        return 1
-    if env.get("ENTRY_FILE"):
-        Path(env["ENTRY_FILE"]).write_text(json.dumps(entry, ensure_ascii=False, indent=1))
-    if env.get("REPLY_FILE"):
-        Path(env["REPLY_FILE"]).write_text(library.reply(entry, new, cfg))
-    set_output("id", entry["id"])
-    set_output("status", "new" if new else "updated")
-    print(f"{'added' if new else 'updated'} {entry['id']}: {entry['title']}")
-    return 0
-
-
-def deliver_paper(pid: str, cfg: dict) -> None:
-    """Push the library paper `pid` once the published library.json holds this version of it."""
-    entry = next(p for p in library.load()["papers"] if p["id"] == pid)
-    wait_for_site(cfg, "data/library.json",
-                  lambda lib: any(p["id"] == pid and p["issue"] == entry["issue"] for p in lib["papers"]), pid)
+        log.error("could not add %r: %s", text, e)
+        if cfg["push"]["enabled"]:
+            notify.send_push(notify.render_library_failure(text, str(e)))
+        raise
+    log.info("%s %s: %s", "added" if new else "updated", entry["id"], entry["title"])
     if cfg["push"]["enabled"]:
-        notify.send_push(notify.render_library_push(entry, cfg), cfg["push"]["subject"])
+        notify.send_push(notify.render_library_push(entry, cfg))
+    return entry
 
 
 def update_columns(cfg: dict, backfill: bool, only: str) -> int:
@@ -192,25 +144,21 @@ def update_columns(cfg: dict, backfill: bool, only: str) -> int:
         return 1
     for r in results:
         log.info("%s", r)
-    added = sum(r.get("added", 0) for r in results)
-    set_output("columns_added", str(added))
     return 1 if any("error" in r for r in results) else 0
 
 
 def deliver_columns(cfg: dict) -> None:
-    """One notification for every column paper added since the last one, once the published site lists them. The
-    mark is written first, so a failed channel never sends the same papers twice."""
+    """One notification for every column paper added since the last one. The mark is written first, so a failed
+    channel never sends the same papers twice."""
     new = columns.pending()
     if not new:
         log.info("columns: nothing new to deliver")
         return
     payload = columns.render_push(new, cfg)
     log.info("columns push: %s", json.dumps(payload, ensure_ascii=False))
-    updated = json.loads(columns.INDEX.read_text())["updated"]
     columns.mark_delivered()
-    wait_for_site(cfg, "data/columns/index.json", lambda index: index.get("updated", "") >= updated, "the new column papers")
     if cfg["push"]["enabled"]:
-        notify.send_push(payload, cfg["push"]["subject"])
+        notify.send_push(payload)
 
 
 def update_topics(cfg: dict, consolidate: bool) -> int:
@@ -235,10 +183,9 @@ def mark_delivered(date: str) -> None:
 
 
 def send(day: dict, cfg: dict) -> None:
-    """Mark the day delivered, then deliver it once the published site lists it. Marking first means a day goes out
-    at most once, even when a channel fails partway; --deliver sends it again by hand."""
+    """Mark the day delivered, then deliver it. Marking first means a day goes out at most once, even when a channel
+    fails partway; --deliver sends it again by hand."""
     mark_delivered(day["date"])
-    wait_for_site(cfg, "data/index.json", lambda index: any(d["date"] == day["date"] for d in index["days"]), day["date"])
     deliver(day, cfg)
     log.info("delivered %s", day["date"])
 
@@ -273,21 +220,15 @@ def resummarize(date: str, cfg: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-deliver", action="store_true", help="build only; send no push or email")
-    ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day now through every enabled channel, once the published site lists it")
+    ap.add_argument("--deliver", action="store_true", help="deliver the latest saved day now through every enabled channel")
     ap.add_argument("--deliver-pending", action="store_true",
                     help="deliver the latest saved day if it has not been delivered yet, else do nothing")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--feed", type=Path)
-    ap.add_argument("--check", nargs="?", const="", metavar="SAVE_FEED_TO",
-                    help="only say whether a new day is ready to build: prints new=true|false and writes it to $GITHUB_OUTPUT; "
-                         "needs only PyYAML. Optionally saves the feed for a later --feed")
     ap.add_argument("--force", action="store_true", help="rebuild even if this date already exists")
     ap.add_argument("--resummarize", nargs="?", const="latest", metavar="DATE",
                     help="rewrite the summaries and overview of a saved day (default: latest); delivers nothing")
-    ap.add_argument("--add-paper", action="store_true",
-                    help="add the paper the GitHub issue in ISSUE_NUMBER, ISSUE_TITLE, ISSUE_BODY submits to the library")
-    ap.add_argument("--upsert", type=Path, metavar="FILE", help="write a saved library entry into docs/data/library.json")
-    ap.add_argument("--deliver-paper", metavar="ID", help="push the library paper ID, once the published site lists it")
+    ap.add_argument("--add", metavar="LINK", help="add a paper (link, DOI or title) to the library and push it")
     ap.add_argument("--columns", action="store_true", help="update the columns due today")
     ap.add_argument("--backfill", action="store_true", help="with --columns: every edition since 2025 and journals since the start date")
     ap.add_argument("--only", default="", metavar="IDS", help="with --columns: only these columns or venues, comma-separated")
@@ -306,15 +247,11 @@ def main() -> int:
         deliver_pending(cfg)
         return 0
 
-    if args.add_paper:
-        return add_paper(cfg)
-    if args.upsert:
-        entry, new = library.upsert(json.loads(args.upsert.read_text()))
-        log.info("%s %s in docs/data/library.json", "added" if new else "updated", entry["id"])
-        return 0
-    if args.deliver_paper:
-        deliver_paper(args.deliver_paper, cfg)
-        log.info("delivered %s", args.deliver_paper)
+    if args.add:
+        try:
+            add_paper(args.add, cfg)
+        except (library.LibraryError, llm.ClaudeError):
+            return 1
         return 0
 
     if args.columns:
@@ -334,13 +271,6 @@ def main() -> int:
         return 0
 
     xml = args.feed.read_bytes() if args.feed else fetch.fetch_feed(cfg["arxiv"]["categories"])
-    if args.check is not None:
-        if args.check:
-            Path(args.check).write_bytes(xml)
-        new = "true" if pending(xml, cfg) else "false"
-        set_output("new", new)
-        print(f"new={new}")
-        return 0
     found = pending(xml, cfg, args.force)
     if not found:
         return 0
@@ -376,7 +306,6 @@ def main() -> int:
     }
     write_day(day, cfg)
     log.info("wrote docs/data/%s.json", date)
-    set_output("built", "true")
 
     if not args.no_deliver:
         mark_delivered(day["date"])

@@ -29,7 +29,7 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import quote, urlencode, urljoin
 
-from digest import fetch, library, llm
+from digest import fetch, library, llm, notify
 
 log = logging.getLogger(__name__)
 
@@ -996,7 +996,7 @@ TIER_ZH = {"best": "最佳论文", "finalist": "提名", "oral": "Oral", "spotli
 
 def render_push(entries: list[dict], cfg: dict) -> dict:
     """One notification for everything new: "专栏更新 · 3 篇", then each column with its count by tier."""
-    site = cfg["site"]["url"].rstrip("/")
+    site = notify.site()
     groups = Counter((p["column"], p["venue"], p["tier"]) for p in entries)
     parts = []
     for (cid, venue, tier), n in sorted(groups.items(), key=lambda kv: (TIERS.index(kv[0][2]), -kv[1])):

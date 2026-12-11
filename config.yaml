@@ -3,10 +3,6 @@
 site:
   title: "The Embodied Times"
   subtitle: "New arXiv papers in robotics, ML, vision and language, ranked and summarized by Claude every weekday."
-  # Public URL of the GitHub Pages site, used for the "open on the web" link in the email.
-  url: "https://xuxuezhou.github.io/embodied-times/"
-  # The GitHub repo, owner/name: the page's Add paper button opens an issue here for the add-paper workflow.
-  repo: "xuxuezhou/embodied-times"
 
 arxiv:
   categories: [cs.RO, cs.LG, cs.CV, cs.CL]
@@ -37,12 +33,12 @@ summary:
   model: opus                     # writes the detailed summaries and the daily overview
   effort: medium
 
-# Papers you add yourself, any time, from the page's Add paper button (a GitHub issue the add-paper workflow reads).
+# Papers you add yourself, any time, from the page's Add box.
 library:
   model: opus                     # identifies the paper with web search, then summarizes it from the paper itself
   effort: medium
 
-# Discussing a paper with Claude from the page's chat box, through scripts/chat_server.py on your Mac.
+# Discussing a paper with Claude from the page's chat box.
 chat:
   model: opus                     # reads the paper itself (WebFetch) when the summary is not enough
   effort: low                     # low answers in seconds; medium thinks longer
@@ -74,12 +70,8 @@ email:
   subject_prefix: "[The Embodied Times]"
 
 # Web Push to the installed app: the headline and top picks, opening that day's page.
-# Devices subscribe with the page's NOTIFY button; their subscriptions go in the PUSH_SUBSCRIPTIONS secret.
+# Devices subscribe with the page's Notify button; the key pair and the subscriptions stay in state/.
 push:
   enabled: true
-  vapid_public_key: "BPArl5PZ2R9-sGbUH_imO2qktZW0I5gByNPpmjTxXZ-WwWzhAyXh3bL7EQQTn5NXp-jvUidfqxK1DFc4m-wzF6A"
-  # VAPID contact claim: the site's origin, so no email address is needed. pywebpush rejects an https URL with a path.
-  # The matching private key is the VAPID_PRIVATE_KEY secret.
-  subject: "https://xuxuezhou.github.io"
 
 concurrency: 3                    # parallel claude processes; keep low to stay under subscription rate limits
