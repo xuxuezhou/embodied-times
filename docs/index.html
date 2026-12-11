@@ -236,9 +236,7 @@
     touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .22s ease, opacity .22s ease; }
   .dcard.live { transition: none; }
   .dcard.fly { transition: transform .26s cubic-bezier(.4, 0, .9, .6), opacity .26s ease; }
-  .dcard:not(.full) .cbody { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 72px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 72px), transparent); }
-  .dcard:not(.full) .cbody > :is(.blocks, .tags, .plinks, .related, details, .hint) { display: none; }
+  .dcard:not(.full) .cbody > .tags { display: none; }
   .dcard:not(.full) .cbody .tldr { cursor: pointer; }
   .dcard.full { position: fixed; z-index: 30; border: 0; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top);
     animation: open .28s cubic-bezier(.2, .8, .2, 1); }
@@ -1780,32 +1778,43 @@ function showCardOf(id) {
   return true;
 }
 
-// A horizontal drag by one pointer: a press whose first move past SLOP px is sideways. A first move up or down is a
-// scroll and is left to the browser. `move(el, dx)` follows the finger; `end(el, dx, ms)` gets the drag's length and time.
-const SLOP = 10;
+// A horizontal drag by one finger or the mouse: a press whose first move past SLOP px is sideways. A first move up or
+// down is a scroll and is left to the browser. Touch goes through touch events, not pointer events: once the card's
+// text scrolls, iOS cancels the pointer, but a touchmove can still be stopped from scrolling while it is cancelable.
+// `move(el, dx)` follows the finger; `end(el, dx, ms)` gets the drag's length and time.
+const SLOP = 8;
 function onSwipe(root, start, move, end) {
   let g = null;
-  root.addEventListener("pointerdown", (e) => {
-    const el = e.isPrimary && e.button <= 0 && !e.target.closest("a, button, input, textarea, select, summary") && start(e);
-    g = el ? { el, id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), on: false } : null;
-  });
-  root.addEventListener("pointermove", (e) => {
-    if (g?.id !== e.pointerId) return;
-    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  const begin = (e, p, id) => {
+    const el = !e.target.closest("a, button, input, textarea, select, summary") && start(e);
+    g = el ? { el, id, x: p.clientX, y: p.clientY, t: Date.now(), on: false } : null;
+  };
+  const step = (e, p) => {
+    const dx = p.clientX - g.x, dy = p.clientY - g.y;
     if (!g.on && Math.hypot(dx, dy) <= SLOP) return;
-    if (!g.on && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }
+    if (!g.on && (Math.abs(dy) >= Math.abs(dx) || e.cancelable === false)) { g = null; return; }
     g.on = true;
+    if (e.cancelable && e.type === "touchmove") e.preventDefault();
     move(g.el, dx);
-  });
-  const stop = (e) => {
-    if (g?.id !== e.pointerId) return;
+  };
+  const finish = (p) => {
     const { el, on, x, t } = g;
     g = null;
-    if (on) end(el, e.type === "pointerup" ? e.clientX - x : 0, Date.now() - t);
+    if (on) end(el, p ? p.clientX - x : 0, Date.now() - t);
   };
-  root.addEventListener("pointerup", stop);
-  root.addEventListener("pointercancel", stop);
-  root.addEventListener("touchmove", (e) => { if (g?.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  const touchOf = (e) => [...e.changedTouches].find((x) => x.identifier === g?.id);
+  root.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch" && e.isPrimary && e.button <= 0) begin(e, e, e.pointerId);
+  });
+  root.addEventListener("pointermove", (e) => { if (g && g.id === e.pointerId) step(e, e); });
+  root.addEventListener("pointerup", (e) => { if (g && g.id === e.pointerId) finish(e); });
+  root.addEventListener("pointercancel", (e) => { if (g && g.id === e.pointerId) finish(null); });
+  root.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) begin(e, e.touches[0], e.touches[0].identifier); else g = null;
+  }, { passive: true });
+  root.addEventListener("touchmove", (e) => { const p = touchOf(e); if (p) step(e, p); }, { passive: false });
+  root.addEventListener("touchend", (e) => { const p = touchOf(e); if (p) finish(p); });
+  root.addEventListener("touchcancel", (e) => { if (touchOf(e)) finish(null); });
 }
 
 // The deck: a swipe left is the next card, right the previous. An open dialog, by touch: a swipe right closes it,
