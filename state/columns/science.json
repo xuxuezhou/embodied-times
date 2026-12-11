@@ -343,10 +343,14 @@
   "a little ignorance can make ais more creative": [
    5,
    "LLMs with withheld knowledge produce more novel inventions; interesting but news-level."
+  ],
+  "ancient evolution of human pathogens": [
+   1,
+   "Ancient pathogen genomics review; unrelated to robotics, ML, vision, or LLMs."
   ]
  },
  "awards": null,
  "drops": [],
- "checked": "2026-12-10T08:48:04+00:00",
+ "checked": "2026-12-11T10:05:10+00:00",
  "since": "2026-06-01"
 }

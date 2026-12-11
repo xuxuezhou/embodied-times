@@ -4471,10 +4471,114 @@
   "brickcraft visuomotor skill composition with situated manual guidance for long horizon interlocking brick assembly": [
    5,
    "Long-horizon brick assembly skill composition; moderate."
+  ],
+  "v dreamer automating robotic simulation and trajectory synthesis via video generation priors": [
+   7,
+   "Video generation priors for sim and trajectory synthesis; robot learning data scaling."
+  ],
+  "motionbits video segmentation through motion level analysis of rigid bodies": [
+   4,
+   "Motion-based rigid body video segmentation; moderately relevant vision."
+  ],
+  "a mechanism based variable stiffness gripper with trapezoidal leaf spring": [
+   2,
+   "Gripper mechanical design; off-interest."
+  ],
+  "bipathcpg a novel load sharing design architecture for compound planetary gearboxes": [
+   1,
+   "Gearbox mechanical design; off-topic."
+  ],
+  "micp mcmp mixed integer conic programming for multi agent combinatorial motion planning in continuous space": [
+   3,
+   "Multi-agent motion planning optimization; niche."
+  ],
+  "power gated directional consistency monitoring for lidar inertial odometry under geometric degeneracy": [
+   3,
+   "LiDAR-inertial odometry degeneracy; narrow SLAM."
+  ],
+  "g2sr geometric methods for fast and memory efficient gaussian based surface reconstruction": [
+   5,
+   "Efficient Gaussian surface reconstruction; 3D vision, moderate."
+  ],
+  "tact top contact admittance guided compliance training for proprioceptive crawl space traversal": [
+   5,
+   "Legged proprioceptive crawl traversal training; locomotion but narrow."
+  ],
+  "multi robot active information acquisition via convex optimization": [
+   3,
+   "Multi-robot information acquisition via convex optimization; niche."
+  ],
+  "aea alleviating execution ambiguity through dual timescale visual memory for robotic manipulation": [
+   7,
+   "Visual memory for manipulation policies; relevant to robot learning."
+  ],
+  "one reeds shepp primitive at a time learning long horizon closed loop planning": [
+   4,
+   "Learned planning with Reeds-Shepp primitives; moderately relevant."
+  ],
+  "q driver offline value learning for long horizon outcome aware autonomous driving planners": [
+   5,
+   "Offline value learning for driving planners; RL but driving."
+  ],
+  "geobridge lio transition aware world frame rtk lidar inertial odometry across indoor outdoor environments": [
+   2,
+   "RTK-LiDAR-inertial odometry; narrow application."
+  ],
+  "milan vo map in the loop anchor mining for visual odometry": [
+   3,
+   "Visual odometry anchor mining; narrow."
+  ],
+  "triper active perception for robotic manipulation via trifunctional and persistent scene modeling": [
+   6,
+   "Active perception for manipulation scene modeling; moderate."
+  ],
+  "a memory augmented extended jacobian controller for pneumatic soft robots": [
+   3,
+   "Soft robot controller; niche."
+  ],
+  "biclaw r an isotropic leg wheel robot with single motor driven claw wheels": [
+   1,
+   "Robot hardware design; off-interest."
+  ],
+  "prism interactive visual navigation via semantic geometric priors and dynamic soft masking": [
+   4,
+   "Interactive visual navigation with priors; moderate."
+  ],
+  "prediction enhanced layered bev map representation for object goal navigation in unknown environments": [
+   4,
+   "Object-goal navigation BEV maps; incremental."
+  ],
+  "iris inverse dynamics from random exploration with eye in hand sensing": [
+   6,
+   "Inverse dynamics from random exploration; useful robot learning idea."
+  ],
+  "continualmemo continually refinable multi prototype 3d gaussian semantic memory for long term open vocabulary navigation": [
+   5,
+   "Gaussian semantic memory for open-vocab navigation; embodied."
+  ],
+  "design and experimental validation of an adaptive motion control framework for underwater manipulator grasping": [
+   2,
+   "Underwater manipulator control; narrow application."
+  ],
+  "tftrack a template free framework for efficient 3d point cloud tracking": [
+   4,
+   "Point cloud tracking; moderate 3D vision."
+  ],
+  "robostriker latent space strategic games for autonomous humanoid boxing": [
+   8,
+   "Humanoid boxing with latent-space games; strong robot learning."
+  ],
+  "pw his pressure weighted hybrid invariant smoothing for task level smart insole trajectory reconstruction": [
+   2,
+   "Smart insole trajectory estimation; off-topic."
+  ],
+  "hypmemnav dynamic hyperbolic dual memory framework with spatial graphs for continual vision and language navigation": [
+   5,
+   "Continual VLN with memory; embodied agents."
   ]
  },
  "awards": null,
  "drops": [],
- "checked": "2026-12-10T08:47:47+00:00",
+ "checked": "2026-12-11T10:04:58+00:00",
  "since": "2026-06-01"
 }
