@@ -1,6 +1,6 @@
 """Discussing one paper with Claude: the prompt, and one streamed answer through `claude -p` on your subscription.
 
-scripts/chat_server.py serves this to the page's chat box. The page keeps the conversation and sends it whole with
+scripts/server.py serves this to the page's chat box. The page keeps the conversation and sends it whole with
 each question, with the paper's details; nothing is stored here.
 """
 
