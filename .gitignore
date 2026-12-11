@@ -4,3 +4,7 @@ __pycache__/
 .env
 logs/
 .claude/
+# Yours, on this Mac only: settings, the site's data, job state and keys.
+config.yaml
+docs/data/
+state/

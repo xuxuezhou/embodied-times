@@ -1,4 +1,4 @@
-# The Embodied Times configuration. Edit freely; the daily job reads this file.
+# The Embodied Times configuration: copy to config.yaml (scripts/setup.sh does) and edit freely. Every job reads it.
 
 site:
   title: "The Embodied Times"
@@ -11,17 +11,15 @@ arxiv:
 
 # Who you are and what you care about. Claude uses this to rate how relevant each paper is.
 # The more specific, the better the ranking.
+# An example: replace it with your own interests, in your own words.
 interests: |
-  I follow robotics, machine learning / reinforcement learning, computer vision and LLMs/NLP.
-  Rank higher: robot learning (locomotion, manipulation, sim-to-real, RL for control), foundation models
-  for robotics (VLA / VLM-based policies), world models, embodied agents, LLM reasoning and agents,
-  post-training / RL for LLMs, efficient training and inference, 3D vision and video understanding.
-  Rank higher: papers with strong empirical results, new open-source code/data, or ideas that are
-  broadly useful. Rank lower: narrow applications with incremental changes, pure surveys, and
-  domain-specific benchmarks outside these interests.
+  I follow robot learning and foundation models for robotics.
+  Rank higher: manipulation and locomotion policies, sim-to-real, vision-language-action models, world models,
+  and papers with strong real-robot results or new open-source code and data.
+  Rank lower: narrow applications with incremental changes, pure surveys, and benchmarks outside these interests.
 
 # Optional keyword boost: papers whose title/abstract mention these get +1 relevance (max 10).
-boost_keywords: [sim-to-real, legged, humanoid, manipulation, vision-language-action, world model, reinforcement learning]
+boost_keywords: [manipulation, sim-to-real, vision-language-action, world model]
 
 ranking:
   model: sonnet                   # rates every paper (~35 calls/day); sonnet keeps subscription usage down, opus ranks a bit better
