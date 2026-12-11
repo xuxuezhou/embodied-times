@@ -573,6 +573,7 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
     if len(abstract) < 200:
         return None
     venue = col["title"] if col["kind"] == "conference" else col["venue"]
+    page = fetch.arxiv_page(hit["id"]) if hit else {"figure": None, "authors": ""}
     entry = {
         "id": "",
         "column": col["id"],
@@ -592,7 +593,7 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         "published": rec.get("published"),
         "abstract": abstract,
         "categories": (hit or {}).get("categories", []),
-        "figure": fetch.find_figure(hit["id"]) if hit else None,
+        "figure": page["figure"],
         "arxiv_checked": checked,
         "score": score,
         "score_reason": reason,
@@ -605,11 +606,12 @@ def build_entry(rec: dict, col: dict, tier: str, cfg: dict, award: str | None = 
         entry["summary"] = found["summary"]
         return entry
     paper = {"id": entry["id"], "title": entry["title"], "authors": entry["authors"], "abstract": abstract,
-             "categories": entry["categories"] or [venue]}
+             "categories": entry["categories"] or [venue], "author_block": page["authors"]}
     llm.summarize_papers([paper], cfg)
     if not paper.get("summary"):
         return None
     entry["summary"] = paper["summary"]
+    entry["affiliations"] = paper.get("affiliations", [])
     return entry
 
 
@@ -646,7 +648,7 @@ def fill_arxiv(col: dict) -> None:
             continue
         p["arxiv_checked"] = True
         if hit:
-            p.update(arxiv_id=hit["id"], categories=hit["categories"], figure=fetch.find_figure(hit["id"]),
+            p.update(arxiv_id=hit["id"], categories=hit["categories"], figure=fetch.arxiv_page(hit["id"])["figure"],
                      pdf=p.get("pdf") or f"https://arxiv.org/pdf/{hit['id']}")
 
 

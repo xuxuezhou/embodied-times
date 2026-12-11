@@ -111,6 +111,15 @@ def latest_day() -> dict:
     return json.loads((DATA / f"{index['days'][0]['date']}.json").read_text())
 
 
+def read_pages(papers: list[dict]) -> None:
+    """Each paper's first figure, and its author block for the summary call to read the institutions from."""
+    with ThreadPoolExecutor(6) as pool:
+        for p, page in zip(papers, pool.map(fetch.arxiv_page, [p["id"] for p in papers])):
+            p["figure"] = page["figure"] or p.get("figure")
+            p["author_block"] = page["authors"]
+    log.info("found figures for %d of %d papers", sum(1 for p in papers if p["figure"]), len(papers))
+
+
 def deliver(day: dict, cfg: dict) -> None:
     """Send the day through every channel config.yaml enables."""
     if cfg["push"]["enabled"]:
@@ -204,6 +213,7 @@ def resummarize(date: str, cfg: dict) -> None:
     day = latest_day() if date == "latest" else json.loads((DATA / f"{date}.json").read_text())
     papers = day["papers"]
     old = {p["id"]: p.get("summary") for p in papers}
+    read_pages(papers)
     llm.summarize_papers(papers, cfg)
     for p in papers:  # a failed call keeps the old summary rather than erasing it
         p["summary"] = p["summary"] or old[p["id"]]
@@ -287,12 +297,10 @@ def main() -> int:
         log.error("no paper passed rating; check API errors above")
         return 1
 
+    read_pages(top)
     llm.summarize_papers(top, cfg)
+    log.info("found the institutions of %d of %d papers", sum(1 for p in top if p.get("affiliations")), len(top))
     overview = llm.write_overview(top, total, cfg)
-    with ThreadPoolExecutor(6) as pool:
-        for p, figure in zip(top, pool.map(fetch.find_figure, [p["id"] for p in top])):
-            p["figure"] = figure
-    log.info("found figures for %d of %d papers", sum(1 for p in top if p["figure"]), len(top))
     for i, p in enumerate(top):  # top is sorted by score; a fixed few stay meaningful when every score is high
         p["top_pick"] = i < TOP_PICKS
 

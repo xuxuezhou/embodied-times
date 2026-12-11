@@ -133,6 +133,7 @@
   .close:hover { color: var(--ink); border-color: var(--ink-2); }
   .dlg h2 { margin: 16px 0 0; font: 800 28px/1.08 var(--display); letter-spacing: -.04em; text-wrap: balance; }
   .dlg .authors { margin: 10px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
+  :is(.dlg, .cbody) .affil { margin: 4px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
   .tag { font-size: 11px; letter-spacing: .06em; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; }
   .blocks { margin: 22px 0 0; border-top: 1px solid var(--line); }
@@ -1344,6 +1345,8 @@ const links = (p) => V().links(p).filter(([, href]) => http(href))
 const myNote = (p) => (p.note ? `<p class="mynote"><span class="mono">${esc(ui.myNote)}</span>${esc(p.note)}</p>` : "");
 
 const media = (p) => (http(p.figure) ? `<div class="media fig"><img src="${esc(p.figure)}" alt="" loading="lazy"></div>` : typeTile(p));
+// The authors' institutions, read from the paper, on one line under the authors.
+const affil = (p) => (p.affiliations?.length ? `<p class="affil" lang="en">${esc(p.affiliations.join(" · "))}</p>` : "");
 const shortAuthors = (p) => p.authors.slice(0, 3).join(", ") + (p.authors.length > 3 ? " et al." : "");
 
 function modal(label) {
@@ -1378,7 +1381,7 @@ function openPaper(id) {
   $("dlg-body").innerHTML = `
     <div class="dlg-top"><div>${V().meta(p)}</div><button class="close mono" type="button" data-close>${esc(ui.close)} ✕</button></div>
     <h2 lang="en"><a href="${esc(http(p.url) ?? "#")}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
-    <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
+    <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>${affil(p)}
     ${tagUI("ctl", paperKey(p), "tagctl")}
     ${topicUI("chips", paperKey(p), "tchips")}
     ${s?.tags?.length ? `<div class="tags" lang="en">${s.tags.map((tag) => `<span class="tag mono">${esc(tag)}</span>`).join("")}</div>` : ""}
@@ -1626,7 +1629,7 @@ function paintCard(from) {
       <button type="button" data-step="1" aria-label="${esc(ui.deck.next)}"${deck.list.length < 2 ? " disabled" : ""}>→</button></span></header>
     <div class="cbody">${media(p)}${V().meta(p)}
       <h3 lang="en">${esc(p.title)}</h3>
-      <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>
+      <p class="authors" lang="en">${esc(p.authors.join(", "))}</p>${affil(p)}
       <p class="tldr">${esc(t(s, "tldr") || p.score_reason)}</p>${myNote(p)}
       ${topicUI("chips", paperKey(p), "tchips")}
       ${blocks.length ? `<dl class="blocks">${blocks.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}

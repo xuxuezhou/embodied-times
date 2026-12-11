@@ -414,7 +414,8 @@ def build_entry(out: dict, found: dict) -> dict:
         "arxiv_id": arxiv["id"] if arxiv else None,
         "abstract": given["abstract"] if given else _text(out.get("abstract"), 5000) or (arxiv or {}).get("abstract", ""),
         "categories": arxiv["categories"] if arxiv else [],
-        "figure": fetch.find_figure(arxiv["id"]) if arxiv else None,
+        "figure": fetch.arxiv_page(arxiv["id"])["figure"] if arxiv else None,
+        "affiliations": llm.clean_affiliations(out.get("affiliations")),
         "summary": summary,
     }
 

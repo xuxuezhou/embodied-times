@@ -74,17 +74,25 @@ def settled(xml_bytes: bytes) -> bool:
     return not (pub and built) or parsedate_to_datetime(built) - parsedate_to_datetime(pub) >= SETTLE
 
 
-class _FirstFigure(HTMLParser):
-    """Finds the src of the first non-inline <img> inside a <figure class="...ltx_figure...">."""
+class _Page(HTMLParser):
+    """The src of the first non-inline <img> inside a <figure class="...ltx_figure...">, and the text of the author
+    block (<div class="ltx_authors">): names, institutions, notes, as the paper typesets them."""
 
     def __init__(self) -> None:
         super().__init__()
         self.depth = 0  # how many ltx_figure elements we are inside
         self.src: str | None = None
+        self.in_authors = 0  # element depth inside ltx_authors
+        self.authors: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         a = dict(attrs)
-        if tag == "figure" and "ltx_figure" in (a.get("class") or ""):
+        cls = a.get("class") or ""
+        if self.in_authors:
+            self.in_authors += 1
+        elif "ltx_authors" in cls:
+            self.in_authors = 1
+        if tag == "figure" and "ltx_figure" in cls:
             self.depth += 1
         elif tag == "img" and self.depth and self.src is None:
             src = (a.get("src") or "").strip()
@@ -92,20 +100,28 @@ class _FirstFigure(HTMLParser):
                 self.src = src
 
     def handle_endtag(self, tag: str) -> None:
+        if self.in_authors:
+            self.in_authors -= 1
         if tag == "figure" and self.depth:
             self.depth -= 1
 
+    def handle_data(self, data: str) -> None:
+        if self.in_authors:
+            self.authors.append(data)
 
-def find_figure(arxiv_id: str) -> str | None:
-    """URL of the first figure on the paper's arXiv HTML page, or None if there is none or anything fails."""
+
+def arxiv_page(arxiv_id: str) -> dict:
+    """From the paper's arXiv HTML page: {"figure": URL of the first figure or None, "authors": the author block's
+    text, up to 2,000 characters, or ""}. Anything that fails gives None and ""."""
     try:
         req = urllib.request.Request(HTML_URL.format(id=arxiv_id), headers={"User-Agent": "embodied-times/1.0"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             final_url = resp.geturl()
-            page = resp.read(600_000).decode("utf-8", "replace")
-        parser = _FirstFigure()
+            page = resp.read(800_000).decode("utf-8", "replace")
+        parser = _Page()
         parser.feed(page)
         # Resolve as a browser does: the page is served at /html/<id> and its srcs start with "<id>v1/".
-        return urljoin(final_url, parser.src) if parser.src else None
+        return {"figure": urljoin(final_url, parser.src) if parser.src else None,
+                "authors": " ".join("".join(parser.authors).split())[:2000]}
     except Exception:
-        return None
+        return {"figure": None, "authors": ""}
